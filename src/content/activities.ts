@@ -1,0 +1,110 @@
+import type { Activity } from './types';
+import { S } from './sources';
+import { M } from './media';
+
+/**
+ * The four areas are the ones the organization lists in its Instagram bio.
+ * Descriptions are written from its public posts and the jestdili.az project pages.
+ * 'needs-approval' marks areas whose programme details are not public yet.
+ */
+export const activities: Activity[] = [
+  {
+    slug: 'isaret-dili',
+    title: 'İşarət dili',
+    summary: 'Azərbaycan İşarət Dilinin öyrənilməsi, sənədləşdirilməsi və cəmiyyətdə tanıdılması.',
+    body: [
+      'Birlik Azərbaycan İşarət Dilini eşitmə məhdudiyyətli insanların tam hüquqlu ünsiyyət dili kimi görür və onun hər kəs üçün öyrənilə bilən olmasına çalışır.',
+      'Bu istiqamətin əsas nəticəsi Jestdili.az platformasıdır: Birlik layihənin ideya müəllifi və əsas icraçısıdır. Söz və ifadələrin seçilməsi, video materialların hazırlanması, çəkilişlərin təşkili və lüğət bazasının genişləndirilməsi Birliyin rəhbərliyi və koordinasiyası ilə aparılır.',
+      '2026-cı ildə “Nar”ın maliyyə dəstəyi ilə layihənin III mərhələsi üzrə yeni video çəkilişlər aparılıb.',
+    ],
+    offers: [
+      'Jestdili.az onlayn lüğəti: sözlərin və cümlələrin işarət dilində video tərcüməsi',
+      'Barmaq əlifbası (daktil) və mövzu kateqoriyaları üzrə öyrənmə',
+      'Azərbaycan və beynəlxalq işarət dilinin müqayisəsi',
+      'Lüğət üçün yeni maarifləndirici video materialların hazırlanması',
+    ],
+    audience: [
+      'Eşitmə və nitq məhdudiyyətli insanlar',
+      'Onların ailələri və yaxınları',
+      'Surdotərcüməçilər, müəllimlər, surdoloq və loqopedlər',
+      'İşarət dilini öyrənmək istəyən hər kəs',
+    ],
+    cover: M.festivalApplause,
+    relatedProjects: ['dogma-jest-dili'],
+    cta: { label: 'Lüğəti açın', href: 'https://jestdili.az/az/lugat?tab=all' },
+    status: 'verified',
+    sources: [S.igProfile, S.jdPartnerKD, S.igJestdili3],
+  },
+  {
+    slug: 'telim',
+    title: 'Təlim',
+    summary: 'İşarət dili və inklüziv ünsiyyət üzrə öyrənmə imkanları.',
+    body: [
+      'Təlim Birliyin Instagram profilində göstərdiyi dörd əsas istiqamətdən biridir. Jestdili.az platformasında Azərbaycan və beynəlxalq işarət dili üzrə kurslara maraq bildirmək üçün forma var.',
+      'Təlim proqramlarının mövzuları, cədvəli və qeydiyyat qaydası Birlik tərəfindən təsdiq edildikdən sonra bu səhifədə dərc olunacaq. Hazırda marağınızı bildirmək üçün aşağıdakı formadan istifadə edə bilərsiniz.',
+    ],
+    offers: [
+      'Azərbaycan İşarət Dili üzrə öyrənməyə maraq qeydiyyatı',
+      'Beynəlxalq işarət dili üzrə öyrənməyə maraq qeydiyyatı',
+      'Təşkilatlar üçün inklüziv ünsiyyət mövzusunda əməkdaşlıq təklifləri',
+    ],
+    audience: [
+      'İşarət dilini sıfırdan öyrənmək istəyənlər',
+      'Eşitmə məhdudiyyətli uşaqların ailələri',
+      'Müştəri və ya əməkdaşları ilə daha yaxşı ünsiyyət qurmaq istəyən təşkilatlar',
+    ],
+    cover: M.festivalDance,
+    relatedProjects: ['dogma-jest-dili'],
+    cta: { label: 'Marağınızı bildirin', href: '/qosul?forma=istirak' },
+    status: 'needs-approval',
+    sources: [S.igProfile, S.jdHome],
+  },
+  {
+    slug: 'sosial-layiheler',
+    title: 'Sosial layihələr',
+    summary: 'Lüğətdən səhnəyə: eşitmə məhdudiyyətli insanların ictimai həyatda iştirakını genişləndirən layihələr.',
+    body: [
+      'Birliyin ən uzunmüddətli sosial layihəsi 2019-cu ildə Heydər Əliyev Fondunun “Regional İnkişaf” İctimai Birliyinin “Sosial layihələr” müsabiqəsində qalib gələn “Doğma jest dili”dir. Layihənin məqsədi eşitmə və nitq məhdudiyyətli insanların əmək fəaliyyətinə qoşulma imkanlarını artırmaq və ətrafdakılarla ünsiyyətini asanlaşdırmaqdır.',
+      'Birlik mədəni inteqrasiya təşəbbüslərində də iştirak edir: 2026-cı ilin iyununda keçirilən Eşitmə Məhdudiyyətli Şəxslərin II Mədəniyyət Festivalında eşitmə və nitq məhdudiyyətli uşaq və gənclərin musiqi, rəqs və səhnə çıxışları nümayiş olunub.',
+    ],
+    offers: [
+      'Uzunmüddətli rəqəmsal layihələr (Doğma jest dili, Jestdili.az)',
+      'Mədəni və yaradıcı tədbirlərdə iştirak və dəstək',
+      'İdman və digər qurumlarla əməkdaşlıq',
+    ],
+    audience: [
+      'Eşitmə məhdudiyyətli uşaq, gənc və böyüklər',
+      'Birgə layihə həyata keçirmək istəyən təşkilatlar və şirkətlər',
+      'Könüllülər',
+    ],
+    cover: M.festivalEnsemble,
+    relatedProjects: ['dogma-jest-dili', 'ii-medeniyyet-festivali'],
+    cta: { label: 'Tərəfdaş olun', href: '/qosul?forma=terefdas' },
+    status: 'verified',
+    sources: [S.jdStart2019, S.igFestival, S.igDostTv],
+  },
+  {
+    slug: 'maariflendirme',
+    title: 'Maarifləndirmə',
+    summary: 'İşarət dili, eşitmə məhdudiyyətli insanların hüquqları və imkanları barədə ictimai müzakirə.',
+    body: [
+      'Birlik televiziya və xəbər agentliklərində eşitmə məhdudiyyətli insanların informasiya və mədəniyyətə çıxışında qarşılaşdığı maneələrdən və onların həlli yollarından danışır.',
+      '2026-cı ildə Birliyin sədr müavini Heydər Rəhimli İctimai Televiziyanın “Sabahın xeyir, Azərbaycan” verilişində və AZƏRTAC-a müsahibəsində işarət dilinin tanınmasının əhəmiyyətindən, təhsil, idman, mədəniyyət və peşə sahələrində imkanların genişlənməsinin vacibliyindən bəhs edib.',
+    ],
+    offers: [
+      'Media çıxışları və müsahibələr',
+      'İşarət dili və inklüzivlik mövzusunda məlumat materialları',
+      'Jestdili.az-da Azərbaycan İşarət Dili haqqında yazılar',
+    ],
+    audience: [
+      'Jurnalistlər və media qurumları',
+      'Dövlət və ictimai qurumlar',
+      'Geniş ictimaiyyət',
+    ],
+    cover: M.itvInterview,
+    relatedProjects: ['dogma-jest-dili'],
+    cta: { label: 'Bizimlə əlaqə saxlayın', href: '/elaqe' },
+    status: 'verified',
+    sources: [S.igItv, S.igAzertag, S.azertag],
+  },
+];

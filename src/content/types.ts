@@ -1,0 +1,130 @@
+/**
+ * Content model. Every page reads content through src/lib/content.ts, so this
+ * shape is what a CMS (Sanity, Strapi, Payload, Directus...) must return later.
+ *
+ * `status`:
+ *  - 'verified'        the fact is published by the organization or a named source (see `sources`)
+ *  - 'needs-approval'  wording written for the site from public facts; the organization must confirm it
+ */
+export type ReviewStatus = 'verified' | 'needs-approval';
+
+export type Source = { label: string; url: string; accessed: string };
+
+export type Locale = 'az' | 'en' | 'ru';
+
+export type Media = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Where the original came from (always the organization's own channel) */
+  source?: Source;
+  /** Object position for cropping, e.g. '50% 30%' */
+  focus?: string;
+  /** Where and when the photo was taken, shown under large photos so it never implies another project */
+  context?: string;
+};
+
+export type ContactChannel = {
+  kind: 'instagram' | 'web' | 'phone' | 'whatsapp' | 'email';
+  label: string;
+  value: string;
+  href: string;
+  /** Whose channel this is: the organization itself or one of its projects */
+  owner: string;
+  status: ReviewStatus;
+  sources: Source[];
+};
+
+export type Activity = {
+  slug: string;
+  title: string;
+  /** One line for lists */
+  summary: string;
+  /** Long description, paragraphs */
+  body: string[];
+  offers: string[];
+  audience: string[];
+  cover: Media;
+  relatedProjects: string[];
+  cta: { label: string; href: string };
+  status: ReviewStatus;
+  sources: Source[];
+};
+
+export type Milestone = {
+  date: string; // ISO
+  dateLabel: string;
+  title: string;
+  text: string;
+  source: Source;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  body: string[];
+  period: string;
+  projectStatus: 'davam edir' | 'başa çatıb' | 'iştirak';
+  flagship?: boolean;
+  role: string;
+  partners: string[];
+  cover: Media;
+  gallery: Media[];
+  milestones: Milestone[];
+  facts: { value: string; label: string; source: Source }[];
+  externalUrl?: string;
+  status: ReviewStatus;
+  sources: Source[];
+};
+
+export type NewsCategory = 'layihe' | 'tedbir' | 'media' | 'emekdasliq' | 'taninma';
+
+export type NewsItem = {
+  slug: string;
+  title: string;
+  /** ISO date; '' when no published source gives the date (shown as "Tarix dəqiqləşdirilir", sorted last) */
+  date: string;
+  category: NewsCategory;
+  excerpt: string;
+  body: string[];
+  cover?: Media;
+  gallery: Media[];
+  featured?: boolean;
+  relatedProject?: string;
+  sources: Source[];
+  /** Where the text came from when it is not (or no longer) online, e.g. the organization's own archive */
+  origin?: string;
+  status: ReviewStatus;
+};
+
+export type EventItem = {
+  slug: string;
+  title: string;
+  date: string;
+  place: string;
+  organizer: string;
+  text: string;
+  newsSlug?: string;
+  sources: Source[];
+};
+
+export type Person = {
+  name: string;
+  role: string;
+  note?: string;
+  status: ReviewStatus;
+  sources: Source[];
+};
+
+export type Partner = {
+  name: string;
+  relation: string;
+  url?: string;
+  status: ReviewStatus;
+  sources: Source[];
+};
+
+export type FaqItem = { q: string; a: string; sources?: Source[] };

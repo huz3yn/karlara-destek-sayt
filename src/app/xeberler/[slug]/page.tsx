@@ -1,0 +1,127 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { NewsCard } from '@/components/ui/NewsCard';
+import { NewsCover } from '@/components/ui/NewsCover';
+import { Gallery } from '@/components/ui/Gallery';
+import { ShareButtons } from '@/components/ui/ShareButtons';
+import { SourceList } from '@/components/ui/SourceList';
+import { ReviewNote } from '@/components/ui/ReviewNote';
+import { RevealText } from '@/components/motion/RevealText';
+import { getNews, getNewsItem, getProject, getRelatedNews } from '@/lib/content';
+import { newsCategories } from '@/content/news';
+import { formatNewsDate } from '@/lib/format';
+import { pageMetadata } from '@/lib/seo';
+import { site } from '@/content/site';
+
+type Params = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  return (await getNews()).map((n) => ({ slug: n.slug }));
+}
+
+export async function generateMetadata({ params }: Params) {
+  const item = await getNewsItem((await params).slug);
+  if (!item) return {};
+  return pageMetadata({ title: item.title, description: item.excerpt, path: `/xeberler/${item.slug}`, image: item.cover?.src, type: 'article', publishedTime: item.date || undefined });
+}
+
+export default async function NewsArticle({ params }: Params) {
+  const item = await getNewsItem((await params).slug);
+  if (!item) notFound();
+  const [related, project] = await Promise.all([getRelatedNews(item.slug, item.relatedProject), item.relatedProject ? getProject(item.relatedProject) : null]);
+  const gallery = item.gallery.filter((g) => g.src !== item.cover?.src);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: item.title,
+    datePublished: item.date || undefined,
+    description: item.excerpt,
+    image: item.cover ? [new URL(item.cover.src, site.url).toString()] : undefined,
+    publisher: { '@type': 'Organization', name: site.legalName },
+  };
+
+  return (
+    <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <header className="pb-12 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+        <div className="wrap">
+          <Breadcrumbs items={[{ href: '/xeberler', label: 'Xəbərlər' }, { label: item.title }]} />
+          <div className="mt-10 flex flex-wrap items-center gap-3 text-body-sm text-ink-mute">
+            <span className="rounded-pill bg-mint px-3 py-1 font-medium text-petrol">{newsCategories[item.category]}</span>
+            {item.date ? <time dateTime={item.date}>{formatNewsDate(item.date)}</time> : <span>{formatNewsDate('')}</span>}
+          </div>
+          <RevealText as="h1" text={item.title} immediate className="mt-6 max-w-[22ch] text-[clamp(2.25rem,1.3rem+3.4vw,4.5rem)] leading-[1.02] tracking-display" />
+          <p className="mt-8 max-w-[56ch] text-lead text-ink-soft">{item.excerpt}</p>
+          <div className="mt-6"><ReviewNote status={item.status} /></div>
+        </div>
+      </header>
+
+      <div className="wrap">
+        {item.cover && item.cover.width < 1000 ? (
+          /* Low-resolution source: kept near its own size so it stays sharp */
+          <div className="relative overflow-hidden rounded-xl bg-mint" style={{ aspectRatio: `${item.cover.width} / ${item.cover.height}`, maxWidth: item.cover.width * 1.6 }}>
+            <Image src={item.cover.src} alt={item.cover.alt} fill priority sizes={`${Math.round(item.cover.width * 1.6)}px`} className="object-cover" />
+          </div>
+        ) : item.cover ? (
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-mint md:aspect-[21/9]">
+            <Image src={item.cover.src} alt={item.cover.alt} fill priority sizes="(min-width: 1440px) 1340px, 100vw" className="object-cover" style={{ objectPosition: item.cover.focus }} />
+          </div>
+        ) : (
+          <NewsCover item={item} sizes="100vw" className="aspect-[21/9] rounded-xl" />
+        )}
+      </div>
+
+      <div className="wrap grid-12 gap-y-12 py-16 md:py-24">
+        <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-2">
+          <div className="prose-kd text-[1.125rem]">
+            {item.body.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+          {gallery.length > 0 && (
+            <section aria-labelledby="gallery-title" className="mt-16">
+              <h2 id="gallery-title" className="text-h3">Foto qalereya</h2>
+              <div className="mt-8"><Gallery images={gallery} /></div>
+            </section>
+          )}
+        </div>
+        <aside className="col-span-4 md:col-span-8 lg:col-span-3 lg:col-start-10">
+          <div className="space-y-10 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+            <SourceList sources={item.sources} />
+            {item.origin && (
+              <div>
+                <h2 className="font-sans text-body-sm font-semibold text-ink">Material</h2>
+                <p className="mt-2 text-body-sm text-ink-soft">{item.origin}</p>
+              </div>
+            )}
+            {project && (
+              <div>
+                <h2 className="font-sans text-body-sm font-semibold text-ink">Əlaqəli layihə</h2>
+                <Link href={`/layiheler/${project.slug}`} className="link mt-2 inline-flex min-h-[40px] items-center font-display text-h4">{project.title}</Link>
+              </div>
+            )}
+            <div>
+              <h2 className="mb-3 font-sans text-body-sm font-semibold text-ink">Paylaşın</h2>
+              <ShareButtons title={item.title} />
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section aria-labelledby="related-title" className="section border-t border-line">
+        <div className="wrap">
+          <div className="flex items-end justify-between gap-6">
+            <h2 id="related-title" className="text-h2 tracking-display">Digər xəbərlər</h2>
+            <Link href="/xeberler" className="btn btn-secondary hidden px-5 md:inline-flex"><ArrowLeft size={18} aria-hidden /> Bütün xəbərlər</Link>
+          </div>
+          <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((n) => <NewsCard key={n.slug} item={n} />)}
+          </div>
+          <Link href="/xeberler" className="btn btn-secondary mt-12 px-5 md:hidden"><ArrowLeft size={18} aria-hidden /> Bütün xəbərlər</Link>
+        </div>
+      </section>
+    </article>
+  );
+}

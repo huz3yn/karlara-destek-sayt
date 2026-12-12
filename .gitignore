@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.data
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.taste-skill
+
+# Raw material from the organization and local working files: not published
+KD- Veb sayt informasiya/
+assets-source/
+teqdimat/
+.claude/
