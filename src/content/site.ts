@@ -6,7 +6,12 @@ export const site = {
   legalName: '“Karlara Dəstək” İctimai Birliyi',
   englishName: 'Support For The Deaf',
   shortName: 'Karlara Dəstək İB',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100',
+  // On Vercel the production address is filled in automatically when NEXT_PUBLIC_SITE_URL is not set
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3100'),
 
   /** Verified: Instagram bio, 2026-12-12 */
   mission: 'Eşitmə məhdudiyyətli şəxslərin sosial və mədəni inteqrasiyasına dəstək',
