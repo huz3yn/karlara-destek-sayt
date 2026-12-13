@@ -2,7 +2,7 @@
 
 Eşitmə məhdudiyyətli insanların sosial və mədəni inteqrasiyasına dəstək verən **“Karlara Dəstək” İctimai Birliyi** üçün hazırlanmış çoxsəhifəli veb-sayt. Əlçatanlıq əsas götürülüb, sayt Azərbaycan dilindədir, ingilis və rus versiyaları üçün yer ayrılıb.
 
-**Canlı sayt:** https://karlara-destek-sayt.vercel.app
+**Canlı sayt:** https://karlaradestek.vercel.app
 
 > Sayt Vercel-də yerləşir. GitHub-a hər yeni göndərişdən sonra avtomatik yenilənir. Birliyin köhnə domeni (karlaradestek.org) ələ keçirilib və Birliklə əlaqəsi olmayan sayta yönləndirir; bu layihə həmin domenə keçid vermir.
 
