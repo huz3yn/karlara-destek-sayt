@@ -25,7 +25,7 @@ export function Timeline({ items, tone = 'dark' }: { items: Milestone[]; tone?: 
       {items.map((m, i) => (
         <motion.li
           key={m.date}
-          className="relative pb-14 pl-12 last:pb-0"
+          className="relative pb-10 pl-12 last:pb-0"
           {...(ok
             ? { initial: { opacity: 0.35 }, whileInView: { opacity: 1 }, viewport: { margin: '0px 0px -45% 0px' }, transition: { duration: 0.5 } }
             : {})}

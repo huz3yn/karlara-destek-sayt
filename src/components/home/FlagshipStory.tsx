@@ -13,7 +13,7 @@ export function FlagshipStory({ project }: { project: Project }) {
       <SignalField variant="corner" className="absolute -right-10 bottom-10 -z-10 w-[min(50vw,640px)] opacity-60" />
       <GestureLine name="greet" scrub className="pointer-events-none absolute -left-20 top-10 w-[900px] max-w-none text-sky/[0.12]" strokeWidth={1.5} tip={false} />
       <div className="wrap section relative">
-        <div className="grid-12 gap-y-16">
+        <div className="grid-12 gap-y-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
               <p className="eyebrow on-dark">Əsas layihəmiz</p>
@@ -26,7 +26,7 @@ export function FlagshipStory({ project }: { project: Project }) {
                   <div key={f.label}>
                     <dt className="sr-only">{f.label}</dt>
                     <dd>
-                      <span className="block font-display font-semibold text-[clamp(2.25rem,1.5rem+2vw,3.25rem)] leading-none text-white">{f.value}</span>
+                      <span className="block font-display font-semibold text-[clamp(2rem,1.5rem+1.5vw,2.75rem)] leading-none text-white">{f.value}</span>
                       <span className="mt-2 block text-body-sm text-sky">{f.label}</span>
                     </dd>
                   </div>
@@ -48,7 +48,7 @@ export function FlagshipStory({ project }: { project: Project }) {
               </div>
             </div>
           </div>
-          <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7 lg:pt-24">
+          <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7 lg:pt-14">
             <Timeline items={project.milestones} />
           </div>
         </div>

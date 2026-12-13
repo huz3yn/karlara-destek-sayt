@@ -47,14 +47,14 @@ export default async function NewsArticle({ params }: Params) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="pb-12 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+      <header className="pb-12 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+3.5rem)]">
         <div className="wrap">
           <Breadcrumbs items={[{ href: '/xeberler', label: 'Xəbərlər' }, { label: item.title }]} />
           <div className="mt-10 flex flex-wrap items-center gap-3 text-body-sm text-ink-mute">
             <span className="rounded-pill bg-ice px-3 py-1 font-medium text-ocean">{newsCategories[item.category]}</span>
             {item.date ? <time dateTime={item.date}>{formatNewsDate(item.date)}</time> : <span>{formatNewsDate('')}</span>}
           </div>
-          <RevealText as="h1" text={item.title} immediate className="mt-6 max-w-[22ch] text-[clamp(2.25rem,1.3rem+3.4vw,4.5rem)] leading-[1.02] tracking-display" />
+          <RevealText as="h1" text={item.title} immediate className="mt-6 max-w-[22ch] text-[clamp(1.875rem,1.4rem+1.8vw,2.875rem)] leading-[1.08] tracking-display" />
           <p className="mt-8 max-w-[56ch] text-lead text-ink-soft">{item.excerpt}</p>
           <div className="mt-6"><ReviewNote status={item.status} /></div>
         </div>

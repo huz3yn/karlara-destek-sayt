@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
-import { Magnetic } from '@/components/motion/Magnetic';
 import { SignalField } from '@/components/motion/SignalField';
 import { mainNav, joinLink } from '@/content/nav';
 import { contactChannels } from '@/content/site';
@@ -103,15 +102,13 @@ export function Header() {
         </nav>
 
         <div className="relative z-[2] flex items-center gap-2">
-          <Magnetic className="hidden sm:inline-flex">
-            <Link
-              href={joinLink.href}
-              aria-current={isActive(pathname, joinLink.href) ? 'page' : undefined}
-              className={cx('btn min-h-[44px] whitespace-nowrap px-5', overDark ? 'btn-light' : 'btn-primary')}
-            >
-              {joinLink.label}
-            </Link>
-          </Magnetic>
+          <Link
+            href={joinLink.href}
+            aria-current={isActive(pathname, joinLink.href) ? 'page' : undefined}
+            className={cx('btn hidden min-h-[44px] whitespace-nowrap px-5 sm:inline-flex', overDark ? 'btn-light' : 'btn-primary')}
+          >
+            {joinLink.label}
+          </Link>
           <button
             ref={toggleRef}
             type="button"

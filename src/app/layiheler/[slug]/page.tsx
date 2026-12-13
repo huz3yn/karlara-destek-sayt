@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <>
-      <section className="pb-14 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+      <section className="pb-14 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+3.5rem)]">
         <div className="wrap">
           <Breadcrumbs items={[{ href: '/layiheler', label: 'Layihələr' }, { label: p.title }]} />
           <div className="mt-10 flex flex-wrap gap-3 text-body-sm text-ink-mute">

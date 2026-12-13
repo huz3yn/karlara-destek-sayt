@@ -34,7 +34,7 @@ export default async function ActivityPage({ params }: Params) {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-14 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+      <section className="relative overflow-hidden pb-14 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+3.5rem)]">
         <div className="wrap">
           <Breadcrumbs items={[{ href: '/fealiyyetimiz', label: 'Fəaliyyətimiz' }, { label: a.title }]} />
           <div className="mt-10 grid-12 items-end gap-y-8">

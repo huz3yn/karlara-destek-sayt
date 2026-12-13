@@ -23,7 +23,7 @@ export default async function HomePage() {
     getActivities(),
     getFlagshipProject(),
     getProject('ii-medeniyyet-festivali'),
-    getNews({ limit: 3 }),
+    getNews({ limit: 4 }),
   ]);
   const [lead, ...rest] = latest;
 
@@ -52,7 +52,7 @@ export default async function HomePage() {
               <ArrowRight size={18} aria-hidden className="btn-icon" />
             </Link>
           </div>
-          <div className="mt-14">
+          <div className="mt-10">
             <ActivitiesIndex activities={activities} />
           </div>
         </div>
@@ -78,15 +78,15 @@ export default async function HomePage() {
               <ArrowRight size={18} aria-hidden className="btn-icon" />
             </Link>
           </div>
-          <div className="mt-14 grid gap-x-8 gap-y-14 lg:grid-cols-12">
+          <div className="mt-12 grid gap-x-10 gap-y-12 lg:grid-cols-12">
             {lead && (
               <div className="lg:col-span-7">
                 <NewsCard item={lead} size="lg" />
               </div>
             )}
-            <div className="grid gap-12 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            <div className="grid content-start gap-8 lg:col-span-5 lg:gap-7">
               {rest.map((n) => (
-                <NewsCard key={n.slug} item={n} size="sm" />
+                <NewsCard key={n.slug} item={n} size="row" />
               ))}
             </div>
           </div>

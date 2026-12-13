@@ -23,11 +23,26 @@ export function RevealText({ text, as = 'h2', className, immediate = false, dela
   const ok = useMotionOK();
   const words = text.split(' ');
 
+  // Above the fold: a CSS animation, so the heading paints from the server HTML
+  // without waiting for JavaScript. Reduced motion is handled in globals.css.
+  if (immediate) {
+    return createElement(
+      as,
+      { className, id },
+      words.map((word, i) => (
+        <Fragment key={`${word}-${i}`}>
+          <span className="kd-word-mask">
+            <span className="kd-word" style={{ animationDelay: `${(delay + i * stagger).toFixed(2)}s` }}>{word}</span>
+          </span>
+          {i < words.length - 1 ? ' ' : null}
+        </Fragment>
+      )),
+    );
+  }
+
   if (!ok) return createElement(as, { className, id }, text);
 
-  const trigger = immediate
-    ? { initial: 'hidden', animate: 'shown' }
-    : { initial: 'hidden', whileInView: 'shown', viewport: { once: true, margin: '0px 0px -12% 0px' } };
+  const trigger = { initial: 'hidden', whileInView: 'shown', viewport: { once: true, margin: '0px 0px -12% 0px' } };
 
   return createElement(
     motion[as],

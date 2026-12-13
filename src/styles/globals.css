@@ -180,6 +180,13 @@
 :root[data-contrast='high'] .btn-secondary, :root[data-contrast='high'] .field { border-width: 2px; }
 
 /* ===== Ambient keyframes (stop under reduced motion via the rules above) ===== */
+/* Hero headings: word-by-word rise that starts on first paint (no JavaScript needed) */
+.kd-word-mask { display: inline-block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: bottom; }
+.kd-word { display: inline-block; animation: kd-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes kd-word { from { transform: translateY(105%); } to { transform: translateY(0); } }
+:root[data-motion='reduce'] .kd-word { animation: none; }
+@media (prefers-reduced-motion: reduce) { .kd-word { animation: none; } }
+
 @keyframes kd-drift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(-6vw, 4vh, 0) scale(1.08); }

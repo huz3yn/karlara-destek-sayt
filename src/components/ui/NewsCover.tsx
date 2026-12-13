@@ -35,11 +35,12 @@ export function NewsCover({ item, sizes, className, priority }: { item: NewsItem
   const look = byCategory[item.category];
   const year = item.date.slice(0, 4);
   return (
-    <div className={cx('img-zoom relative overflow-hidden', look.bg, className)} aria-hidden>
+    // Drawn covers are shorter on phones (below 600px): they carry no photo, so they should not fill the screen.
+    <div className={cx('img-zoom relative overflow-hidden [container-type:inline-size] max-sm:!aspect-[5/2]', look.bg, className)} aria-hidden>
       <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" className={cx('absolute inset-0 h-full w-full transition-transform duration-1000 ease-out', look.fg)}>
         <path d={gesturePaths[look.g]} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
-      <span className={cx('absolute bottom-4 left-5 font-display font-semibold text-[clamp(2.5rem,6vw,4.5rem)] leading-none opacity-90', look.fg)}>{year}</span>
+      <span className={cx('absolute bottom-4 left-5 font-display font-semibold text-[clamp(1.5rem,16cqw,3.5rem)] leading-none opacity-90', look.fg)}>{year}</span>
     </div>
   );
 }

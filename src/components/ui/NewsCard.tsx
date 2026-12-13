@@ -5,8 +5,27 @@ import { formatNewsDate } from '@/lib/format';
 import { newsCategories } from '@/content/news';
 import { cx } from '@/lib/format';
 
-export function NewsCard({ item, size = 'md', headingLevel = 3 }: { item: NewsItem; size?: 'lg' | 'md' | 'sm'; headingLevel?: 2 | 3 }) {
+/** size "row": stacked on phones, a small photo beside the text from 600px. */
+export function NewsCard({ item, size = 'md', headingLevel = 3 }: { item: NewsItem; size?: 'lg' | 'md' | 'sm' | 'row'; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3';
+  if (size === 'row') {
+    return (
+      <article className="group relative flex flex-col sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-5">
+        <NewsCover item={item} sizes="(min-width: 1080px) 190px, (min-width: 600px) 40vw, 100vw" className="aspect-[4/3] rounded-md" />
+        <div className="mt-4 sm:mt-0">
+          <div className="flex items-center gap-3 text-body-sm text-ink-mute">
+            <span className="rounded-pill bg-ice px-3 py-0.5 font-medium text-ocean">{newsCategories[item.category]}</span>
+            {item.date ? <time dateTime={item.date}>{formatNewsDate(item.date)}</time> : <span>{formatNewsDate('')}</span>}
+          </div>
+          <H className="mt-2 text-balance text-h4">
+            <Link href={`/xeberler/${item.slug}`} className="after:absolute after:inset-0 after:content-['']">
+              <span className="draw-line pb-0.5">{item.title}</span>
+            </Link>
+          </H>
+        </div>
+      </article>
+    );
+  }
   return (
     <article className="group relative flex h-full flex-col">
       <NewsCover

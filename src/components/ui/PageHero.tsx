@@ -18,7 +18,7 @@ type Props = {
  */
 export function PageHero({ title, lead, crumbs = [], gesture = 'sweep', children }: Props) {
   return (
-    <section className="ground-ice relative isolate overflow-hidden pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+5rem)]">
+    <section className="ground-ice relative isolate overflow-hidden pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-16 md:pt-[calc(var(--header-h)+3.5rem)]">
       <SignalField variant="corner" tone="light" className="absolute -right-6 top-20 -z-10 hidden w-[min(44vw,600px)] md:block" delay={0.2} />
       <GestureLine
         name={gesture}

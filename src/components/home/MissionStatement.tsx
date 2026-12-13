@@ -28,19 +28,19 @@ export function MissionStatement() {
             <div className="mt-3"><ReviewNote status="needs-approval" text="Mətn təsdiq gözləyir" /></div>
           </div>
           <div className="col-span-4 md:col-span-6 lg:col-span-10">
-            <p ref={ref} className="font-display font-semibold text-[clamp(1.75rem,1rem+2.6vw,3.6rem)] leading-[1.12] tracking-tightish text-ink">
+            <p ref={ref} className="font-display font-semibold text-[clamp(1.5rem,1.05rem+1.7vw,2.5rem)] leading-[1.18] tracking-tightish text-ink">
               {ok ? words.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />) : site.narrative}
             </p>
-            <p className="mt-10 max-w-[52ch] text-lead text-ink-soft">
+            <p className="mt-8 max-w-[52ch] text-lead text-ink-soft">
               Birliyin rəsmi məqsədi: <strong className="font-semibold text-ink">{site.mission.toLowerCase()}</strong>.{' '}
               <Link href="/haqqimizda" className="link">Birlik haqqında daha çox</Link>
             </p>
           </div>
         </div>
 
-        <ul className="mt-20 grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-14 grid grid-cols-1 gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
           {site.values.map((v) => (
-            <li key={v.title} className="border-b border-line py-7 sm:pr-8 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">
+            <li key={v.title} className="border-b border-line py-6">
               <h3 className="font-display font-semibold text-h4">{v.title}</h3>
               <p className="mt-3 text-body-sm text-ink-soft">{v.text}</p>
             </li>
