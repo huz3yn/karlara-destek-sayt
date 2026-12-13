@@ -40,8 +40,8 @@ export default async function SignLanguagePage() {
             {aboutSignLanguage.parts.map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.08}>
-                  <div className="aspect-[2/1] rounded-lg bg-mint p-4">
-                    <GestureLine name={partGestures[i]} className="h-full w-full text-petrol" strokeWidth={3} />
+                  <div className="aspect-[2/1] rounded-lg bg-ice p-4">
+                    <GestureLine name={partGestures[i]} className="h-full w-full text-ocean" strokeWidth={3} />
                   </div>
                   <h3 className="mt-6 text-h3 tracking-display">{p.title}</h3>
                   <p className="mt-3 text-body text-ink-soft">{p.text}</p>
@@ -53,10 +53,10 @@ export default async function SignLanguagePage() {
       </section>
 
       {/* Jestdili.az resource panel, in the platform's own navy */}
-      <section aria-labelledby="jd" className="bg-navy text-white">
+      <section aria-labelledby="jd" className="ground-deep text-white">
         <div className="wrap section grid-12 gap-y-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-6">
-            <p className="text-body-sm font-semibold text-amber">Birliyin layihəsi</p>
+            <p className="text-body-sm font-semibold text-electric">Birliyin layihəsi</p>
             <RevealText as="h2" id="jd" text="Jestdili.az: pulsuz onlayn lüğət" className="mt-4 text-h1 tracking-display text-white" />
             <p className="mt-6 max-w-[50ch] text-lead text-white/85">
               Azərbaycan işarət dilinin ilk onlayn video lüğəti. Sözü axtarın, kateqoriyaya baxın, Azərbaycan və beynəlxalq işarələri müqayisə edin.
@@ -65,7 +65,7 @@ export default async function SignLanguagePage() {
               {flagship?.facts.slice(0, 3).map((f) => (
                 <div key={f.label}>
                   <dt className="sr-only">{f.label}</dt>
-                  <dd><span className="block font-display text-h2 leading-none">{f.value}</span><span className="mt-2 block text-body-sm text-white/75">{f.label}</span></dd>
+                  <dd><span className="block font-display font-semibold text-h2 leading-none">{f.value}</span><span className="mt-2 block text-body-sm text-white/75">{f.label}</span></dd>
                 </div>
               ))}
             </dl>
@@ -79,7 +79,7 @@ export default async function SignLanguagePage() {
             <ul className="mt-4 divide-y divide-white/15 border-y border-white/15">
               {jestdiliLinks.categories.map((c) => (
                 <li key={c.href}>
-                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-[52px] items-center justify-between gap-4 py-3 text-body hover:text-amber">
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-[52px] items-center justify-between gap-4 py-3 text-body hover:text-electric">
                     {c.label}
                     <ArrowUpRight size={18} aria-hidden className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     {ext}
@@ -102,13 +102,13 @@ export default async function SignLanguagePage() {
         </div>
       </section>
 
-      <section aria-labelledby="rights" className="section bg-mint">
+      <section aria-labelledby="rights" className="section bg-ice">
         <div className="wrap grid-12 gap-y-10">
           <h2 id="rights" className="col-span-4 text-h2 tracking-display md:col-span-8 lg:col-span-4">Hüquq və tanınma</h2>
           <ul className="col-span-4 space-y-10 md:col-span-8 lg:col-span-7 lg:col-start-6">
             {aboutSignLanguage.rights.map((r) => (
-              <li key={r.text} className="border-l-2 border-petrol pl-6">
-                <p className="font-display text-h4 leading-snug">{r.text}</p>
+              <li key={r.text} className="border-l-2 border-ocean pl-6">
+                <p className="font-display font-semibold text-h4 leading-snug">{r.text}</p>
                 <a href={r.source.url} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-flex min-h-[32px] items-center text-body-sm text-ink-soft">
                   Mənbə: {r.source.label}{ext}
                 </a>
@@ -127,9 +127,9 @@ export default async function SignLanguagePage() {
               const cover = [M.jestdiliNar, M.itvInterview, M.dostTv][i];
               return (
                 <li key={v.href} className="group relative flex flex-col">
-                  <div className="img-zoom relative aspect-video overflow-hidden rounded-lg bg-mint">
+                  <div className="img-zoom relative aspect-video overflow-hidden rounded-lg bg-ice">
                     <Image src={cover.src} alt="" fill sizes="(min-width: 820px) 30vw, 100vw" className="object-cover" />
-                    <span className="absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-pill bg-paper text-petrol" aria-hidden><Play size={18} fill="currentColor" /></span>
+                    <span className="absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-pill bg-cloud text-ocean" aria-hidden><Play size={18} fill="currentColor" /></span>
                   </div>
                   <p className="mt-5 text-body-sm text-ink-mute"><time dateTime={v.date}>{formatDate(v.date)}</time></p>
                   <h3 className="mt-2 text-h4">

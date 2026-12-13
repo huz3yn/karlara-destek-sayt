@@ -50,7 +50,7 @@ export default async function NewsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="events-title" className="section bg-mint">
+      <section aria-labelledby="events-title" className="section bg-ice">
         <div className="wrap grid-12 gap-y-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-4">
             <h2 id="events-title" className="text-h2 tracking-display">Tədbirlər</h2>
@@ -73,11 +73,11 @@ export default async function NewsPage() {
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {[...upcoming, ...past].map((e) => (
                 <li key={e.slug} className="grid gap-4 py-7 md:grid-cols-[10rem_1fr]">
-                  <p className="font-display text-h3 text-petrol">
+                  <p className="font-display font-semibold text-h3 text-ocean">
                     <time dateTime={e.date}>{formatDate(e.date)}</time>
                   </p>
                   <div>
-                    <h4 className="font-display text-h4">{e.title}</h4>
+                    <h4 className="font-display font-semibold text-h4">{e.title}</h4>
                     <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-body-sm text-ink-mute">
                       <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden /> {e.place}</span>
                       <span className="inline-flex items-center gap-1.5"><CalendarDays size={15} aria-hidden /> Təşkilatçı: {e.organizer}</span>

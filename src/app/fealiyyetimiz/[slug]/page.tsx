@@ -51,12 +51,12 @@ export default async function ActivityPage({ params }: Params) {
 
       <div className="wrap">
         {a.cover.width >= 1000 ? (
-          <Parallax className="aspect-[16/10] rounded-xl bg-mint md:aspect-[21/9]" amount={50}>
+          <Parallax className="aspect-[16/10] rounded-xl bg-ice md:aspect-[21/9]" amount={50}>
             <Image src={a.cover.src} alt={a.cover.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: a.cover.focus }} />
           </Parallax>
         ) : (
           /* Low-resolution source (a TV frame): shown at a size it can hold */
-          <div className="relative aspect-video overflow-hidden rounded-xl bg-mint lg:w-8/12">
+          <div className="relative aspect-video overflow-hidden rounded-xl bg-ice lg:w-8/12">
             <Image src={a.cover.src} alt={a.cover.alt} fill priority sizes="(min-width: 1080px) 60vw, 100vw" className="object-cover" style={{ objectPosition: a.cover.focus }} />
           </div>
         )}
@@ -85,7 +85,7 @@ export default async function ActivityPage({ params }: Params) {
               <ul className="mt-6 space-y-4">
                 {a.offers.map((o) => (
                   <li key={o} className="flex gap-4 border-b border-line pb-4 text-body text-ink">
-                    <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-pill bg-aqua text-petrol"><Check size={14} aria-hidden /></span>
+                    <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-pill bg-sky text-ocean"><Check size={14} aria-hidden /></span>
                     {o}
                   </li>
                 ))}
@@ -103,8 +103,8 @@ export default async function ActivityPage({ params }: Params) {
       </section>
 
       {projects.filter(Boolean).length > 0 && (
-        <section aria-labelledby="rel-projects" className="relative overflow-hidden bg-mint">
-          <GestureLine name="sweep" className="pointer-events-none absolute -right-10 top-6 w-[520px] max-w-none text-petrol/20" tip={false} />
+        <section aria-labelledby="rel-projects" className="relative overflow-hidden bg-ice">
+          <GestureLine name="sweep" className="pointer-events-none absolute -right-10 top-6 w-[520px] max-w-none text-ocean/20" tip={false} />
           <div className="wrap section relative">
             <h2 id="rel-projects" className="text-h2 tracking-display">Əlaqəli layihələr</h2>
             <ul className="mt-10 grid gap-6 md:grid-cols-2">
@@ -113,10 +113,10 @@ export default async function ActivityPage({ params }: Params) {
                   <Link href={`/layiheler/${p!.slug}`} className="group flex h-full flex-col justify-between gap-8 rounded-lg bg-surface p-8 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lift">
                     <span>
                       <span className="text-body-sm text-ink-mute">{p!.period}</span>
-                      <span className="mt-2 block font-display text-h3">{p!.title}</span>
+                      <span className="mt-2 block font-display font-semibold text-h3">{p!.title}</span>
                       <span className="mt-3 block text-body-sm text-ink-soft">{p!.summary}</span>
                     </span>
-                    <span className="inline-flex items-center gap-2 text-body-sm font-semibold text-petrol">Layihəyə baxın <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" /></span>
+                    <span className="inline-flex items-center gap-2 text-body-sm font-semibold text-ocean">Layihəyə baxın <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" /></span>
                   </Link>
                 </li>
               ))}
@@ -132,8 +132,8 @@ export default async function ActivityPage({ params }: Params) {
             {others.map((o) => (
               <li key={o.slug} className="border-b border-line md:border-b-0 md:border-r md:last:border-r-0">
                 <Link href={`/fealiyyetimiz/${o.slug}`} className="group flex min-h-[120px] items-center justify-between gap-4 py-6 md:px-6 md:first:pl-0">
-                  <span className="font-display text-h3 transition-transform duration-500 group-hover:translate-x-2">{o.title}</span>
-                  <ArrowRight size={22} aria-hidden className="text-petrol" />
+                  <span className="font-display font-semibold text-h3 transition-transform duration-500 group-hover:translate-x-2">{o.title}</span>
+                  <ArrowRight size={22} aria-hidden className="text-ocean" />
                 </Link>
               </li>
             ))}

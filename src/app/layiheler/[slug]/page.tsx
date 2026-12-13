@@ -40,17 +40,17 @@ export default async function ProjectPage({ params }: Params) {
         <div className="wrap">
           <Breadcrumbs items={[{ href: '/layiheler', label: 'Layihələr' }, { label: p.title }]} />
           <div className="mt-10 flex flex-wrap gap-3 text-body-sm text-ink-mute">
-            <span className="rounded-pill bg-mint px-3 py-1 font-medium text-petrol">{p.period}</span>
+            <span className="rounded-pill bg-ice px-3 py-1 font-medium text-ocean">{p.period}</span>
             <span className="rounded-pill border border-line px-3 py-1">Rolumuz: {p.role}</span>
           </div>
           <RevealText as="h1" text={p.title} immediate className="mt-6 text-mega tracking-display" />
-          <p className="mt-6 max-w-[40ch] font-display text-h3 text-petrol">{p.subtitle}</p>
+          <p className="mt-6 max-w-[40ch] font-display font-semibold text-h3 text-ocean">{p.subtitle}</p>
           <div className="mt-6"><ReviewNote status={p.status} /></div>
         </div>
       </section>
 
       <div className="wrap">
-        <Parallax className="aspect-[16/10] rounded-xl bg-mint md:aspect-[21/9]" amount={50}>
+        <Parallax className="aspect-[16/10] rounded-xl bg-ice md:aspect-[21/9]" amount={50}>
           <Image src={heroImage.src} alt={heroImage.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: heroImage.focus }} />
         </Parallax>
         <PhotoNote media={heroImage} />
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: Params) {
                   <div key={f.label} className="border-t border-line pt-5">
                     <dt className="sr-only">{f.label}</dt>
                     <dd>
-                      <span className="block font-display text-h1 leading-none text-petrol">{f.value}</span>
+                      <span className="block font-display font-semibold text-h1 leading-none text-ocean">{f.value}</span>
                       <span className="mt-2 block text-body-sm text-ink-soft">{f.label}</span>
                     </dd>
                   </div>
@@ -91,12 +91,12 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       {p.milestones.length > 0 && (
-        <section aria-labelledby="ms-title" className="bg-petrol-900 text-white">
+        <section aria-labelledby="ms-title" className="bg-navy text-white">
           <div className="wrap section grid-12 gap-y-12">
             <div className="col-span-4 md:col-span-8 lg:col-span-4">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
                 <RevealText as="h2" id="ms-title" text="Yol xəritəsi" className="text-h2 tracking-display text-white" />
-                <p className="mt-6 max-w-[36ch] text-body text-aqua">{p.milestones[0].dateLabel} – {p.milestones[p.milestones.length - 1].dateLabel}. Hər addımın mənbəyi göstərilib.</p>
+                <p className="mt-6 max-w-[36ch] text-body text-sky">{p.milestones[0].dateLabel} – {p.milestones[p.milestones.length - 1].dateLabel}. Hər addımın mənbəyi göstərilib.</p>
               </div>
             </div>
             <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6">

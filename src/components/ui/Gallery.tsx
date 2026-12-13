@@ -57,7 +57,7 @@ export function Gallery({ images, title = t.common.gallery }: { images: Media[];
               ref={(el) => { thumbs.current[i] = el; }}
               type="button"
               onClick={() => setIndex(i)}
-              className="img-zoom group relative block h-full min-h-[160px] w-full overflow-hidden rounded-lg bg-mint"
+              className="img-zoom group relative block h-full min-h-[160px] w-full overflow-hidden rounded-lg bg-ice"
               aria-label={`${img.alt}. Böyüt`}
             >
               <Image src={img.src} alt="" fill sizes="(min-width: 820px) 40vw, 50vw" className="object-cover" style={{ objectPosition: img.focus }} />
@@ -73,7 +73,7 @@ export function Gallery({ images, title = t.common.gallery }: { images: Media[];
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="fixed inset-0 z-[80] flex flex-col bg-petrol-900/95 p-4 backdrop-blur md:p-8"
+            className="fixed inset-0 z-[80] flex flex-col bg-navy/95 p-4 backdrop-blur md:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -96,7 +96,7 @@ export function Gallery({ images, title = t.common.gallery }: { images: Media[];
               <button type="button" onClick={() => step(-1)} className="grid h-12 w-12 place-items-center rounded-pill bg-white/10 hover:bg-white/20" aria-label={t.common.previous}>
                 <ChevronLeft size={22} aria-hidden />
               </button>
-              <p className="max-w-[60ch] text-center text-body-sm text-aqua">{current.alt}</p>
+              <p className="max-w-[60ch] text-center text-body-sm text-sky">{current.alt}</p>
               <button type="button" onClick={() => step(1)} className="grid h-12 w-12 place-items-center rounded-pill bg-white/10 hover:bg-white/20" aria-label={t.common.next}>
                 <ChevronRight size={22} aria-hidden />
               </button>

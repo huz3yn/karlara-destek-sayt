@@ -46,11 +46,11 @@ export default async function JoinPage({ searchParams }: Props) {
               const Icon = icons[k];
               return (
                 <li key={k}>
-                  <Link href={`/qosul?forma=${k}#muraciet`} className="group flex h-full flex-col rounded-lg border border-line bg-surface p-7 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-petrol">
-                    <Icon size={28} aria-hidden className="text-petrol" />
-                    <span className="mt-6 font-display text-h4">{formConfig[k].title}</span>
+                  <Link href={`/qosul?forma=${k}#muraciet`} className="group flex h-full flex-col rounded-lg border border-line bg-surface p-7 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ocean">
+                    <Icon size={28} aria-hidden className="text-ocean" />
+                    <span className="mt-6 font-display font-semibold text-h4">{formConfig[k].title}</span>
                     <span className="mt-2 text-body-sm text-ink-soft">{who[k]}</span>
-                    <span className="mt-6 text-body-sm font-semibold text-petrol"><span className="draw-line pb-0.5">Formanı açın</span></span>
+                    <span className="mt-6 text-body-sm font-semibold text-ocean"><span className="draw-line pb-0.5">Formanı açın</span></span>
                   </Link>
                 </li>
               );
@@ -59,7 +59,7 @@ export default async function JoinPage({ searchParams }: Props) {
         </div>
       </section>
 
-      <section id="muraciet" aria-labelledby="form-title" className="section scroll-mt-[var(--header-h)] bg-mint">
+      <section id="muraciet" aria-labelledby="form-title" className="section scroll-mt-[var(--header-h)] bg-ice">
         <div className="wrap grid-12 gap-y-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">

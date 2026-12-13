@@ -32,7 +32,7 @@ export function AlphabetExplorer() {
           maxLength={24}
           autoComplete="given-name"
           onChange={(e) => setName(e.target.value)}
-          className="field mt-2 font-display text-h4"
+          className="field mt-2 font-display font-semibold text-h4"
           aria-describedby={`${uid}-hint`}
         />
         <p id={`${uid}-hint`} className="field-hint">Barmaq əlifbası ilə adınızı neçə işarə ilə göstərəcəyinizi görün.</p>
@@ -50,7 +50,7 @@ export function AlphabetExplorer() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="grid h-16 w-14 place-items-center rounded bg-petrol font-display text-h3 text-white"
+                      className="grid h-16 w-14 place-items-center rounded bg-ocean font-display font-semibold text-h3 text-white"
                     >
                       {ch}
                     </motion.li>
@@ -80,8 +80,8 @@ export function AlphabetExplorer() {
             <li
               key={ch}
               className={cx(
-                'grid aspect-square place-items-center rounded-sm border font-display text-h4 transition-colors duration-300',
-                used.has(ch) ? 'border-petrol bg-aqua text-petrol-900' : 'border-line text-ink-mute',
+                'grid aspect-square place-items-center rounded-sm border font-display font-semibold text-h4 transition-colors duration-300',
+                used.has(ch) ? 'border-ocean bg-sky text-navy' : 'border-line text-ink-mute',
               )}
             >
               {ch}

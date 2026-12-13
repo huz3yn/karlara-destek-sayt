@@ -1,62 +1,78 @@
 /*
- * Karlara Dəstək design tokens.
- * Verified brand colours (sampled 2026-12-12 from the organization's Instagram post templates):
- *   petrol  #025B69  (footer band of every festival post)
- *   aqua    #BCDFE1  (wave highlight in the same template)
- *   paper   #FBFDFC  (template background)
- * Proposed extensions: petrol tints, ink, amber accent, state colours.
- * Values are RGB triplets so Tailwind can apply alpha: rgb(var(--c-petrol) / 0.5).
+ * Karlara Dəstək design tokens: "Blue Horizon" identity (2026-12-13).
+ * Navy and Ocean are the anchors, Electric and Sky the controlled accents,
+ * Ice and Cloud the open content grounds.
+ * Contrast (WCAG 2.2), checked with a script:
+ *   ocean   on white 5.77, on cloud 5.51, on ice 5.09   -> links, primary buttons
+ *   white   on ocean 5.77, on navy 14.0                 -> text on dark/brand grounds
+ *   sky     on navy 8.44, electric on navy 4.63          -> accents on dark grounds only
+ *   ink-soft on cloud 7.2, ink-mute on ice 4.8           -> secondary and meta text
+ *   electric on white 3.03                               -> strokes and graphics only, never text
+ * Values are RGB triplets so Tailwind can apply alpha: rgb(var(--c-ocean) / 0.5).
  */
 :root {
-  --c-petrol: 2 91 105;        /* #025B69 primary */
-  --c-petrol-700: 2 74 86;     /* #024A56 hover */
-  --c-petrol-800: 1 58 68;     /* #013A44 */
-  --c-petrol-900: 1 40 47;     /* #01282F dark surfaces */
-  --c-aqua: 188 223 225;       /* #BCDFE1 secondary */
-  --c-aqua-soft: 222 239 240;  /* #DEEFF0 */
-  --c-mint: 236 246 245;       /* #ECF6F5 soft surface */
-  --c-paper: 251 253 252;      /* #FBFDFC page */
+  --c-navy-950: 10 29 61;      /* #0A1D3D deepest ground (gradient start, footer) */
+  --c-navy: 16 43 85;          /* #102B55 Deep Navy: primary dark anchor */
+  --c-navy-700: 23 64 122;     /* #17407A */
+  --c-ocean: 23 105 170;       /* #1769AA Ocean Blue: primary interactive */
+  --c-ocean-700: 17 83 133;    /* #115385 hover / pressed */
+  --c-electric: 49 158 208;    /* #319ED0 Electric Blue: lines, nodes, accents */
+  --c-sky: 131 213 232;        /* #83D5E8 Sky Cyan: accent on dark grounds */
+  --c-ice: 229 243 250;        /* #E5F3FA Ice Blue: soft sections */
+  --c-cloud: 247 250 253;      /* #F7FAFD Cloud White: page */
   --c-surface: 255 255 255;    /* #FFFFFF cards, forms */
-  --c-ink: 14 28 38;           /* #0E1C26 text primary */
-  --c-ink-soft: 66 86 99;      /* #425663 text secondary (7.1:1 on paper) */
-  --c-ink-mute: 98 116 128;    /* #627480 meta text (4.8:1 on paper) */
-  --c-line: 211 227 226;       /* #D3E3E2 borders */
-  --c-line-strong: 148 178 180;/* #94B2B4 input borders (3.1:1 non-text) */
-  --c-amber: 242 169 59;       /* #F2A93B warm accent, strokes and focus */
-  --c-amber-deep: 158 94 0;    /* #9E5E00 amber text on light grounds */
-  --c-navy: 31 58 128;         /* #1F3A80 jestdili.az platform colour */
+  --c-ink: 23 43 69;           /* #172B45 Dark Text */
+  --c-ink-soft: 63 86 112;     /* #3F5670 secondary text (7.2:1 on cloud) */
+  --c-ink-mute: 86 108 130;    /* #566C82 meta text (4.8:1 on ice) */
+  --c-line: 214 228 239;       /* #D6E4EF hairlines */
+  --c-line-strong: 111 140 168;/* #6F8CA8 input borders (3.4:1, non-text) */
+  --c-warn: 138 82 0;          /* #8A5200 "needs approval" text */
+  --c-warn-bg: 255 243 214;    /* #FFF3D6 */
   --c-success: 22 112 70;      /* #167046 */
   --c-danger: 180 35 24;       /* #B42318 */
+
+  /* Art-directed gradients: used on the hero, deep panels and the primary button only */
+  --grad-deep: radial-gradient(120% 90% at 85% 10%, rgb(23 105 170 / 0.55) 0%, rgb(23 105 170 / 0) 55%),
+    linear-gradient(160deg, rgb(10 29 61) 0%, rgb(16 43 85) 48%, rgb(23 64 122) 100%);
+  --grad-ocean: linear-gradient(135deg, rgb(23 105 170) 0%, rgb(17 83 133) 100%);
+  --grad-signal: linear-gradient(90deg, rgb(49 158 208) 0%, rgb(131 213 232) 100%);
+  --grad-ice: linear-gradient(180deg, rgb(229 243 250) 0%, rgb(247 250 253) 100%);
 
   --font-scale: 1;
   --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
   --section-y: clamp(5rem, 3rem + 7vw, 10rem);
   --header-h: 76px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --focus-ring: 0 0 0 3px rgb(var(--c-amber)), 0 0 0 5px rgb(var(--c-petrol-900));
+  /* Two-band ring: the navy band reads on light grounds, the sky band on dark ones */
+  --focus-ring: 0 0 0 2px rgb(255 255 255), 0 0 0 4px rgb(var(--c-navy-950)), 0 0 0 6px rgb(var(--c-sky));
 }
 
 /* Accessibility toolbar: text size */
 :root[data-text='lg'] { --font-scale: 1.125; }
 :root[data-text='xl'] { --font-scale: 1.25; }
 
-/* Accessibility toolbar: high contrast */
+/* Accessibility toolbar: high contrast. Gradients flatten to solid colours. */
 :root[data-contrast='high'] {
-  --c-petrol: 0 62 74;
-  --c-petrol-700: 0 45 54;
-  --c-petrol-800: 0 30 36;
-  --c-petrol-900: 0 0 0;
-  --c-aqua: 255 255 255;
-  --c-aqua-soft: 255 255 255;
-  --c-mint: 255 255 255;
-  --c-paper: 255 255 255;
+  --c-navy-950: 0 0 0;
+  --c-navy: 0 0 0;
+  --c-navy-700: 0 0 0;
+  --c-ocean: 0 56 112;
+  --c-ocean-700: 0 30 66;
+  --c-electric: 0 56 112;
+  --c-sky: 255 255 255;
+  --c-ice: 255 255 255;
+  --c-cloud: 255 255 255;
   --c-surface: 255 255 255;
   --c-ink: 0 0 0;
   --c-ink-soft: 20 20 20;
   --c-ink-mute: 40 40 40;
   --c-line: 0 0 0;
   --c-line-strong: 0 0 0;
-  --c-amber: 255 196 0;
-  --c-amber-deep: 0 0 0;
-  --focus-ring: 0 0 0 3px rgb(255 196 0), 0 0 0 6px rgb(0 0 0);
+  --c-warn: 0 0 0;
+  --c-warn-bg: 255 255 255;
+  --grad-deep: linear-gradient(#000, #000);
+  --grad-ocean: linear-gradient(rgb(0 56 112), rgb(0 56 112));
+  --grad-signal: linear-gradient(#fff, #fff);
+  --grad-ice: linear-gradient(#fff, #fff);
+  --focus-ring: 0 0 0 3px rgb(255 214 0), 0 0 0 6px rgb(0 0 0);
 }

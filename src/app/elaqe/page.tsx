@@ -28,12 +28,12 @@ function ChannelList({ items }: { items: ContactChannel[] }) {
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="group flex min-h-[72px] items-center gap-5 py-4"
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-pill bg-mint text-petrol transition-colors group-hover:bg-petrol group-hover:text-white" aria-hidden>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-pill bg-ice text-ocean transition-colors group-hover:bg-ocean group-hover:text-white" aria-hidden>
                 <Icon size={20} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-body-sm text-ink-mute">{c.label}</span>
-                <span className="block truncate font-display text-h4"><span className="draw-line pb-0.5">{c.value}</span></span>
+                <span className="block truncate font-display font-semibold text-h4"><span className="draw-line pb-0.5">{c.value}</span></span>
               </span>
               {external && <ArrowUpRight size={18} aria-hidden className="shrink-0 text-ink-mute" />}
               {external && ext}
@@ -69,8 +69,8 @@ export default function ContactPage() {
             <p className="mt-2 text-body-sm text-ink-soft">Lüğət və layihə ilə bağlı suallar üçün platformada dərc olunmuş əlaqə vasitələri.</p>
             <div className="mt-6"><ChannelList items={project} /></div>
 
-            <div className="mt-14 rounded-lg bg-mint p-6">
-              <h2 className="flex items-center gap-2 font-sans text-body font-semibold"><MapPin size={18} aria-hidden className="text-petrol" /> Ünvan</h2>
+            <div className="mt-14 rounded-lg bg-ice p-6">
+              <h2 className="flex items-center gap-2 font-sans text-body font-semibold"><MapPin size={18} aria-hidden className="text-ocean" /> Ünvan</h2>
               {address ? (
                 <p className="mt-2 text-body">{address.street}, {address.district}, {address.city}</p>
               ) : (

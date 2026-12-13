@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Globe, Phone, MessageCircle, Mail, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
-import { GestureLine } from '@/components/motion/GestureLine';
+import { SignalField } from '@/components/motion/SignalField';
 import { mainNav, joinLink } from '@/content/nav';
 import { contactChannels, site } from '@/content/site';
 import { t } from '@/i18n/az';
@@ -24,20 +24,21 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-petrol-900 text-white">
-      <GestureLine name="flow" className="pointer-events-none absolute -right-24 -top-10 w-[640px] max-w-none text-white/10" strokeWidth={1.5} tip={false} />
+    <footer className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <SignalField variant="band" className="absolute inset-x-0 top-0 -z-10 h-56 opacity-40" delay={0} />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/40 to-transparent" />
       <div className="wrap relative pb-28 pt-20 md:pb-12">
         <div className="grid-12 gap-y-14">
           <div className="col-span-4 md:col-span-8 lg:col-span-5">
             <Logo tone="light" />
-            <p className="mt-8 max-w-[28ch] font-display text-h3 text-white">{site.socialLine}</p>
-            <p className="mt-5 max-w-[46ch] text-body-sm text-aqua">
+            <p className="mt-8 max-w-[22ch] font-display text-h3 font-bold tracking-tightish text-white">{site.socialLine}</p>
+            <p className="mt-5 max-w-[46ch] text-body-sm text-sky">
               {site.legalName}. {site.mission}.
             </p>
           </div>
 
           <nav aria-label="Sayt xəritəsi" className="col-span-2 md:col-span-3 lg:col-span-2">
-            <h2 className="font-sans text-body-sm font-semibold text-aqua">Sayt</h2>
+            <h2 className="font-sans text-body-sm font-semibold text-sky">Sayt</h2>
             <ul className="mt-4 space-y-1">
               {[...mainNav, joinLink].map((item) => (
                 <li key={item.href}>
@@ -50,14 +51,14 @@ export function Footer() {
           </nav>
 
           <div className="col-span-4 md:col-span-5 lg:col-span-5">
-            <h2 className="font-sans text-body-sm font-semibold text-aqua">Əlaqə</h2>
+            <h2 className="font-sans text-body-sm font-semibold text-sky">Əlaqə</h2>
             <ul className="mt-4 space-y-1">
               {own.map((c) => {
                 const Icon = icons[c.kind];
                 return (
                   <li key={c.href}>
                     <a href={c.href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[44px] items-center gap-3 text-body text-white">
-                      <Icon size={18} aria-hidden className="text-amber" />
+                      <Icon size={18} aria-hidden className="text-electric" />
                       <span className="draw-line pb-0.5">{c.value}</span>
                       <ArrowUpRight size={16} aria-hidden className="opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       <span className="sr-only">({t.common.externalLink})</span>
@@ -66,7 +67,7 @@ export function Footer() {
                 );
               })}
             </ul>
-            <h3 className="mt-8 font-sans text-body-sm font-semibold text-aqua">Jestdili.az layihəsi</h3>
+            <h3 className="mt-8 font-sans text-body-sm font-semibold text-sky">Jestdili.az layihəsi</h3>
             <ul className="mt-3 space-y-1">
               {project.map((c) => {
                 const Icon = icons[c.kind];
@@ -78,7 +79,7 @@ export function Footer() {
                       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className="inline-flex min-h-[40px] items-center gap-3 text-body-sm text-white/85 hover:text-white"
                     >
-                      <Icon size={16} aria-hidden className="text-aqua" />
+                      <Icon size={16} aria-hidden className="text-sky" />
                       <span className="draw-line pb-0.5">
                         <span className="sr-only">{c.label}: </span>
                         {c.value}

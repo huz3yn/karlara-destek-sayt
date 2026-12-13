@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { SignalField } from '@/components/motion/SignalField';
 import { mainNav, joinLink } from '@/content/nav';
 import { contactChannels } from '@/content/site';
 import { t } from '@/i18n/az';
@@ -57,20 +58,22 @@ export function Header() {
   }, [open]);
 
   const instagram = contactChannels.find((c) => c.kind === 'instagram')!;
+  // Over the navy home hero the bar is transparent, so its content turns light
+  const overDark = open || (pathname === '/' && !scrolled);
 
   return (
     <header
       className={cx(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,height] duration-500 ease-out',
-        open ? 'bg-transparent' : scrolled ? 'bg-paper/90 shadow-[0_1px_0_rgb(var(--c-line))] backdrop-blur-md' : 'bg-transparent',
+        open ? 'bg-transparent' : scrolled ? 'bg-cloud/85 shadow-header backdrop-blur-xl' : 'bg-transparent',
       )}
     >
       <div className={cx('wrap flex items-center justify-between gap-6 transition-[height] duration-500 ease-out', scrolled ? 'h-16' : 'h-[76px]')}>
         <div className="relative z-[2]">
-          <Logo tone={open ? 'light' : 'dark'} />
+          <Logo tone={overDark ? 'light' : 'dark'} />
         </div>
 
-        <nav aria-label={t.nav.label} className="hidden lg:block">
+        <nav aria-label={t.nav.label} className="kd-nav-desktop hidden lg:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
@@ -81,14 +84,14 @@ export function Header() {
                     aria-current={active ? 'page' : undefined}
                     className={cx(
                       'relative inline-flex min-h-[44px] items-center px-3 text-body-sm font-medium transition-colors xl:px-4',
-                      active ? 'text-petrol' : 'text-ink-soft hover:text-ink',
+                      overDark ? (active ? 'text-white' : 'text-white/75 hover:text-white') : active ? 'text-ocean' : 'text-ink-soft hover:text-ink',
                     )}
                   >
                     <span className="draw-line pb-0.5">{item.label}</span>
                     {active && (
                       <motion.span
                         layoutId="nav-indicator"
-                        className="absolute inset-x-3 bottom-1.5 h-[2px] rounded-pill bg-petrol xl:inset-x-4"
+                        className={cx('absolute inset-x-3 bottom-1.5 h-[2px] rounded-pill xl:inset-x-4', overDark ? 'bg-sky' : 'bg-signal')}
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -104,7 +107,7 @@ export function Header() {
             <Link
               href={joinLink.href}
               aria-current={isActive(pathname, joinLink.href) ? 'page' : undefined}
-              className={cx('btn min-h-[44px] px-5', open ? 'btn-light' : 'btn-primary')}
+              className={cx('btn min-h-[44px] whitespace-nowrap px-5', overDark ? 'btn-light' : 'btn-primary')}
             >
               {joinLink.label}
             </Link>
@@ -113,8 +116,8 @@ export function Header() {
             ref={toggleRef}
             type="button"
             className={cx(
-              'grid h-12 w-12 place-items-center rounded-pill transition-colors lg:hidden',
-              open ? 'bg-white/10 text-white' : 'bg-mint text-ink hover:bg-aqua',
+              'kd-nav-toggle grid h-12 w-12 place-items-center rounded-pill transition-colors lg:hidden',
+              overDark ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-ice text-navy hover:bg-sky/60',
             )}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -131,7 +134,7 @@ export function Header() {
           <motion.div
             id="mobile-menu"
             ref={menuRef}
-            className="fixed inset-0 z-[1] flex flex-col overflow-y-auto bg-petrol-900 pt-[96px] text-white lg:hidden"
+            className="kd-nav-mobile ground-deep fixed inset-0 z-[1] flex flex-col overflow-y-auto pt-[96px] text-white lg:hidden"
             initial={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
             animate={{ clipPath: 'circle(150% at calc(100% - 48px) 38px)' }}
             exit={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
@@ -150,7 +153,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={pathname === item.href || (item.href !== '/' && isActive(pathname, item.href)) ? 'page' : undefined}
-                      className="flex min-h-[64px] items-center justify-between font-display text-[clamp(1.75rem,7vw,2.5rem)] aria-[current=page]:text-amber"
+                      className="flex min-h-[64px] items-center justify-between font-display text-[clamp(1.6rem,6.5vw,2.25rem)] font-bold tracking-tightish aria-[current=page]:text-sky"
                     >
                       {item.label}
                       <ArrowUpRight size={22} aria-hidden className="opacity-50" />
@@ -159,7 +162,8 @@ export function Header() {
                 ))}
               </ul>
             </nav>
-            <div className="wrap pb-24 pt-8 text-body-sm text-aqua">
+            <SignalField variant="band" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-40 opacity-50" delay={0.3} />
+            <div className="wrap pb-24 pt-8 text-body-sm text-sky">
               <a href={instagram.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 underline underline-offset-4">
                 Instagram {instagram.value}
                 <span className="sr-only">({t.common.externalLink})</span>

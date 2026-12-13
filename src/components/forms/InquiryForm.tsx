@@ -146,7 +146,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
                 key={k}
                 className={cx(
                   'relative flex min-h-[56px] cursor-pointer items-center rounded border px-4 text-body-sm font-semibold transition-[background-color,border-color,color] duration-300',
-                  kind === k ? 'border-petrol bg-petrol text-white' : 'border-line-strong text-ink hover:border-petrol',
+                  kind === k ? 'border-ocean bg-ocean text-white' : 'border-line-strong text-ink hover:border-ocean',
                   'has-[:focus-visible]:shadow-[var(--focus-ring)]',
                 )}
               >
@@ -228,13 +228,13 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
                   key={c}
                   className={cx(
                     'inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-pill border px-5 text-body-sm font-medium transition-[background-color,border-color,color] duration-300',
-                    checked ? 'border-petrol bg-aqua-soft text-petrol-900' : 'border-line-strong hover:border-petrol',
+                    checked ? 'border-ocean bg-ice text-navy' : 'border-line-strong hover:border-ocean',
                     'has-[:focus-visible]:shadow-[var(--focus-ring)]',
                   )}
                 >
                   <input type="radio" name={id('choice')} value={c} checked={checked} onChange={() => set('choice', c)} className="sr-only" />
-                  <span aria-hidden className={cx('grid h-4 w-4 place-items-center rounded-full border-2', checked ? 'border-petrol' : 'border-line-strong')}>
-                    {checked && <span className="h-2 w-2 rounded-full bg-petrol" />}
+                  <span aria-hidden className={cx('grid h-4 w-4 place-items-center rounded-full border-2', checked ? 'border-ocean' : 'border-line-strong')}>
+                    {checked && <span className="h-2 w-2 rounded-full bg-ocean" />}
                   </span>
                   {c}
                 </label>
@@ -271,7 +271,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
 
         <div className="md:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-body-sm text-ink-soft">
-            <input type="checkbox" id={id('consent')} aria-labelledby={id('consent-label')} checked={values.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} aria-describedby={errors.consent ? id('consent-err') : undefined} className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-[rgb(var(--c-petrol))]" />
+            <input type="checkbox" id={id('consent')} aria-labelledby={id('consent-label')} checked={values.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} aria-describedby={errors.consent ? id('consent-err') : undefined} className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-[rgb(var(--c-ocean))]" />
             <span><span id={id('consent-label')}>{t.forms.consent}</span> <span aria-hidden className="text-danger">*</span></span>
           </label>
           <ErrorText k="consent" />

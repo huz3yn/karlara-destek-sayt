@@ -37,17 +37,17 @@ export default async function ActivitiesPage() {
         </div>
       </section>
 
-      <section aria-labelledby="audience-title" className="section bg-petrol-900 text-white">
+      <section aria-labelledby="audience-title" className="section bg-navy text-white">
         <div className="wrap grid-12 gap-y-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-5">
             <RevealText as="h2" id="audience-title" text="Kimlər üçün işləyirik" className="text-h2 tracking-display text-white" />
-            <p className="mt-6 max-w-[42ch] text-body text-aqua">Ünsiyyət iki tərəflidir. Ona görə də işimiz həm eşitmə məhdudiyyətli insanlara, həm də onların ətrafındakılara yönəlib.</p>
+            <p className="mt-6 max-w-[42ch] text-body text-sky">Ünsiyyət iki tərəflidir. Ona görə də işimiz həm eşitmə məhdudiyyətli insanlara, həm də onların ətrafındakılara yönəlib.</p>
           </div>
           <ul className="col-span-4 grid gap-px overflow-hidden rounded-lg bg-white/15 sm:grid-cols-2 md:col-span-8 lg:col-span-7">
             {audiences.map((a, i) => (
-              <Reveal as="li" key={a.title} delay={i * 0.08} className="bg-petrol-900 p-7">
-                <h3 className="font-display text-h4 text-white">{a.title}</h3>
-                <p className="mt-3 text-body-sm text-aqua">{a.text}</p>
+              <Reveal as="li" key={a.title} delay={i * 0.08} className="bg-navy p-7">
+                <h3 className="font-display font-semibold text-h4 text-white">{a.title}</h3>
+                <p className="mt-3 text-body-sm text-sky">{a.text}</p>
               </Reveal>
             ))}
           </ul>

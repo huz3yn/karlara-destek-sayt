@@ -4,11 +4,11 @@ import { gesturePaths, type GestureName } from '@/components/motion/gestures';
 import { cx } from '@/lib/format';
 
 const byCategory: Record<NewsItem['category'], { g: GestureName; bg: string; fg: string }> = {
-  layihe: { g: 'sweep', bg: 'bg-petrol', fg: 'text-aqua' },
-  tedbir: { g: 'greet', bg: 'bg-aqua', fg: 'text-petrol' },
-  media: { g: 'converse', bg: 'bg-petrol-900', fg: 'text-amber' },
-  emekdasliq: { g: 'converse', bg: 'bg-mint', fg: 'text-petrol' },
-  taninma: { g: 'flow', bg: 'bg-navy', fg: 'text-amber' },
+  layihe: { g: 'sweep', bg: 'bg-ocean-grad', fg: 'text-sky' },
+  tedbir: { g: 'greet', bg: 'bg-ice', fg: 'text-ocean' },
+  media: { g: 'converse', bg: 'bg-navy', fg: 'text-sky' },
+  emekdasliq: { g: 'converse', bg: 'bg-ice-grad', fg: 'text-ocean' },
+  taninma: { g: 'flow', bg: 'bg-deep', fg: 'text-sky' },
 };
 
 /**
@@ -19,7 +19,7 @@ export function NewsCover({ item, sizes, className, priority }: { item: NewsItem
   // Very small source photos (under 500 px) would blur in a card: use the drawn cover there.
   if (item.cover && item.cover.width >= 500) {
     return (
-      <div className={cx('img-zoom relative overflow-hidden bg-mint', className)}>
+      <div className={cx('img-zoom relative overflow-hidden bg-ice', className)}>
         <Image
           src={item.cover.src}
           alt={item.cover.alt}
@@ -39,7 +39,7 @@ export function NewsCover({ item, sizes, className, priority }: { item: NewsItem
       <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" className={cx('absolute inset-0 h-full w-full transition-transform duration-1000 ease-out', look.fg)}>
         <path d={gesturePaths[look.g]} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
-      <span className={cx('absolute bottom-4 left-5 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none opacity-90', look.fg)}>{year}</span>
+      <span className={cx('absolute bottom-4 left-5 font-display font-semibold text-[clamp(2.5rem,6vw,4.5rem)] leading-none opacity-90', look.fg)}>{year}</span>
     </div>
   );
 }

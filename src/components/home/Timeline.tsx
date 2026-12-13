@@ -19,7 +19,7 @@ export function Timeline({ items, tone = 'dark' }: { items: Milestone[]; tone?: 
       <span aria-hidden className={cx('absolute bottom-2 left-[7px] top-2 w-px', dark ? 'bg-white/15' : 'bg-line')} />
       <motion.span
         aria-hidden
-        className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-amber"
+        className="absolute bottom-2 left-[7px] top-2 w-[2px] origin-top rounded-pill bg-signal"
         style={ok ? { scaleY: fill } : undefined}
       />
       {items.map((m, i) => (
@@ -32,21 +32,21 @@ export function Timeline({ items, tone = 'dark' }: { items: Milestone[]; tone?: 
         >
           <motion.span
             aria-hidden
-            className={cx('absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2', dark ? 'border-amber bg-petrol-900' : 'border-petrol bg-paper')}
+            className={cx('absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2', dark ? 'border-sky bg-navy' : 'border-ocean bg-cloud')}
             {...(ok
-              ? { initial: { scale: 0.6 }, whileInView: { scale: 1, backgroundColor: 'rgb(242,169,59)' }, viewport: { margin: '0px 0px -45% 0px' }, transition: { duration: 0.4 } }
+              ? { initial: { scale: 0.6 }, whileInView: { scale: 1, backgroundColor: 'rgb(49,158,208)' }, viewport: { margin: '0px 0px -45% 0px' }, transition: { duration: 0.4 } }
               : {})}
           />
-          <p className={cx('text-body-sm font-semibold', dark ? 'text-amber' : 'text-amber-deep')}>
+          <p className={cx('text-body-sm font-semibold', dark ? 'text-sky' : 'text-ocean')}>
             <time dateTime={m.date}>{m.dateLabel}</time>
           </p>
-          <h3 className={cx('mt-2 font-display text-h3', dark ? 'text-white' : 'text-ink')}>{m.title}</h3>
-          <p className={cx('mt-3 max-w-[48ch] text-body', dark ? 'text-aqua' : 'text-ink-soft')}>{m.text}</p>
+          <h3 className={cx('mt-2 font-display font-semibold text-h3', dark ? 'text-white' : 'text-navy')}>{m.title}</h3>
+          <p className={cx('mt-3 max-w-[48ch] text-body', dark ? 'text-sky' : 'text-ink-soft')}>{m.text}</p>
           <a
             href={m.source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={cx('mt-3 inline-flex min-h-[36px] items-center text-body-sm underline underline-offset-4', dark ? 'text-white/70 hover:text-white' : 'text-ink-mute hover:text-petrol')}
+            className={cx('mt-3 inline-flex min-h-[36px] items-center text-body-sm underline underline-offset-4', dark ? 'text-white/70 hover:text-white' : 'text-ink-mute hover:text-ocean')}
           >
             Mənbə: {m.source.label}
             <span className="sr-only"> (yeni pəncərədə açılır)</span>

@@ -33,7 +33,7 @@ export default async function AboutPage() {
       </PageHero>
 
       <div className="wrap">
-        <Parallax className="aspect-[16/10] rounded-xl bg-mint md:aspect-[21/9]" amount={50}>
+        <Parallax className="aspect-[16/10] rounded-xl bg-ice md:aspect-[21/9]" amount={50}>
           <Image src={M.festivalStage.src} alt={M.festivalStage.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: M.festivalStage.focus }} />
         </Parallax>
         <PhotoNote media={M.festivalStage} />
@@ -43,12 +43,12 @@ export default async function AboutPage() {
         <div className="wrap grid-12 gap-y-10">
           <h2 id="who" className="col-span-4 text-h2 tracking-display md:col-span-8 lg:col-span-4">Kim olduğumuz</h2>
           <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6">
-            <p className="font-display text-h3 leading-snug">{site.narrative}</p>
+            <p className="font-display font-semibold text-h3 leading-snug">{site.narrative}</p>
             <div className="mt-4"><ReviewNote status="needs-approval" /></div>
             <h3 className="mt-12 font-sans text-body font-semibold">Fəaliyyət istiqamətlərimiz</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {site.focusAreas.map((a) => (
-                <li key={a} className="rounded-pill bg-mint px-4 py-2 text-body-sm font-medium text-petrol">{a}</li>
+                <li key={a} className="rounded-pill bg-ice px-4 py-2 text-body-sm font-medium text-ocean">{a}</li>
               ))}
             </ul>
             <SourceList sources={[S.igProfile]} className="mt-8" />
@@ -56,15 +56,15 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="vision" className="bg-petrol-900 text-white">
+      <section aria-labelledby="vision" className="bg-navy text-white">
         <div className="wrap section">
           <RevealText as="h2" id="vision" text="Gələcəyə baxışımız" className="text-h2 tracking-display text-white" />
-          <p className="mt-8 max-w-[34ch] font-display text-h2 leading-tight text-aqua">{site.vision}</p>
+          <p className="mt-8 max-w-[34ch] font-display font-semibold text-h2 leading-tight text-sky">{site.vision}</p>
           <ul className="mt-16 grid gap-x-8 gap-y-10 border-t border-white/15 pt-12 sm:grid-cols-2 lg:grid-cols-5">
             {site.values.map((v, i) => (
               <li key={v.title}>
                 <Reveal delay={i * 0.06}>
-                  <h3 className="font-display text-h4 text-white">{v.title}</h3>
+                  <h3 className="font-display font-semibold text-h4 text-white">{v.title}</h3>
                   <p className="mt-3 text-body-sm text-white/75">{v.text}</p>
                 </Reveal>
               </li>
@@ -100,11 +100,11 @@ export default async function AboutPage() {
           <ul className="col-span-4 grid gap-8 sm:grid-cols-2 md:col-span-8 lg:col-span-7 lg:col-start-6">
             {team.map((p) => (
               <li key={p.name} className="rounded-lg border border-line p-8">
-                <span aria-hidden className="grid h-14 w-14 place-items-center rounded-pill bg-aqua font-display text-h4 text-petrol-900">
+                <span aria-hidden className="grid h-14 w-14 place-items-center rounded-pill bg-sky font-display font-semibold text-h4 text-navy">
                   {p.name.split(' ').map((x) => x[0]).join('')}
                 </span>
                 <h3 className="mt-6 text-h3">{p.name}</h3>
-                <p className="mt-1 text-body font-medium text-petrol">{p.role}</p>
+                <p className="mt-1 text-body font-medium text-ocean">{p.role}</p>
                 {p.note && <p className="mt-2 text-body-sm text-ink-soft">{p.note}</p>}
                 <SourceList sources={p.sources} className="mt-6" />
               </li>
@@ -113,7 +113,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="partners" className="section bg-mint">
+      <section aria-labelledby="partners" className="section bg-ice">
         <div className="wrap">
           <RevealText as="h2" id="partners" text="Tərəfdaşlar və əməkdaşlıq" className="text-h2 tracking-display" />
           <ul className="mt-12 divide-y divide-line-strong border-y border-line-strong">

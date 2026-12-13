@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Onest } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import '@/styles/globals.css';
 import { A11yProvider } from '@/components/a11y/A11yProvider';
 import { A11yToolbar } from '@/components/a11y/A11yToolbar';
@@ -9,16 +9,18 @@ import { Footer } from '@/components/layout/Footer';
 import { site } from '@/content/site';
 import { t } from '@/i18n/az';
 
-// Both faces cover every Azerbaijani letter (Ə ə Ğ ğ İ ı Ö ö Ş ş Ç ç Ü ü), checked 2026-12-12.
-// Manrope was rejected: it has no capital Ə.
-const display = Fraunces({
+// Headings: Plus Jakarta Sans 600/700/800. Text and interface: Inter 400/500/600.
+// Both cover every Azerbaijani letter (Ə ə Ğ ğ İ ı Ö ö Ş ş Ç ç Ü ü), checked against the
+// Google Fonts files on 2026-12-13. Manrope was tested and rejected: it has no capital Ə.
+const display = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700', '800'],
   variable: '--font-display',
-  axes: ['opsz', 'SOFT', 'WONK'],
   display: 'swap',
 });
-const sans = Onest({
-  subsets: ['latin', 'latin-ext', 'cyrillic'],
+const sans = Inter({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#025B69',
+  themeColor: '#102B55',
   width: 'device-width',
   initialScale: 1,
 };

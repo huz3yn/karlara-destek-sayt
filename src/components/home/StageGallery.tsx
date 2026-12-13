@@ -41,7 +41,7 @@ export function StageGallery({ images, title, text, href }: { images: Media[]; t
 
   const intro = (
     <div className="flex w-[min(80vw,30rem)] shrink-0 flex-col justify-center pr-6 lg:w-[34vw] lg:pr-16">
-      <p className="text-body-sm font-medium text-petrol">Səhnədə</p>
+      <p className="text-body-sm font-medium text-ocean">Səhnədə</p>
       <h2 id="stage-title" className="mt-4 text-h2 tracking-display">{title}</h2>
       <p className="mt-6 max-w-[40ch] text-body text-ink-soft">{text}</p>
       <Link href={href} className="btn btn-secondary mt-8 self-start px-6">
@@ -52,7 +52,7 @@ export function StageGallery({ images, title, text, href }: { images: Media[]; t
   );
 
   const frames = images.map((img, i) => (
-    <figure key={img.src} className={cx('relative shrink-0 overflow-hidden rounded-[24px] bg-mint', pinned ? shapes[i % shapes.length] : 'aspect-[4/3] w-[78vw] snap-start sm:w-[52vw]')}>
+    <figure key={img.src} className={cx('relative shrink-0 overflow-hidden rounded-[24px] bg-ice', pinned ? shapes[i % shapes.length] : 'aspect-[4/3] w-[78vw] snap-start sm:w-[52vw]')}>
       <Image src={img.src} alt={img.alt} fill sizes={pinned ? '50vw' : '80vw'} className="object-cover" style={{ objectPosition: img.focus }} />
     </figure>
   ));

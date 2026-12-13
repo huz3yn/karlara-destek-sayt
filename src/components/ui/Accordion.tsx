@@ -51,12 +51,12 @@ export function Accordion({ items, headingLevel = 3 }: { items: FaqItem[]; headi
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className="group flex min-h-[68px] w-full items-center justify-between gap-6 py-4 text-left text-h4 font-medium text-ink"
               >
-                <span className="font-display transition-colors group-hover:text-petrol">{item.q}</span>
+                <span className="font-display font-semibold transition-colors group-hover:text-ocean">{item.q}</span>
                 <span
                   aria-hidden
                   className={cx(
                     'grid h-10 w-10 shrink-0 place-items-center rounded-pill border transition-[transform,background-color,border-color] duration-500 ease-out',
-                    expanded ? 'rotate-45 border-petrol bg-petrol text-white' : 'border-line-strong text-petrol group-hover:border-petrol',
+                    expanded ? 'rotate-45 border-ocean bg-ocean text-white' : 'border-line-strong text-ocean group-hover:border-ocean',
                   )}
                 >
                   <Plus size={18} />

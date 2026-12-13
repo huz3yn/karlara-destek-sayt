@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { RevealText } from '@/components/motion/RevealText';
-import { GestureLine } from '@/components/motion/GestureLine';
-import { HeroTrail } from '@/components/motion/HeroTrail';
+import { SignalField } from '@/components/motion/SignalField';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { useMotionOK } from '@/components/a11y/A11yProvider';
 import { useFinePointer } from '@/lib/hooks';
@@ -15,6 +14,10 @@ import { site } from '@/content/site';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Opening scene on the deep navy ground: the message on the left, two festival
+ * photographs joined by the signal field on the right, a horizon line at the foot.
+ */
 export function Hero() {
   const ok = useMotionOK();
   const fine = useFinePointer();
@@ -22,12 +25,12 @@ export function Hero() {
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
   const sy = useSpring(my, { stiffness: 60, damping: 20 });
-  // Three depths: back photo, front photo, gesture line
-  const backX = useTransform(sx, (v) => v * -10);
+  const backX = useTransform(sx, (v) => v * -12);
   const backY = useTransform(sy, (v) => v * -8);
   const frontX = useTransform(sx, (v) => v * 18);
   const frontY = useTransform(sy, (v) => v * 14);
-  const lineX = useTransform(sx, (v) => v * 28);
+  const fieldX = useTransform(sx, (v) => v * 26);
+  const fieldY = useTransform(sy, (v) => v * 18);
   const pointer = ok && fine;
 
   const fade = (delay: number) =>
@@ -35,7 +38,8 @@ export function Hero() {
 
   return (
     <section
-      className="relative isolate overflow-hidden"
+      data-tone="dark"
+      className="ground-deep relative isolate overflow-hidden"
       onPointerMove={(e) => {
         if (!pointer) return;
         const r = e.currentTarget.getBoundingClientRect();
@@ -43,13 +47,13 @@ export function Hero() {
         my.set((e.clientY - r.top) / r.height - 0.5);
       }}
     >
-      {/* Slow drifting colour field: the only ambient movement on the page */}
-      <div aria-hidden data-decorative className="kd-drift pointer-events-none absolute -right-[20vw] top-[8vh] -z-10 h-[80vh] w-[80vh] rounded-full bg-aqua/50 blur-3xl" />
-      <HeroTrail className="-z-[5]" />
+      <motion.div style={pointer ? { x: fieldX, y: fieldY } : undefined} className="absolute inset-y-0 right-[-12%] -z-10 w-[92%] lg:right-[-6%] lg:w-[78%]">
+        <SignalField variant="hero" className="h-full w-full" delay={0.4} />
+      </motion.div>
 
-      <div className="wrap grid-12 min-h-[100svh] content-center gap-y-12 pb-24 pt-[calc(var(--header-h)+2.5rem)] lg:pb-20">
+      <div className="wrap grid-12 min-h-[100svh] content-center gap-y-14 pb-28 pt-[calc(var(--header-h)+3rem)] lg:pb-24">
         <div className="relative z-10 col-span-4 md:col-span-8 lg:col-span-7 lg:self-center">
-          <motion.p {...fade(0.05)} className="text-body-sm font-medium text-petrol">
+          <motion.p {...fade(0.05)} className="eyebrow on-dark">
             {site.legalName}
           </motion.p>
           <RevealText
@@ -58,37 +62,40 @@ export function Hero() {
             immediate
             delay={0.15}
             stagger={0.05}
-            className="mt-6 max-w-[15ch] text-[clamp(2.6rem,1.2rem+4.6vw,5.9rem)] leading-[0.98] tracking-display"
+            className="mt-7 max-w-[16ch] text-[clamp(2.4rem,1.3rem+4.2vw,5.25rem)] font-extrabold leading-[1.03] tracking-display text-white"
           />
-          <motion.p {...fade(0.75)} className="mt-8 max-w-[44ch] text-lead text-ink-soft">
+          <motion.p {...fade(0.75)} className="mt-8 max-w-[46ch] text-lead text-white/80">
             Eşitmə məhdudiyyətli insanların sosial və mədəni inteqrasiyasına dəstək veririk: işarət dili, təlim, sosial layihələr və maarifləndirmə ilə.
           </motion.p>
           <motion.div {...fade(0.9)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnetic>
-              <Link href="/fealiyyetimiz" className="btn btn-primary w-full px-7 sm:w-auto">
+              <Link href="/fealiyyetimiz" className="btn btn-light w-full px-7 sm:w-auto">
                 Fəaliyyətimizlə tanış olun
                 <ArrowRight size={18} aria-hidden className="btn-icon" />
               </Link>
             </Magnetic>
-            <Link href="/qosul" className="btn btn-secondary w-full px-7 sm:w-auto">
+            <Link href="/qosul" className="btn btn-ghost-light w-full px-7 sm:w-auto">
               Bizə qoşulun
             </Link>
           </motion.div>
-          <motion.p {...fade(1.05)} className="mt-10 max-w-[48ch] border-l-2 border-amber pl-4 text-body-sm text-ink-soft">
-            Birliyin yaratdığı{' '}
-            <Link href="/layiheler/dogma-jest-dili" className="link font-semibold">Jestdili.az</Link>{' '}
-            Azərbaycan dilində ilk onlayn jest dili lüğətidir.
+          <motion.p {...fade(1.05)} className="mt-12 flex max-w-[50ch] items-start gap-4 text-body-sm text-white/75">
+            <span aria-hidden className="mt-2.5 h-[2px] w-8 shrink-0 rounded-pill bg-signal" />
+            <span>
+              Birliyin yaratdığı{' '}
+              <Link href="/layiheler/dogma-jest-dili" className="font-semibold text-sky underline decoration-sky/40 underline-offset-4 hover:decoration-sky">Jestdili.az</Link>{' '}
+              Azərbaycan dilində ilk onlayn jest dili lüğətidir.
+            </span>
           </motion.p>
         </div>
 
         <div className="relative col-span-4 md:col-span-8 lg:col-span-5 lg:self-center">
-          <motion.div style={pointer ? { x: backX, y: backY } : undefined} className="relative ml-auto w-[88%] sm:w-[70%] lg:w-full">
+          <motion.div style={pointer ? { x: backX, y: backY } : undefined} className="relative ml-auto w-[86%] sm:w-[68%] lg:w-full">
             <motion.div
-              className="relative aspect-[4/5] overflow-hidden rounded-[44%_44%_28px_28px/30%_30%_28px_28px] bg-mint"
+              className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-navy-700 ring-1 ring-white/15"
               {...(ok
                 ? {
-                    initial: { clipPath: 'inset(100% 0% 0% 0%)' },
-                    animate: { clipPath: 'inset(0% 0% 0% 0%)' },
+                    initial: { clipPath: 'inset(100% 0% 0% 0% round 32px)' },
+                    animate: { clipPath: 'inset(0% 0% 0% 0% round 32px)' },
                     transition: { duration: 1.3, delay: 0.2, ease: [0.65, 0, 0.35, 1] },
                   }
                 : {})}
@@ -107,16 +114,17 @@ export function Hero() {
                   style={{ objectPosition: '58% 50%' }}
                 />
               </motion.div>
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-950/75 to-transparent" />
+              <p className="absolute bottom-4 right-5 text-[0.8125rem] text-white/90">Foto: {M.festivalApplause.context}</p>
             </motion.div>
-            <p className="mt-3 text-right text-[0.8125rem] text-ink-mute">Foto: {M.festivalApplause.context}</p>
           </motion.div>
 
           <motion.div
             style={pointer ? { x: frontX, y: frontY } : undefined}
-            className="absolute -bottom-8 left-0 w-[46%] sm:w-[38%] lg:-left-[18%] lg:w-[52%]"
+            className="absolute -bottom-10 left-0 w-[46%] sm:w-[38%] lg:-left-[16%] lg:w-[50%]"
           >
             <motion.div
-              className="relative aspect-[5/4] overflow-hidden rounded-[28px] border-[6px] border-paper bg-mint shadow-lift"
+              className="relative aspect-[5/4] overflow-hidden rounded-[22px] bg-navy-700 shadow-lift ring-4 ring-navy"
               {...(ok
                 ? { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, delay: 0.9, ease } }
                 : {})}
@@ -130,23 +138,24 @@ export function Hero() {
                 style={{ objectPosition: '50% 55%' }}
               />
             </motion.div>
-          </motion.div>
-
-          <motion.div style={pointer ? { x: lineX } : undefined} className="pointer-events-none absolute -left-[30%] top-[6%] w-[150%] text-petrol">
-            <GestureLine name="sweep" strokeWidth={2.2} delay={1.1} duration={2.4} />
+            <span aria-hidden data-decorative className="absolute -right-3 -top-3 grid h-6 w-6 place-items-center rounded-full bg-sky/20">
+              <span className="h-2.5 w-2.5 rounded-full bg-sky" />
+            </span>
           </motion.div>
         </div>
       </div>
 
+      <div aria-hidden data-decorative className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky/50 to-transparent" />
+
       <motion.a
         href="#missiya"
         {...fade(1.4)}
-        className="group absolute bottom-6 left-[var(--gutter)] hidden items-center gap-3 text-[0.8125rem] font-medium text-ink-mute lg:flex xl:left-[max(var(--gutter),calc((100vw-1440px)/2+var(--gutter)))]"
+        className="group absolute bottom-7 left-[var(--gutter)] hidden items-center gap-3 text-[0.8125rem] font-medium text-white/70 hover:text-white lg:flex xl:left-[max(var(--gutter),calc((100vw-1440px)/2+var(--gutter)))]"
       >
-        Aşağı sürüşdürün
-        <span className="relative grid h-11 w-7 place-items-start justify-center overflow-hidden rounded-pill border border-line-strong pt-2">
-          <ArrowDown size={14} aria-hidden className="kd-scroll-cue text-petrol" />
+        <span className="relative grid h-11 w-7 place-items-start justify-center overflow-hidden rounded-pill border border-white/30 pt-2">
+          <ArrowDown size={14} aria-hidden className="kd-scroll-cue text-sky" />
         </span>
+        Aşağı sürüşdürün
       </motion.a>
     </section>
   );

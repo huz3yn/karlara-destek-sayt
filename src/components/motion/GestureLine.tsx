@@ -29,7 +29,7 @@ export function GestureLine({
   strokeWidth = 2,
   tip = true,
   color = 'currentColor',
-  tipColor = 'rgb(var(--c-amber))',
+  tipColor = 'rgb(var(--c-electric))',
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const ok = useMotionOK();

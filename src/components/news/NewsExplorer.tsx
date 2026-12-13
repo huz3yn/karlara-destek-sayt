@@ -36,12 +36,12 @@ export function NewsExplorer({ items, categories }: Props) {
                 onClick={() => setActive(key)}
                 className={cx(
                   'relative inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-pill border px-5 text-body-sm font-semibold transition-colors duration-300',
-                  on ? 'border-petrol text-white' : 'border-line-strong text-ink-soft hover:border-petrol hover:text-ink',
+                  on ? 'border-ocean text-white' : 'border-line-strong text-ink-soft hover:border-ocean hover:text-ink',
                 )}
               >
-                {on && <motion.span layoutId="news-filter-pill" className="absolute inset-0 -z-0 rounded-pill bg-petrol" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+                {on && <motion.span layoutId="news-filter-pill" className="absolute inset-0 -z-0 rounded-pill bg-ocean" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                 <span className="relative">{label}</span>
-                <span className={cx('relative rounded-pill px-2 text-[0.75rem]', on ? 'bg-white/20' : 'bg-mint text-petrol')}>{count}</span>
+                <span className={cx('relative rounded-pill px-2 text-[0.75rem]', on ? 'bg-white/20' : 'bg-ice text-ocean')}>{count}</span>
               </button>
             );
           })}

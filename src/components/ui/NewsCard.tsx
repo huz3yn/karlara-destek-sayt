@@ -15,7 +15,7 @@ export function NewsCard({ item, size = 'md', headingLevel = 3 }: { item: NewsIt
         className={cx('rounded-lg', size === 'lg' ? 'aspect-[16/10]' : 'aspect-[4/3]')}
       />
       <div className="mt-5 flex items-center gap-3 text-body-sm text-ink-mute">
-        <span className="rounded-pill bg-mint px-3 py-1 font-medium text-petrol">{newsCategories[item.category]}</span>
+        <span className="rounded-pill bg-ice px-3 py-1 font-medium text-ocean">{newsCategories[item.category]}</span>
         {item.date ? <time dateTime={item.date}>{formatNewsDate(item.date)}</time> : <span>{formatNewsDate('')}</span>}
       </div>
       <H className={cx('mt-3 text-balance', size === 'lg' ? 'text-h3' : 'text-h4')}>

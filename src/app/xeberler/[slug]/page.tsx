@@ -51,7 +51,7 @@ export default async function NewsArticle({ params }: Params) {
         <div className="wrap">
           <Breadcrumbs items={[{ href: '/xeberler', label: 'Xəbərlər' }, { label: item.title }]} />
           <div className="mt-10 flex flex-wrap items-center gap-3 text-body-sm text-ink-mute">
-            <span className="rounded-pill bg-mint px-3 py-1 font-medium text-petrol">{newsCategories[item.category]}</span>
+            <span className="rounded-pill bg-ice px-3 py-1 font-medium text-ocean">{newsCategories[item.category]}</span>
             {item.date ? <time dateTime={item.date}>{formatNewsDate(item.date)}</time> : <span>{formatNewsDate('')}</span>}
           </div>
           <RevealText as="h1" text={item.title} immediate className="mt-6 max-w-[22ch] text-[clamp(2.25rem,1.3rem+3.4vw,4.5rem)] leading-[1.02] tracking-display" />
@@ -63,11 +63,11 @@ export default async function NewsArticle({ params }: Params) {
       <div className="wrap">
         {item.cover && item.cover.width < 1000 ? (
           /* Low-resolution source: kept near its own size so it stays sharp */
-          <div className="relative overflow-hidden rounded-xl bg-mint" style={{ aspectRatio: `${item.cover.width} / ${item.cover.height}`, maxWidth: item.cover.width * 1.6 }}>
+          <div className="relative overflow-hidden rounded-xl bg-ice" style={{ aspectRatio: `${item.cover.width} / ${item.cover.height}`, maxWidth: item.cover.width * 1.6 }}>
             <Image src={item.cover.src} alt={item.cover.alt} fill priority sizes={`${Math.round(item.cover.width * 1.6)}px`} className="object-cover" />
           </div>
         ) : item.cover ? (
-          <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-mint md:aspect-[21/9]">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-ice md:aspect-[21/9]">
             <Image src={item.cover.src} alt={item.cover.alt} fill priority sizes="(min-width: 1440px) 1340px, 100vw" className="object-cover" style={{ objectPosition: item.cover.focus }} />
           </div>
         ) : (
@@ -99,7 +99,7 @@ export default async function NewsArticle({ params }: Params) {
             {project && (
               <div>
                 <h2 className="font-sans text-body-sm font-semibold text-ink">Əlaqəli layihə</h2>
-                <Link href={`/layiheler/${project.slug}`} className="link mt-2 inline-flex min-h-[40px] items-center font-display text-h4">{project.title}</Link>
+                <Link href={`/layiheler/${project.slug}`} className="link mt-2 inline-flex min-h-[40px] items-center font-display font-semibold text-h4">{project.title}</Link>
               </div>
             )}
             <div>

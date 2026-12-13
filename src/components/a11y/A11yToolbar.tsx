@@ -76,7 +76,7 @@ export function A11yToolbar() {
                   setOpen(false);
                   buttonRef.current?.focus();
                 }}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-pill text-ink-soft hover:bg-mint"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-pill text-ink-soft hover:bg-ice"
                 aria-label={t.a11y.close}
               >
                 <X size={20} aria-hidden />
@@ -85,7 +85,7 @@ export function A11yToolbar() {
 
             <fieldset className="mt-5">
               <legend className="text-body-sm font-semibold">{t.a11y.textSize}</legend>
-              <div className="mt-2 grid grid-cols-3 gap-1 rounded-pill bg-mint p-1">
+              <div className="mt-2 grid grid-cols-3 gap-1 rounded-pill bg-ice p-1">
                 {(['md', 'lg', 'xl'] as const).map((size, i) => (
                   <button
                     key={size}
@@ -94,7 +94,7 @@ export function A11yToolbar() {
                     onClick={() => setPref('text', size)}
                     className={cx(
                       'min-h-[44px] rounded-pill font-semibold transition-colors',
-                      prefs.text === size ? 'bg-petrol text-white' : 'text-ink-soft hover:bg-white',
+                      prefs.text === size ? 'bg-ocean text-white' : 'text-ink-soft hover:bg-white',
                     )}
                     style={{ fontSize: `${0.875 + i * 0.125}rem` }}
                   >
@@ -121,7 +121,7 @@ export function A11yToolbar() {
                         aria-hidden
                         className={cx(
                           'relative h-7 w-12 shrink-0 rounded-pill border-2 transition-colors',
-                          checked ? 'border-petrol bg-petrol' : 'border-line-strong bg-white',
+                          checked ? 'border-ocean bg-ocean' : 'border-line-strong bg-white',
                         )}
                       >
                         <span
@@ -144,7 +144,7 @@ export function A11yToolbar() {
               type="button"
               onClick={reset}
               disabled={!changed}
-              className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-body-sm font-semibold text-petrol disabled:opacity-40"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-body-sm font-semibold text-ocean disabled:opacity-40"
             >
               <RotateCcw size={16} aria-hidden />
               {t.a11y.reset}
@@ -159,7 +159,7 @@ export function A11yToolbar() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={t.a11y.open}
-        className="grid h-14 w-14 place-items-center rounded-pill bg-petrol-900 text-white shadow-lift transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
+        className="grid h-14 w-14 place-items-center rounded-pill bg-navy text-white shadow-lift transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
       >
         <Accessibility size={26} aria-hidden />
       </button>

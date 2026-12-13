@@ -45,21 +45,21 @@ export function ActivitiesIndex({ activities, headingLevel = 3 }: { activities: 
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
             >
-              <H className="font-display text-[clamp(2rem,1.2rem+3vw,4rem)] leading-none tracking-display transition-transform duration-500 ease-out md:group-hover:translate-x-3">
+              <H className="font-display font-semibold text-[clamp(2rem,1.2rem+3vw,4rem)] leading-none tracking-display transition-transform duration-500 ease-out md:group-hover:translate-x-3">
                 {a.title}
               </H>
               <p className="col-span-2 row-start-2 max-w-[46ch] text-body text-ink-soft md:col-span-1 md:row-start-auto">{a.summary}</p>
               <span
                 className={cx(
                   'col-start-2 row-start-1 grid h-12 w-12 place-items-center rounded-pill border transition-[background-color,border-color,color,transform] duration-500 ease-out md:col-start-auto md:row-start-auto',
-                  'border-ink/20 text-petrol group-hover:rotate-45 group-hover:border-petrol group-hover:bg-petrol group-hover:text-white',
+                  'border-ink/20 text-ocean group-hover:rotate-45 group-hover:border-ocean group-hover:bg-ocean group-hover:text-white',
                 )}
                 aria-hidden
               >
                 <ArrowUpRight size={20} />
               </span>
               {!follow && (
-                <span className="relative col-span-2 row-start-3 mt-2 block aspect-[16/9] overflow-hidden rounded-lg bg-mint md:hidden">
+                <span className="relative col-span-2 row-start-3 mt-2 block aspect-[16/9] overflow-hidden rounded-lg bg-ice md:hidden">
                   <Image src={a.cover.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: a.cover.focus }} />
                 </span>
               )}

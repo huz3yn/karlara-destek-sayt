@@ -48,7 +48,7 @@ Eşitmə məhdudiyyətli insanların sosial və mədəni inteqrasiyasına dəst�
 
 ## Texnologiya
 
-Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3, Motion. Şriftlər: Fraunces (başlıqlar) və Onest (mətn), hər ikisi Ə hərfini dəstəkləyir.
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3, Motion. Şriftlər: Plus Jakarta Sans (başlıqlar) və Inter (mətn), hər ikisi bütün Azərbaycan hərflərini (Ə, Ğ, İ, ı, Ö, Ş, Ç, Ü) dəstəkləyir. Rəng palitrası: “Blue Horizon” (tünd göy, okean mavisi, səma mavisi).
 
 ```bash
 npm install
