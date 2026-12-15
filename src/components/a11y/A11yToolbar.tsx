@@ -5,18 +5,20 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Accessibility, X, RotateCcw } from 'lucide-react';
 import { useA11y } from './A11yProvider';
 import type { A11yPrefs } from './prefs';
-import { t } from '@/i18n/az';
+import { useT } from '@/i18n/client';
 import { cx } from '@/lib/format';
 
 type SwitchKey = 'contrast' | 'motion' | 'focus' | 'readable';
-const switches: { key: SwitchKey; on: A11yPrefs[SwitchKey]; off: A11yPrefs[SwitchKey]; label: string }[] = [
-  { key: 'contrast', on: 'high', off: 'normal', label: t.a11y.contrast },
-  { key: 'motion', on: 'reduce', off: 'auto', label: t.a11y.motion },
-  { key: 'focus', on: 'strong', off: 'normal', label: t.a11y.focus },
-  { key: 'readable', on: 'on', off: 'off', label: t.a11y.readable },
+const switchDefs: { key: SwitchKey; on: A11yPrefs[SwitchKey]; off: A11yPrefs[SwitchKey] }[] = [
+  { key: 'contrast', on: 'high', off: 'normal' },
+  { key: 'motion', on: 'reduce', off: 'auto' },
+  { key: 'focus', on: 'strong', off: 'normal' },
+  { key: 'readable', on: 'on', off: 'off' },
 ];
 
 export function A11yToolbar() {
+  const t = useT();
+  const switches = switchDefs.map((s) => ({ ...s, label: t.a11y[s.key] }));
   const { prefs, setPref, reset, systemReduce } = useA11y();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);

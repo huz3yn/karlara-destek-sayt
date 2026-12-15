@@ -1,10 +1,11 @@
-import Link from 'next/link';
+import Link from '@/i18n/link';
 import { Globe, Phone, MessageCircle, Mail, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
-import { SignalField } from '@/components/motion/SignalField';
-import { mainNav, joinLink } from '@/content/nav';
-import { contactChannels, site } from '@/content/site';
-import { t } from '@/i18n/az';
+import { PrintField } from '@/components/motion/PrintField';
+import { getNav } from '@/content/nav';
+import { getContactChannels, getSite } from '@/lib/content';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { getLocale, getT } from '@/i18n/server';
 
 function InstagramIcon({ size = 18, className }: { size?: number; className?: string }) {
   return (
@@ -18,14 +19,17 @@ function InstagramIcon({ size = 18, className }: { size?: number; className?: st
 
 const icons = { instagram: InstagramIcon, web: Globe, phone: Phone, whatsapp: MessageCircle, email: Mail };
 
-export function Footer() {
-  const own = contactChannels.filter((c) => c.owner === 'Karlara Dəstək İB');
-  const project = contactChannels.filter((c) => c.owner !== 'Karlara Dəstək İB');
+export async function Footer() {
+  const [t, locale] = [getT(), getLocale()];
+  const [site, contactChannels] = await Promise.all([getSite(locale), getContactChannels(locale)]);
+  const { mainNav, joinLink } = getNav(t);
+  const own = contactChannels.filter((c) => c.owner === 'birlik');
+  const project = contactChannels.filter((c) => c.owner === 'jestdili');
   const year = new Date().getFullYear();
 
   return (
     <footer className="relative isolate overflow-hidden bg-navy-950 text-white">
-      <SignalField variant="band" className="absolute inset-x-0 top-0 -z-10 h-56 opacity-40" delay={0} />
+      <PrintField variant="band" className="absolute inset-0 -z-10 opacity-50" delay={0} />
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/40 to-transparent" />
       <div className="wrap relative pb-28 pt-20 md:pb-12">
         <div className="grid-12 gap-y-14">
@@ -37,8 +41,8 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Sayt xəritəsi" className="col-span-2 md:col-span-3 lg:col-span-2">
-            <h2 className="font-sans text-body-sm font-semibold text-sky">Sayt</h2>
+          <nav aria-label={t.footer.sitemap} className="col-span-2 md:col-span-3 lg:col-span-2">
+            <h2 className="font-sans text-body-sm font-semibold text-sky">{t.footer.site}</h2>
             <ul className="mt-4 space-y-1">
               {[...mainNav, joinLink].map((item) => (
                 <li key={item.href}>
@@ -51,7 +55,7 @@ export function Footer() {
           </nav>
 
           <div className="col-span-4 md:col-span-5 lg:col-span-5">
-            <h2 className="font-sans text-body-sm font-semibold text-sky">Əlaqə</h2>
+            <h2 className="font-sans text-body-sm font-semibold text-sky">{t.nav.contact}</h2>
             <ul className="mt-4 space-y-1">
               {own.map((c) => {
                 const Icon = icons[c.kind];
@@ -67,7 +71,7 @@ export function Footer() {
                 );
               })}
             </ul>
-            <h3 className="mt-8 font-sans text-body-sm font-semibold text-sky">Jestdili.az layihəsi</h3>
+            <h3 className="mt-8 font-sans text-body-sm font-semibold text-sky">{t.footer.projectChannels}</h3>
             <ul className="mt-3 space-y-1">
               {project.map((c) => {
                 const Icon = icons[c.kind];
@@ -93,9 +97,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/15 pt-6 text-[0.8125rem] text-white/70 md:flex-row md:items-center md:justify-between">
+        {/* Three columns with the switcher in a fixed centre, so the texts beside it (different in every language) never move it. */}
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/15 pt-6 text-[0.8125rem] text-white/70 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
           <p>© {year} {site.legalName}</p>
-          <p>Fotoşəkillər: Birliyin Instagram səhifəsindən</p>
+          <LanguageSwitcher tone="light" className="-mx-2 md:mx-0" />
+          <p className="md:text-right">{t.footer.photoCredit}</p>
         </div>
       </div>
     </footer>

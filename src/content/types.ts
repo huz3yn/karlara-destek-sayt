@@ -30,8 +30,8 @@ export type ContactChannel = {
   label: string;
   value: string;
   href: string;
-  /** Whose channel this is: the organization itself or one of its projects */
-  owner: string;
+  /** Whose channel this is: the organization itself or one of its projects. A key, not display text. */
+  owner: 'birlik' | 'jestdili';
   status: ReviewStatus;
   sources: Source[];
 };
@@ -119,10 +119,42 @@ export type Person = {
   sources: Source[];
 };
 
-export type Partner = {
+export type PartnerGroup = 'sponsor' | 'education' | 'state' | 'sport' | 'ngo';
+
+export type PartnerOrg = {
+  slug: string;
   name: string;
-  relation: string;
+  group: PartnerGroup;
   url?: string;
+  /** One or two sentences: what the organisation does together with the Association */
+  summary: string;
+  /** A few words for compact lists (home page), e.g. what a sponsor funded */
+  short?: string;
+  /** Shown on the home page next to the sponsors (keep it to a few) */
+  onHome?: boolean;
+  /** Dated steps of the cooperation, newest last */
+  highlights: { dateLabel: string; text: string }[];
+  status: ReviewStatus;
+  sources: Source[];
+};
+
+/** A digital platform shown as a "portal" block on /layiheler. theme picks the look that echoes the platform's own site. */
+export type Platform = {
+  slug: string;
+  name: string;
+  theme: 'jestdili' | 'chevir' | 'jestplus';
+  url: string;
+  /** Short line in the platform's own spirit (shown large) */
+  tagline: string;
+  summary: string;
+  /** What the Association does in it */
+  relation: string;
+  features: string[];
+  /** Named people and their roles, filled in by the Association (later through the backend). Empty = not shown. */
+  people?: { name: string; role: string }[];
+  linkLabel: string;
+  /** A second outbound link, e.g. the other app store */
+  secondaryLink?: { label: string; url: string };
   status: ReviewStatus;
   sources: Source[];
 };

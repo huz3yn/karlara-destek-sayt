@@ -9,10 +9,17 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // app/global-not-found.tsx: the root layout sits under [locale], so unknown addresses need their own document.
+  experimental: { globalNotFound: true },
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [390, 640, 828, 1080, 1280, 1600, 1920],
+  },
+  async redirects() {
+    // The sign-language guide page was removed: lessons live on jestdili.az.
+    // Old links land on the Association's sign-language activity page.
+    return [{ source: '/isaret-dili', destination: '/fealiyyetimiz/isaret-dili', permanent: true }];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

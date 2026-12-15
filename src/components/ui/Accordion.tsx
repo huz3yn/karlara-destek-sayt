@@ -6,8 +6,10 @@ import { Plus } from 'lucide-react';
 import type { FaqItem } from '@/content/types';
 import { cx } from '@/lib/format';
 import { useMotionOK } from '@/components/a11y/A11yProvider';
+import { useT } from '@/i18n/client';
 
 export function Accordion({ items, headingLevel = 3 }: { items: FaqItem[]; headingLevel?: 2 | 3 }) {
+  const t = useT();
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   const motionOK = useMotionOK();
@@ -79,13 +81,13 @@ export function Accordion({ items, headingLevel = 3 }: { items: FaqItem[]; headi
                     <p>{item.a}</p>
                     {item.sources && item.sources.length > 0 && (
                       <p className="mt-3 text-body-sm">
-                        Mənbə:{' '}
+                        {t.common.source}:{' '}
                         {item.sources.map((s, si) => (
                           <span key={s.url}>
                             {si > 0 && ', '}
                             <a href={s.url} target="_blank" rel="noopener noreferrer" className="link">
                               {s.label}
-                              <span className="sr-only"> (yeni pəncərədə açılır)</span>
+                              <span className="sr-only"> {t.common.newWindow}</span>
                             </a>
                           </span>
                         ))}

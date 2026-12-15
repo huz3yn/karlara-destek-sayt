@@ -1,27 +1,27 @@
 import type { MetadataRoute } from 'next';
 import { getActivities, getNews, getProjects } from '@/lib/content';
 import { site } from '@/content/site';
+import { defaultLocale, locales } from '@/i18n/config';
+import { localePath } from '@/i18n';
 
+/** Every page in every finished language. Unfinished languages are noindex and stay out. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, news, activities] = await Promise.all([getProjects(), getNews(), getActivities()]);
-  const staticRoutes = ['', '/haqqimizda', '/fealiyyetimiz', '/layiheler', '/isaret-dili', '/xeberler', '/elaqe', '/qosul'];
+  // Slugs and dates are the same in every language, so the Azerbaijani lists serve them all.
+  const [projects, news, activities] = await Promise.all([getProjects(defaultLocale), getNews(defaultLocale), getActivities(defaultLocale)]);
+  const staticRoutes = ['', '/haqqimizda', '/fealiyyetimiz', '/layiheler', '/terefdaslar', '/xeberler', '/elaqe', '/qosul'];
+  const ready = locales.filter((l) => l.ready);
 
-  return [
-    ...staticRoutes.map((route) => ({
-      url: new URL(route || '/', site.url).toString(),
-      lastModified: new Date(),
-    })),
-    ...activities.map((a) => ({
-      url: new URL(`/fealiyyetimiz/${a.slug}`, site.url).toString(),
-      lastModified: new Date(),
-    })),
-    ...projects.map((p) => ({
-      url: new URL(`/layiheler/${p.slug}`, site.url).toString(),
-      lastModified: new Date(),
-    })),
-    ...news.map((n) => ({
-      url: new URL(`/xeberler/${n.slug}`, site.url).toString(),
-      lastModified: n.date ? new Date(n.date) : new Date(),
-    })),
+  const pages: { path: string; lastModified: Date }[] = [
+    ...staticRoutes.map((route) => ({ path: route || '/', lastModified: new Date() })),
+    ...activities.map((a) => ({ path: `/fealiyyetimiz/${a.slug}`, lastModified: new Date() })),
+    ...projects.map((p) => ({ path: `/layiheler/${p.slug}`, lastModified: new Date() })),
+    ...news.map((n) => ({ path: `/xeberler/${n.slug}`, lastModified: n.date ? new Date(n.date) : new Date() })),
   ];
+
+  return ready.flatMap((l) =>
+    pages.map(({ path, lastModified }) => ({
+      url: new URL(localePath(l.code, path), site.url).toString(),
+      lastModified,
+    })),
+  );
 }

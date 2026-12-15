@@ -26,7 +26,7 @@ export const S = {
   jdRenew2024: { label: 'jestdili.az, 15.02.2024', url: 'https://jestdili.az/az/xeberler/jestdiliaz-sayti-tam-yenilendi', accessed: A },
   // News supplied by the organization ("KD- Veb sayt informasiya", 2026-12-12); original publications:
   azertagRusEvi: { label: 'AZƏRTAC, 29.04.2022', url: 'https://azertag.az/xeber/bakidaki_rus_evinde_karlara_destek_ictimai_birliyinin_layihesinin_teqdimati_olub-2115983', accessed: A },
-  karateMemo: { label: 'Azərbaycan Milli Karate Federasiyası', url: 'https://az.karate.az/news/1106', accessed: A },
+  karateMemo: { label: 'Milli Karate Federasiyası, 15.01.2020', url: 'https://az.karate.az/news/1106', accessed: A },
   apaTelegramBot: { label: 'APA, 24.06.2021', url: 'https://apa.az/social/esitme-ve-nitq-mehdudiyyetli-sexsler-ucun-proqram-teminati-ve-telegram-bot-hazirlanir-649765', accessed: A },
   narModelyer: { label: '“Nar”: modelyer-dizayner təlimləri', url: 'https://www.nar.az/news/nar-karlara-destek/', accessed: A },
   trendModelyer: { label: 'Trend, 14.10.2024', url: 'https://www.trend.az/azerbaijan/society/3956704.html', accessed: A },
@@ -37,4 +37,24 @@ export const S = {
   dostGov: { label: 'DOST Agentliyi', url: 'http://dost.gov.az/', accessed: A },
   narTelimStart: { label: '“Nar”: təlimlərə start', url: 'https://www.nar.az/news/nar-esitme-mehdudiyyetli-insanlar-ucun-pese-telimlerine-baslayir/', accessed: A },
   narTelimPese: { label: '“Nar”: I mərhələnin yekunu', url: 'https://www.nar.az/news/nar-esitme-mehdudiyyetli-insanlarin-peseye-yiylenmesine-destek-olur/', accessed: A },
+  // Found by web research, 2026-12-15:
+  azertagPandemic2020: { label: 'AZƏRTAC, 04.08.2020', url: 'https://azertag.az/xeber/__Nar_esitme_mehdudiyyetli_insanlari_tibbi_gigiyenik_vasitelerle_temin_edib-1553007', accessed: '2026-12-15' },
+  qhtMinistry2024: { label: 'qht.az, 20.09.2024', url: 'https://www.qht.az/details/az/36332', accessed: '2026-12-15' },
+  // Partner research, 2026-12-15:
+  azertagJestdili2021: { label: 'AZƏRTAC, 24.09.2021', url: 'https://azertag.az/en/xeber/_first_digital_sign_language_dictionary_launched_in_azerbaijan-1884747', accessed: '2026-12-15' },
+  azertagRenew2024: { label: 'AZƏRTAC, 28.02.2024', url: 'https://azertag.az/en/xeber/__communication_for_all_now_learning_sign_language_is_even_easier-2936515', accessed: '2026-12-15' },
+  trendTelim2025: { label: 'Trend, 20.06.2025', url: 'https://trend.az/azerbaijan/society/4059616.html', accessed: '2026-12-15' },
+  reportIntl2026: { label: 'Report, 13.02.2026', url: 'https://report.az/ikt/nar-in-desteyi-ile-jestdili-az-in-beynelxalq-inkisaf-merhelesine-start-verildi', accessed: '2026-12-15' },
+  apaJestPlus2025: { label: 'APA, 19.05.2025', url: 'https://apa.az/ict/narin-desteyi-ile-hazirlanan-jest-dili-tetbiqi-tezlikle-istifadeye-verilecek-900795', accessed: '2026-12-15' },
+  trendJestPlus2025: { label: 'Trend, 08.10.2025', url: 'https://trend.az/azerbaijan/society/4100989.html', accessed: '2026-12-15' },
+  bpJestPlus2025: { label: 'bp Azərbaycan, 08.10.2025', url: 'https://www.bp.com/az_az/azerbaijan/home/news/press-releases1/Azerbaycanda-jest-dilinin-oyrenilmesi-ucun-yeni-mobil-tetbiq.html', accessed: '2026-12-15' },
+  riib2019: { label: 'riib.az, 16.12.2019', url: 'https://riib.az/site/news/216-sosial-layiheler-musabiqesi-cercivesinde-jest-dili-lugeti-yaradilacaq', accessed: '2026-12-15' },
+  trendPerm2026: { label: 'Trend, 02.06.2026', url: 'https://trend.az/azerbaijan/society/4193491.html', accessed: '2026-12-15' },
+  serqqapisiFestival: { label: 'Şərq Qapısı, 25.05.2026', url: 'https://serqqapisi.az/butun-xeberler/esitme-mehdudiyyetli-sexslerin-ii-medeniyyet-festivali-kecirilecek', accessed: '2026-12-15' },
+  caliberFestival: { label: 'Caliber, 04.06.2026', url: 'https://caliber.az/post/v-baku-proshel-ii-festival-kultury-lic-s-narusheniem-sluha', accessed: '2026-12-15' },
+  chevirHome: { label: 'chevirapp.com', url: 'https://chevirapp.com/', accessed: '2026-12-15' },
+  chevirTeam: { label: 'chevirapp.com: komanda', url: 'https://chevirapp.com/komanda/', accessed: '2026-12-15' },
+  jestPlusPlay: { label: 'Google Play: JestPlus', url: 'https://play.google.com/store/apps/details?id=plus.jest.JestPlus', accessed: '2026-12-15' },
+  jestPlusAppStore: { label: 'App Store: JestPlus', url: 'https://apps.apple.com/app/id6748097205', accessed: '2026-12-15' },
+  qhtPerm2024: { label: 'qht.az, 11.09.2024', url: 'https://qht.az/details/az/35110', accessed: '2026-12-15' },
 } satisfies Record<string, Source>;

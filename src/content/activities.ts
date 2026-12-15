@@ -1,6 +1,6 @@
 import type { Activity } from './types';
 import { S } from './sources';
-import { M } from './media';
+import { M, NM } from './media';
 
 /**
  * The four areas are the ones the organization lists in its Instagram bio.
@@ -29,7 +29,7 @@ export const activities: Activity[] = [
       'Surdotərcüməçilər, müəllimlər, surdoloq və loqopedlər',
       'İşarət dilini öyrənmək istəyən hər kəs',
     ],
-    cover: M.festivalApplause,
+    cover: NM.rusEviSign,
     relatedProjects: ['dogma-jest-dili'],
     cta: { label: 'Lüğəti açın', href: 'https://jestdili.az/az/lugat?tab=all' },
     status: 'verified',
@@ -41,7 +41,7 @@ export const activities: Activity[] = [
     summary: 'İşarət dili və inklüziv ünsiyyət üzrə öyrənmə imkanları.',
     body: [
       'Təlim Birliyin Instagram profilində göstərdiyi dörd əsas istiqamətdən biridir. Jestdili.az platformasında Azərbaycan və beynəlxalq işarət dili üzrə kurslara maraq bildirmək üçün forma var.',
-      'Təlim proqramlarının mövzuları, cədvəli və qeydiyyat qaydası Birlik tərəfindən təsdiq edildikdən sonra bu səhifədə dərc olunacaq. Hazırda marağınızı bildirmək üçün aşağıdakı formadan istifadə edə bilərsiniz.',
+      'Təlim proqramlarının mövzuları, cədvəli və qeydiyyat qaydası Birlik tərəfindən təsdiq edildikdən sonra bu səhifədə dərc olunacaq. Hazırda marağınızı “Bizə qoşulun” səhifəsindəki müraciət forması ilə bildirə bilərsiniz.',
     ],
     offers: [
       'Azərbaycan İşarət Dili üzrə öyrənməyə maraq qeydiyyatı',
@@ -53,7 +53,7 @@ export const activities: Activity[] = [
       'Eşitmə məhdudiyyətli uşaqların ailələri',
       'Müştəri və ya əməkdaşları ilə daha yaxşı ünsiyyət qurmaq istəyən təşkilatlar',
     ],
-    cover: M.festivalDance,
+    cover: NM.telimKitchen,
     relatedProjects: ['dogma-jest-dili'],
     cta: { label: 'Marağınızı bildirin', href: '/qosul?forma=istirak' },
     status: 'needs-approval',
@@ -101,7 +101,7 @@ export const activities: Activity[] = [
       'Dövlət və ictimai qurumlar',
       'Geniş ictimaiyyət',
     ],
-    cover: M.itvInterview,
+    cover: NM.jdTalk,
     relatedProjects: ['dogma-jest-dili'],
     cta: { label: 'Bizimlə əlaqə saxlayın', href: '/elaqe' },
     status: 'verified',

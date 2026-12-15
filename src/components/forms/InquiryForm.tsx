@@ -3,8 +3,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
-import { emptyValues, formConfig, LIMITS, signLevels, validate, type FieldErrors, type FormKind, type FormValues } from '@/lib/forms';
-import { t } from '@/i18n/az';
+import { emptyValues, formConfig, formRules, LIMITS, signLevelKeys, validate, type FieldErrors, type FormKind, type FormValues } from '@/lib/forms';
+import { useLocale, useT, useVariants } from '@/i18n/client';
+import { Stable } from '@/components/ui/Stable';
+import { fill } from '@/i18n';
 import { cx } from '@/lib/format';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -14,13 +16,19 @@ type Props = {
   initialKind?: FormKind;
   /** Label for the kind switcher */
   switchLabel?: string;
+  /** Optional line under each choice, saying who it is for */
+  kindHints?: Partial<Record<FormKind, string>>;
 };
 
 /**
  * Accessible form: visible labels, errors under each field and in a summary,
  * focus moves to the first problem, confirmation only after the server accepted it.
  */
-export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin növü' }: Props) {
+export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, kindHints }: Props) {
+  const t = useT();
+  const variants = useVariants();
+  const locale = useLocale();
+  const switchLabel = switchLabelProp ?? t.forms.switchLabel;
   const uid = useId();
   const [kind, setKind] = useState<FormKind>(initialKind && kinds.includes(initialKind) ? initialKind : kinds[0]);
   const [values, setValues] = useState<FormValues>(emptyValues);
@@ -30,7 +38,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
   const [serverMessage, setServerMessage] = useState('');
   const summaryRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
-  const cfg = formConfig[kind];
+  const cfg = formConfig(kind, t);
 
   useEffect(() => {
     if (initialKind && kinds.includes(initialKind)) setKind(initialKind);
@@ -45,12 +53,12 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
   const set = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     const next = { ...values, [key]: value };
     setValues(next);
-    if (tried) setErrors(validate(kind, next));
+    if (tried) setErrors(validate(kind, next, t));
   };
 
   const switchKind = (k: FormKind) => {
     setKind(k);
-    setValues((v) => ({ ...v, choice: '', signLevel: formConfig[k].askSignLevel ? v.signLevel : '' }));
+    setValues((v) => ({ ...v, choice: '', signLevel: formRules[k].askSignLevel ? v.signLevel : '' }));
     setErrors({});
     setTried(false);
     setStatus('idle');
@@ -59,7 +67,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTried(true);
-    const found = validate(kind, values);
+    const found = validate(kind, values, t);
     setErrors(found);
     if (Object.keys(found).length) {
       setStatus('error');
@@ -72,7 +80,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
       const res = await fetch('/api/forms', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, ...values }),
+        body: JSON.stringify({ kind, locale, ...values }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: FieldErrors };
       if (res.ok && data.ok) {
@@ -90,6 +98,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
     }
   };
 
+  const [requiredPre, requiredPost] = t.forms.requiredNote.split('{star}');
   const errorList = Object.entries(errors).filter(([, msg]) => msg) as [string, string][];
   const fieldFor = (key: string) => (key === 'contact' ? 'email' : key);
 
@@ -115,9 +124,9 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
         className="rounded-xl border border-line bg-surface p-8 outline-none md:p-12"
       >
         <CheckCircle2 size={40} className="text-success" aria-hidden />
-        <h3 className="mt-6 text-h3">Müraciətiniz göndərildi</h3>
+        <h3 className="mt-6 text-h3">{t.forms.sentTitle}</h3>
         <p className="mt-4 max-w-[52ch] text-body text-ink-soft">
-          Təşəkkür edirik, {values.name.split(' ')[0]}. Müraciətiniz Birliyə çatdırıldı. Cavab qeyd etdiyiniz {values.email ? 'e-poçt ünvanına' : 'telefon nömrəsinə'} göndəriləcək.
+          {fill(t.forms.sentText, { name: values.name.split(' ')[0], channel: values.email ? t.forms.sentToEmail : t.forms.sentToPhone })}
         </p>
         <button
           type="button"
@@ -129,7 +138,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
             setStatus('idle');
           }}
         >
-          Yeni müraciət yazın
+          {t.forms.newMessage}
         </button>
       </motion.div>
     );
@@ -145,13 +154,16 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
               <label
                 key={k}
                 className={cx(
-                  'relative flex min-h-[56px] cursor-pointer items-center rounded border px-4 text-body-sm font-semibold transition-[background-color,border-color,color] duration-300',
+                  'relative flex min-h-[56px] cursor-pointer flex-col justify-center rounded border px-4 py-3 text-body-sm font-semibold transition-[background-color,border-color,color] duration-300',
                   kind === k ? 'border-ocean bg-ocean text-white' : 'border-line-strong text-ink hover:border-ocean',
                   'has-[:focus-visible]:shadow-[var(--focus-ring)]',
                 )}
               >
                 <input type="radio" name={id('kind')} value={k} checked={kind === k} onChange={() => switchKind(k)} className="sr-only" />
-                {formConfig[k].title}
+                {t.forms.kinds[k].title}
+                {kindHints?.[k] && (
+                  <span className={cx('mt-1 text-[0.8125rem] font-normal leading-snug', kind === k ? 'text-white/85' : 'text-ink-soft')}>{kindHints[k]}</span>
+                )}
               </label>
             ))}
           </div>
@@ -162,7 +174,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
         <motion.div key={kind} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>
           <h3 className="text-h3">{cfg.title}</h3>
           <p id={id('intro')} className="mt-3 max-w-[56ch] text-body-sm text-ink-soft">
-            {cfg.intro} Ulduzla (<span aria-hidden>*</span><span className="sr-only">ulduz</span>) işarələnən sahələr vacibdir.
+            {cfg.intro} {requiredPre}<span aria-hidden>*</span><span className="sr-only">{t.forms.star}</span>{requiredPost}
           </p>
         </motion.div>
       </AnimatePresence>
@@ -190,38 +202,38 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label htmlFor={id('name')} className="field-label">Ad və soyad <span aria-hidden className="text-danger">*</span></label>
+          <label htmlFor={id('name')} className="field-label">{t.forms.name} <span aria-hidden className="text-danger">*</span></label>
           <input id={id('name')} className="field" autoComplete="name" required maxLength={LIMITS.name} value={values.name} aria-invalid={!!errors.name} aria-describedby={describedBy('name')} onChange={(e) => set('name', e.target.value)} />
           <ErrorText k="name" />
         </div>
 
         {cfg.needsOrg && (
           <div className="md:col-span-2">
-            <label htmlFor={id('organization')} className="field-label">Təşkilat <span aria-hidden className="text-danger">*</span></label>
+            <label htmlFor={id('organization')} className="field-label">{t.forms.organization} <span aria-hidden className="text-danger">*</span></label>
             <input id={id('organization')} className="field" autoComplete="organization" maxLength={LIMITS.organization} value={values.organization} aria-invalid={!!errors.organization} aria-describedby={describedBy('organization')} onChange={(e) => set('organization', e.target.value)} />
             <ErrorText k="organization" />
           </div>
         )}
 
         <div>
-          <label htmlFor={id('email')} className="field-label">E-poçt</label>
+          <label htmlFor={id('email')} className="field-label">{t.forms.email}</label>
           <input id={id('email')} type="email" inputMode="email" className="field" autoComplete="email" maxLength={LIMITS.email} value={values.email} aria-invalid={!!(errors.email || errors.contact)} aria-describedby={[describedBy('email'), errors.contact ? id('contact-err') : null, id('contact-hint')].filter(Boolean).join(' ')} onChange={(e) => set('email', e.target.value)} />
           <ErrorText k="email" />
         </div>
         <div>
-          <label htmlFor={id('phone')} className="field-label">Telefon</label>
+          <label htmlFor={id('phone')} className="field-label">{t.forms.phone}</label>
           <input id={id('phone')} type="tel" inputMode="tel" className="field" autoComplete="tel" maxLength={LIMITS.phone} value={values.phone} aria-invalid={!!(errors.phone || errors.contact)} aria-describedby={[describedBy('phone'), errors.contact ? id('contact-err') : null, id('contact-hint')].filter(Boolean).join(' ')} onChange={(e) => set('phone', e.target.value)} />
           <ErrorText k="phone" />
         </div>
         <div className="-mt-3 md:col-span-2">
-          <p id={id('contact-hint')} className="field-hint">Cavab üçün e-poçt və ya telefondan ən azı birini yazın.</p>
+          <p id={id('contact-hint')} className="field-hint">{t.forms.contactHint}</p>
           <ErrorText k="contact" />
         </div>
 
         <fieldset className="md:col-span-2" aria-describedby={errors.choice ? id('choice-err') : undefined}>
           <legend className="field-label">{cfg.choiceLabel} <span aria-hidden className="text-danger">*</span></legend>
           <div className="mt-1 flex flex-wrap gap-2">
-            {cfg.choices.map((c) => {
+            {cfg.choices.map(({ key: c, label }) => {
               const checked = values.choice === c;
               return (
                 <label
@@ -236,7 +248,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
                   <span aria-hidden className={cx('grid h-4 w-4 place-items-center rounded-full border-2', checked ? 'border-ocean' : 'border-line-strong')}>
                     {checked && <span className="h-2 w-2 rounded-full bg-ocean" />}
                   </span>
-                  {c}
+                  <Stable text={label} variants={variants[`forms.kinds.${kind}.choices.${c}`]} />
                 </label>
               );
             })}
@@ -247,11 +259,11 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
         {cfg.askSignLevel && (
           <div className="md:col-span-2">
             <label htmlFor={id('signLevel')} className="field-label">
-              İşarət dilini bilmə səviyyəniz <span className="font-normal text-ink-mute">({t.forms.optional})</span>
+              {t.forms.signLevel} <span className="font-normal text-ink-mute">({t.forms.optional})</span>
             </label>
             <select id={id('signLevel')} className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23425663%22 stroke-width=%222%22><path d=%22M4 6l4 4 4-4%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10" value={values.signLevel} onChange={(e) => set('signLevel', e.target.value)}>
-              <option value="">Seçin</option>
-              {signLevels.map((l) => <option key={l} value={l}>{l}</option>)}
+              <option value="">{t.forms.choose}</option>
+              {signLevelKeys.map((l) => <option key={l} value={l}>{t.forms.signLevels[l]}</option>)}
             </select>
           </div>
         )}
@@ -265,7 +277,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
 
         {/* Honeypot */}
         <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
-          <label htmlFor={id('website')}>Bu sahəni boş saxlayın</label>
+          <label htmlFor={id('website')}>{t.forms.honeypot}</label>
           <input id={id('website')} tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => set('website', e.target.value)} />
         </div>
 
@@ -279,12 +291,13 @@ export function InquiryForm({ kinds, initialKind, switchLabel = 'Müraciətin n�
       </div>
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button type="submit" className="btn btn-primary px-8 disabled:opacity-70" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
-          {status === 'sending' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : null}
-          {status === 'sending' ? t.forms.sending : 'Müraciəti göndərin'}
-          {status !== 'sending' && <ArrowRight size={18} aria-hidden className="btn-icon" />}
+        <button type="submit" className="btn btn-primary shrink-0 px-8 disabled:opacity-70" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
+          {status === 'sending' ? <Loader2 size={18} className="shrink-0 animate-spin" aria-hidden /> : null}
+          {/* One width for both states and all languages, so the button and the note beside it do not jump */}
+          <Stable text={status === 'sending' ? t.forms.sending : t.forms.submit} variants={[...(variants['forms.submit'] ?? [t.forms.submit]), ...(variants['forms.sending'] ?? [t.forms.sending])]} />
+          {status !== 'sending' && <ArrowRight size={18} aria-hidden className="btn-icon shrink-0" />}
         </button>
-        <p className="text-body-sm text-ink-mute">Məlumatlarınız yalnız müraciətə cavab vermək üçün istifadə olunur.</p>
+        <p className="text-body-sm text-ink-mute">{t.forms.privacy}</p>
       </div>
     </form>
   );
