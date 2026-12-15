@@ -93,6 +93,7 @@
   .btn-light:hover { @apply bg-ice; }
   .btn-ghost-light { @apply border border-white/40 text-white; }
   .btn-ghost-light:hover { @apply border-white bg-white text-navy; }
+  .btn > svg { flex-shrink: 0; } /* icons keep their size when a long label or a neighbour squeezes the button */
   .btn .btn-icon { transition: transform 0.3s var(--ease-out); }
   .btn:hover .btn-icon { transform: translateX(3px); }
 
@@ -153,6 +154,18 @@
     scroll-behavior: auto !important;
   }
 }
+/* Russian headings: Manrope instead of Plus Jakarta Sans, which has no basic Cyrillic (see SiteShell). */
+html[lang='ru'] { --font-display: var(--font-display-ru); }
+/* Below 1320px the header has no room to reserve every language's width (components/ui/Stable): labels take their natural width there. */
+@media (max-width: 1319.98px) {
+  header .kd-stable-alt { display: none; }
+}
+/* Russian menu labels and "Общественное объединение" are longer: between lg and xl the header needs tighter link padding to fit. */
+@media (min-width: 1080px) and (max-width: 1319.98px) {
+  html[lang='ru'] .kd-nav-desktop a { padding-inline: 0.5rem; }
+  html[lang='ru'] .kd-nav-desktop a > .absolute { left: 0.5rem; right: 0.5rem; }
+}
+
 :root[data-motion='reduce'] *, :root[data-motion='reduce'] *::before, :root[data-motion='reduce'] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
@@ -199,16 +212,53 @@
 }
 .kd-scroll-cue { animation: kd-scroll-cue 2.2s var(--ease-out) infinite; }
 
-/* Signals travelling along SignalField links (stopped by the reduced-motion rules above) */
-@keyframes kd-signal {
-  0% { offset-distance: 0%; opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
+/* PrintField drifts as one composited layer: a slow turn and swell around the whorl (stopped by the reduced-motion rules above) */
+@keyframes kd-print {
+  from { transform: rotate(-0.8deg) scale(1); }
+  to { transform: rotate(0.8deg) scale(1.025); }
 }
-.kd-signal { offset-rotate: 0deg; opacity: 0; animation: kd-signal 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-:root[data-motion='reduce'] .kd-signal { display: none; }
-@media (prefers-reduced-motion: reduce) { .kd-signal { display: none; } }
+.kd-print-layer { transform-origin: 72% 50%; will-change: transform; animation: kd-print 28s ease-in-out infinite alternate; }
+/* The print covers the whole section; it fades on the left, where the text column sits */
+.kd-print {
+  contain: strict;
+  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.55) 40%, #000 70%);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.55) 40%, #000 70%);
+}
+:root[data-motion='reduce'] .kd-print-layer { animation: none; will-change: auto; }
+@media (prefers-reduced-motion: reduce) { .kd-print-layer { animation: none; will-change: auto; } }
+
+/* ===== Seal loading screen (SealLoader) =====
+   Invisible for its first 450 ms, so a fast load never flashes it; hidden by a failsafe after 9 s
+   in case the script that closes it never runs. Under reduced motion the global rules above make
+   every step instant, so the screen simply appears and disappears. */
+.kd-seal {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: radial-gradient(80% 70% at 50% 42%, rgb(17 48 94), rgb(var(--c-navy-950)));
+  opacity: 0; pointer-events: none;
+  animation: kd-seal-in 0.35s ease 0.45s forwards, kd-seal-failsafe 0.01s linear 9s forwards;
+}
+@keyframes kd-seal-in { to { opacity: 1; pointer-events: auto; } }
+@keyframes kd-seal-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.kd-seal-body { display: grid; justify-items: center; }
+.kd-seal-mark { position: relative; display: grid; place-items: center; width: 7.5rem; height: 7.5rem; }
+.kd-seal-spin { position: absolute; inset: 0; will-change: transform; animation: kd-seal-spin 1.4s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite; }
+@keyframes kd-seal-spin { to { transform: rotate(360deg); } }
+.kd-seal-arc { stroke-dasharray: 0.22 1; transition: stroke-dasharray 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.kd-seal-logo {
+  display: block; width: 4.75rem; height: 4.75rem; overflow: hidden; border-radius: 9999px; background: #fff;
+  will-change: transform; animation: kd-seal-logo 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+@keyframes kd-seal-logo { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: none; } }
+.kd-seal-name { margin-top: 1.75rem; font-size: 1.125rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: #fff; animation: kd-seal-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+.kd-seal-tag { margin-top: 0.625rem; font-size: 0.8125rem; font-weight: 500; line-height: 1; color: rgb(var(--c-sky)); animation: kd-seal-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both; }
+@keyframes kd-seal-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Closing: the arc becomes a full ring, the content lifts away, the panel opens upwards */
+.kd-seal.is-done { opacity: 1; pointer-events: none; animation: kd-seal-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.55s forwards; }
+@keyframes kd-seal-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.kd-seal.is-done .kd-seal-arc { stroke-dasharray: 1 0; }
+.kd-seal.is-done .kd-seal-body { animation: kd-seal-lift 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.35s forwards; }
+@keyframes kd-seal-lift { to { opacity: 0; transform: translateY(-14px); } }
 
 /* Larger text needs more room: keep the full-screen menu up to 1280px wide */
 @media (min-width: 1080px) and (max-width: 1279.98px) {

@@ -5,9 +5,11 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import type { Milestone } from '@/content/types';
 import { useMotionOK } from '@/components/a11y/A11yProvider';
 import { cx } from '@/lib/format';
+import { useT } from '@/i18n/client';
 
 /** Vertical timeline; the rail fills with scroll and each milestone lights up as it is reached. */
 export function Timeline({ items, tone = 'dark' }: { items: Milestone[]; tone?: 'dark' | 'light' }) {
+  const t = useT();
   const ref = useRef<HTMLOListElement>(null);
   const ok = useMotionOK();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 55%'] });
@@ -48,10 +50,10 @@ export function Timeline({ items, tone = 'dark' }: { items: Milestone[]; tone?: 
             rel="noopener noreferrer"
             className={cx('mt-3 inline-flex min-h-[36px] items-center text-body-sm underline underline-offset-4', dark ? 'text-white/70 hover:text-white' : 'text-ink-mute hover:text-ocean')}
           >
-            Mənbə: {m.source.label}
-            <span className="sr-only"> (yeni pəncərədə açılır)</span>
+            {t.common.source}: {m.source.label}
+            <span className="sr-only"> {t.common.newWindow}</span>
           </a>
-          {i === 0 && <span className="sr-only">Zaman xətti başlanğıcı</span>}
+          {i === 0 && <span className="sr-only">{t.common.timelineStart}</span>}
         </motion.li>
       ))}
     </ol>

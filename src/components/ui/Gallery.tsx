@@ -5,11 +5,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { Media } from '@/content/types';
-import { t } from '@/i18n/az';
+import { useT } from '@/i18n/client';
 import { cx } from '@/lib/format';
 
 /** Editorial grid with a keyboard-friendly lightbox (Esc, arrow keys, focus returns to the thumbnail). */
-export function Gallery({ images, title = t.common.gallery }: { images: Media[]; title?: string }) {
+export function Gallery({ images, title: titleProp }: { images: Media[]; title?: string }) {
+  const t = useT();
+  const title = titleProp ?? t.common.gallery;
   const [index, setIndex] = useState<number | null>(null);
   const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -58,7 +60,7 @@ export function Gallery({ images, title = t.common.gallery }: { images: Media[];
               type="button"
               onClick={() => setIndex(i)}
               className="img-zoom group relative block h-full min-h-[160px] w-full overflow-hidden rounded-lg bg-ice"
-              aria-label={`${img.alt}. Böyüt`}
+              aria-label={`${img.alt}. ${t.common.enlarge}`}
             >
               <Image src={img.src} alt="" fill sizes="(min-width: 820px) 40vw, 50vw" className="object-cover" style={{ objectPosition: img.focus }} />
             </button>

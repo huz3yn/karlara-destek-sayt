@@ -1,21 +1,29 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/i18n/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
-import { SignalField } from '@/components/motion/SignalField';
-import { mainNav, joinLink } from '@/content/nav';
-import { contactChannels } from '@/content/site';
-import { t } from '@/i18n/az';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { PrintField } from '@/components/motion/PrintField';
+import { getNav } from '@/content/nav';
+import type { ContactChannel } from '@/content/types';
+import { useT, useVariants } from '@/i18n/client';
+import { Stable } from '@/components/ui/Stable';
+import { stripLocale } from '@/i18n';
 import { cx } from '@/lib/format';
 
 const isActive = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-export function Header() {
-  const pathname = usePathname();
+/** instagram: the association's Instagram channel, read on the server (SiteShell) in the page's language. */
+export function Header({ instagram }: { instagram: ContactChannel }) {
+  const t = useT();
+  const variants = useVariants();
+  const { mainNav, joinLink } = getNav(t);
+  // Compared without the language prefix, so /ru/xeberler marks "Xəbərlər" as current.
+  const pathname = stripLocale(usePathname());
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -56,7 +64,6 @@ export function Header() {
     };
   }, [open]);
 
-  const instagram = contactChannels.find((c) => c.kind === 'instagram')!;
   // Over the navy home hero the bar is transparent, so its content turns light
   const overDark = open || (pathname === '/' && !scrolled);
 
@@ -82,11 +89,11 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cx(
-                      'relative inline-flex min-h-[44px] items-center px-3 text-body-sm font-medium transition-colors xl:px-4',
+                      'relative inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-body-sm font-medium transition-colors xl:px-4',
                       overDark ? (active ? 'text-white' : 'text-white/75 hover:text-white') : active ? 'text-ocean' : 'text-ink-soft hover:text-ink',
                     )}
                   >
-                    <span className="draw-line pb-0.5">{item.label}</span>
+                    <Stable text={item.label} variants={variants[item.key]} className="draw-line pb-0.5" />
                     {active && (
                       <motion.span
                         layoutId="nav-indicator"
@@ -102,12 +109,15 @@ export function Header() {
         </nav>
 
         <div className="relative z-[2] flex items-center gap-2">
+          {/* From 1400px only: the menu keeps one width in every language, and below that there is no room left for the switcher. The footer and the mobile menu always have it. */}
+          <LanguageSwitcher tone={overDark ? 'light' : 'dark'} className="hidden min-[1400px]:flex" />
           <Link
             href={joinLink.href}
             aria-current={isActive(pathname, joinLink.href) ? 'page' : undefined}
             className={cx('btn hidden min-h-[44px] whitespace-nowrap px-5 sm:inline-flex', overDark ? 'btn-light' : 'btn-primary')}
           >
-            {joinLink.label}
+            {/* Keeps the width of its longest translation, so the switcher and menu stay put between languages */}
+            <Stable text={joinLink.label} variants={variants[joinLink.key]} />
           </Link>
           <button
             ref={toggleRef}
@@ -159,7 +169,8 @@ export function Header() {
                 ))}
               </ul>
             </nav>
-            <SignalField variant="band" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-40 opacity-50" delay={0.3} />
+            <PrintField variant="band" className="absolute inset-0 -z-[1] opacity-50" delay={0.3} />
+            <LanguageSwitcher tone="light" size="large" className="wrap pt-8" />
             <div className="wrap pb-24 pt-8 text-body-sm text-sky">
               <a href={instagram.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 underline underline-offset-4">
                 Instagram {instagram.value}

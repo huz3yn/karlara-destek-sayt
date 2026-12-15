@@ -1,4 +1,4 @@
-import type { ContactChannel, Partner, Person } from './types';
+import type { ContactChannel, Person } from './types';
 import { S } from './sources';
 
 export const site = {
@@ -57,7 +57,7 @@ export const contactChannels: ContactChannel[] = [
     label: 'Instagram',
     value: '@karlaradestek.az',
     href: 'https://www.instagram.com/karlaradestek.az/',
-    owner: 'Karlara Dəstək İB',
+    owner: 'birlik',
     status: 'verified',
     sources: [S.igProfile],
   },
@@ -66,7 +66,7 @@ export const contactChannels: ContactChannel[] = [
     label: 'Jestdili.az platforması',
     value: 'jestdili.az',
     href: 'https://jestdili.az/az',
-    owner: 'Jestdili.az layihəsi',
+    owner: 'jestdili',
     status: 'verified',
     sources: [S.jdHome],
   },
@@ -75,7 +75,7 @@ export const contactChannels: ContactChannel[] = [
     label: 'Telefon',
     value: '+994 70 888 83 33',
     href: 'tel:+994708888333',
-    owner: 'Jestdili.az layihəsi',
+    owner: 'jestdili',
     status: 'verified',
     sources: [S.jdHome],
   },
@@ -84,7 +84,7 @@ export const contactChannels: ContactChannel[] = [
     label: 'WhatsApp',
     value: '+994 55 999 88 77',
     href: 'https://wa.me/994559998877',
-    owner: 'Jestdili.az layihəsi',
+    owner: 'jestdili',
     status: 'verified',
     sources: [S.jdHome],
   },
@@ -93,7 +93,7 @@ export const contactChannels: ContactChannel[] = [
     label: 'E-poçt',
     value: 'info@jestdili.az',
     href: 'mailto:info@jestdili.az',
-    owner: 'Jestdili.az layihəsi',
+    owner: 'jestdili',
     status: 'verified',
     sources: [S.jdHome],
   },
@@ -128,39 +128,4 @@ export const team: Person[] = [
   },
 ];
 
-export const partners: Partner[] = [
-  {
-    name: '“Nar”',
-    relation: 'Jestdili.az layihəsinin əsas sponsoru və uzunmüddətli tərəfdaşı',
-    url: 'https://www.nar.az',
-    status: 'verified',
-    sources: [S.jdHome, S.jdNar2021, S.igJestdili3],
-  },
-  {
-    name: 'ADA Universiteti',
-    relation: 'Jestdili.az platformasının 2024-cü il yenilənməsində tərəfdaş',
-    url: 'https://www.ada.edu.az/en',
-    status: 'verified',
-    sources: [S.jdRenew2024, S.jdHome],
-  },
-  {
-    name: 'Regional İnkişaf İctimai Birliyi',
-    relation: 'Heydər Əliyev Fondunun RİİB-i “Doğma jest dili” layihəsini 2019-cu il “Sosial layihələr” müsabiqəsində dəstəkləyib',
-    url: 'https://riib.az',
-    status: 'verified',
-    sources: [S.jdStart2019],
-  },
-  {
-    name: 'Azərbaycan Deflimpiya Komitəsi',
-    relation: 'Birliyin əməkdaşlıq etdiyi idman qurumu',
-    status: 'verified',
-    sources: [S.igDostTv],
-  },
-  {
-    name: '“Ümid Var” İnklüziv Yaradıcılıq Birliyi',
-    relation: 'II Mədəniyyət Festivalının təşkilatçılarından; Birlik festivalda iştirak edib',
-    url: 'https://www.instagram.com/umid_var/',
-    status: 'verified',
-    sources: [S.igItv, S.igUmidVarFestival],
-  },
-];
+// Partners and sponsors live in partners.ts.

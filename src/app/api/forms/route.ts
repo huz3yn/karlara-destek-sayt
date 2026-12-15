@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import { appendFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { emptyValues, formKinds, validate, type FormKind, type FormValues } from '@/lib/forms';
-import { t } from '@/i18n/az';
+import { emptyValues, formConfig, formKinds, validate, type FormKind, type FormValues } from '@/lib/forms';
+import { getDictionary } from '@/i18n/dictionaries';
+import { locales } from '@/i18n/config';
+import type { Locale } from '@/content/types';
 
 export const runtime = 'nodejs';
 
@@ -17,9 +19,11 @@ function limited(ip: string) {
 }
 
 export async function POST(req: Request) {
+  // Messages first in Azerbaijani; once the body is read, in the visitor's language.
+  let t = getDictionary('az');
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
   if (limited(ip)) {
-    return NextResponse.json({ ok: false, message: 'Qısa müddətdə çox müraciət göndərildi. Bir neçə dəqiqədən sonra yenidən cəhd edin.' }, { status: 429 });
+    return NextResponse.json({ ok: false, message: t.forms.tooMany }, { status: 429 });
   }
 
   let body: Record<string, unknown>;
@@ -29,6 +33,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, message: t.forms.errorsTitle }, { status: 400 });
   }
 
+  const locale = (locales.some((l) => l.code === body.locale) ? body.locale : 'az') as Locale;
+  t = getDictionary(locale);
   const kind = String(body.kind ?? '') as FormKind;
   if (!formKinds.includes(kind)) return NextResponse.json({ ok: false, message: t.forms.errorsTitle }, { status: 400 });
 
@@ -41,11 +47,24 @@ export async function POST(req: Request) {
   // Honeypot filled: answer like a success so bots learn nothing, but store nothing.
   if (values.website) return NextResponse.json({ ok: true });
 
-  const errors = validate(kind, values);
+  const errors = validate(kind, values, t);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors, message: t.forms.errorsTitle }, { status: 422 });
 
   const { website: _hp, ...data } = values;
-  const record = { kind, receivedAt: new Date().toISOString(), ...data };
+  // The Association reads submissions in Azerbaijani. choice and signLevel keep carrying Azerbaijani labels,
+  // as they did before the forms used keys; the keys travel alongside.
+  const az = getDictionary('az');
+  const azText = formConfig(kind, az);
+  const record = {
+    kind,
+    locale,
+    receivedAt: new Date().toISOString(),
+    ...data,
+    choice: azText.choices.find((c) => c.key === data.choice)?.label ?? data.choice,
+    choiceKey: data.choice,
+    signLevel: data.signLevel ? az.forms.signLevels[data.signLevel as keyof typeof az.forms.signLevels] : '',
+    signLevelKey: data.signLevel,
+  };
 
   const webhook = process.env.FORMS_WEBHOOK_URL;
   if (webhook) {

@@ -2,13 +2,7 @@ import type { EventItem, NewsCategory, NewsItem } from './types';
 import { S } from './sources';
 import { M, NM, festivalGallery } from './media';
 
-export const newsCategories: Record<NewsCategory, string> = {
-  layihe: 'Layihə',
-  tedbir: 'Tədbir',
-  media: 'Media',
-  emekdasliq: 'Əməkdaşlıq',
-  taninma: 'Tanınma',
-};
+// Category labels are interface text: src/i18n (news.categories).
 
 /**
  * Written from the organization's Instagram captions, the jestdili.az news archive and the news
@@ -172,7 +166,7 @@ export const news: NewsItem[] = [
     excerpt: 'Komitə və Birlik eşitmə məhdudiyyətli şəxslər üçün əlçatan idman mühitinin formalaşdırılması üzrə birgə işləyəcək.',
     body: [
       'Azərbaycan Deflimpiya Komitəsi eşitmə məhdudiyyətli şəxslər üçün əlçatan və sağlam idman mühitinin formalaşdırılması, idman tədbirlərinin təşkili və ictimaiyyətə təbliği, eşitmə məhdudiyyətli şəxslərin və bu kateqoriyadan olan idmançıların bacarıqlarının artırılması məqsədilə “Karlara Dəstək” İctimai Birliyi ilə əməkdaşlıq və tərəfdaşlıq edəcək.',
-      'Memorandumu Azərbaycan Deflimpiya Komitəsinin İdarə Heyətinin prezidenti Anar Bayramov və “Karlara Dəstək” İB-nin İdarə Heyətinin sədri Kamran Abbasov imzalayıblar.',
+      'Memorandumu Azərbaycan Deflimpiya Komitəsinin İdarə Heyətinin prezidenti Anar Bayramov və “Karlara Dəstək” İB-nin İdarə Heyətinin sədri Kamran Abasov imzalayıblar.',
     ],
     cover: NM.deflimpiya,
     gallery: [],
@@ -204,7 +198,7 @@ export const news: NewsItem[] = [
     excerpt: 'Saytda 3 minə yaxın söz və söz birləşməsinin şərhi, 2100-dən artıq jestin təsviri və videosu yerləşdirilib.',
     body: [
       'Bakıdakı Rus Evində “Karlara Dəstək” İctimai Birliyinin layihəsi olan Jestdili.az elektron jest dili lüğətinin təqdimatı keçirilib.',
-      'Birliyin sədri Kamran Abbasov layihənin əsas məqsədinin eşitmə və nitq məhdudiyyətli insanların işlə məşğul olmaq və digər insanlarla ünsiyyət qurmaq imkanlarını artırmaq olduğunu vurğulayıb. Onun sözlərinə görə, sayt Heydər Əliyev Fondunun “Regional İnkişaf” İctimai Birliyinin “Sosial layihələr” müsabiqəsinin qalibi olan “Doğma jest dili” layihəsi çərçivəsində “Nar”ın maliyyə dəstəyi və Bakıdakı Rus Evinin dəstəyi ilə hazırlanıb.',
+      'Birliyin sədri Kamran Abasov layihənin əsas məqsədinin eşitmə və nitq məhdudiyyətli insanların işlə məşğul olmaq və digər insanlarla ünsiyyət qurmaq imkanlarını artırmaq olduğunu vurğulayıb. Onun sözlərinə görə, sayt Heydər Əliyev Fondunun “Regional İnkişaf” İctimai Birliyinin “Sosial layihələr” müsabiqəsinin qalibi olan “Doğma jest dili” layihəsi çərçivəsində “Nar”ın maliyyə dəstəyi və Bakıdakı Rus Evinin dəstəyi ilə hazırlanıb.',
       'Saytda 3 minə yaxın söz və söz birləşməsinin şərhi, eləcə də 2100-dən artıq jestin təsviri və videoçarxı yerləşdirilib.',
       'Layihənin koordinatoru Nərmin Əmirova və psixologiya müəllimi Nərmin Əhmədzadə saytın eşitmə məhdudiyyətli şəxslərin yaxınlarına jest dilini öyrənməyi asanlaşdıracağını, gələcək tərcüməçilər və bu uşaqlarla işləyən mütəxəssislər üçün pulsuz öyrənmə imkanı yaradacağını bildiriblər.',
     ],
@@ -241,7 +235,7 @@ export const news: NewsItem[] = [
     body: [
       'Əmək Bazarı və Sosial Müdafiə Məsələləri üzrə Milli Observatoriya eşitmə və nitq məhdudiyyəti olan şəxslərin ünsiyyət probleminin aradan qaldırılmasına kömək edəcək proqram təminatı layihəsini və işarə dilinin rahat öyrənilməsi üçün “Telegram bot” hazırlayıb.',
       'Layihəyə Heydər Əliyev Fondunun “Regional İnkişaf” İctimai Birliyi, ADA Universiteti və “Karlara Dəstək” İctimai Birliyi dəstək verəcək. Tərəflərin onlayn konfransında işarə dilinin intellektual tanınma sisteminin konseptual modeli, məlumat bazasının toplanması və “Telegram bot” müzakirə olunub.',
-      'Birliyin sədri Kamran Abbasov işarə dilindəki bəzi hərflərin qeyri-müəyyənlik probleminin aradan qaldırılmasında dəstək verəcəklərini bildirib. ADA Universitetinin dosenti Cəmaləddin Həsənov isə tədqiqat və modelləşdirmə istiqamətində kömək edəcəklərini deyib.',
+      'Birliyin sədri Kamran Abasov işarə dilindəki bəzi hərflərin qeyri-müəyyənlik probleminin aradan qaldırılmasında dəstək verəcəklərini bildirib. ADA Universitetinin dosenti Cəmaləddin Həsənov isə tədqiqat və modelləşdirmə istiqamətində kömək edəcəklərini deyib.',
     ],
     cover: NM.telegramBot,
     gallery: [],
@@ -284,7 +278,7 @@ export const news: NewsItem[] = [
   {
     slug: 'pese-emek-reabilitasiya-merkezi-ile-muqavile',
     title: 'Peşə-əmək Reabilitasiyası Mərkəzi ilə əməkdaşlıq müqaviləsi',
-    date: '',
+    date: '2024-09-11',
     category: 'emekdasliq',
     excerpt: 'Eşitmə və nitq məhdudiyyətli şəxslər “Modelyer-dizayner” peşə hazırlığı proqramlarına cəlb ediləcək.',
     body: [
@@ -294,7 +288,7 @@ export const news: NewsItem[] = [
     ],
     cover: NM.pema,
     gallery: [],
-    sources: [],
+    sources: [S.qhtPerm2024],
     origin: 'Birliyin arxivindən. İlk dərc: Sosial Xidmətlər Agentliyinin saytı (sxa.gov.az); səhifə hazırda açılmır.',
     status: 'verified',
   },
@@ -338,9 +332,9 @@ export const news: NewsItem[] = [
     title: 'Deputat Razi Nurullayev Birliyin problemlərini dinlədi',
     date: '',
     category: 'media',
-    excerpt: 'Millət vəkili Birliyin sədri Kamran Abbasov və əməkdaşı Kəmalə xanımla videokonfrans keçirdi.',
+    excerpt: 'Millət vəkili Birliyin sədri Kamran Abasov və əməkdaşı Kəmalə xanımla videokonfrans keçirdi.',
     body: [
-      'Millət vəkili Razi Nurullayev “Karlara Dəstək” İctimai Birliyinin sədri Kamran Abbasov və əməkdaşı Kəmalə xanımla videokonfrans keçirib və onların problemlərini dinləyib.',
+      'Millət vəkili Razi Nurullayev “Karlara Dəstək” İctimai Birliyinin sədri Kamran Abasov və əməkdaşı Kəmalə xanımla videokonfrans keçirib və onların problemlərini dinləyib.',
       'Deputatın sözlərinə görə, 1986-cı ildə eşitmə və nitq məhdudiyyətli şəxslərin sayı 50 min olub, hazırda isə dəqiq statistika yoxdur. Bakıda eşitmə və nitq məhdudiyyətli uşaqlar üçün 4 məktəb və bir uşaq bağçası fəaliyyət göstərir.',
       'Görüşdə əsas problemlər kimi Azərbaycan jest dilinin formalaşdırılması, jest dili tərcüməçilərinin hazırlanması və həssas qrupların sosial müdafiəsinin gücləndirilməsi qeyd olunub. Deputat bildirib ki, tərcüməçilərin hazırlanması üçün dövlət səviyyəsində ciddi işlərə ehtiyac var və bu məsələ ilə bağlı nazir Sahil Babayevə məktub göndərib.',
       'O, həmçinin imkanlı şəxsləri və dövlət qurumlarını bu qrupların layihələrinə dəstək verməyə çağırıb.',
