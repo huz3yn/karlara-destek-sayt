@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { LanguageMenu } from './LanguageMenu';
 import { PrintField } from '@/components/motion/PrintField';
 import { getNav } from '@/content/nav';
 import type { ContactChannel } from '@/content/types';
@@ -38,6 +39,17 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // The burger button shows or hides with the bar's width and the text size (globals.css, "Header bar"):
+  // when it disappears, an open full-screen menu closes with it
+  useEffect(() => {
+    if (!open) return;
+    const check = () => { if (toggleRef.current && !toggleRef.current.offsetParent) setOpen(false); };
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-text'] });
+    window.addEventListener('resize', check);
+    return () => { mo.disconnect(); window.removeEventListener('resize', check); };
+  }, [open]);
+
   // Mobile menu: lock scroll, trap focus, close on Escape
   useEffect(() => {
     if (!open) return;
@@ -64,11 +76,12 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
     };
   }, [open]);
 
-  // Over the navy home hero the bar is transparent, so its content turns light
+  // Over the navy home hero the capsule is dark glass, so its content turns light
   const overDark = open || (pathname === '/' && !scrolled);
 
   return (
     <header
+      data-over={overDark ? 'dark' : undefined}
       className={cx(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,height] duration-500 ease-out',
         open ? 'bg-transparent' : scrolled ? 'bg-cloud/85 shadow-header backdrop-blur-xl' : 'bg-transparent',
@@ -89,7 +102,7 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cx(
-                      'relative inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-body-sm font-medium transition-colors xl:px-4',
+                      'relative inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-body-sm font-medium transition-colors',
                       overDark ? (active ? 'text-white' : 'text-white/75 hover:text-white') : active ? 'text-ocean' : 'text-ink-soft hover:text-ink',
                     )}
                   >
@@ -97,7 +110,7 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
                     {active && (
                       <motion.span
                         layoutId="nav-indicator"
-                        className={cx('absolute inset-x-3 bottom-1.5 h-[2px] rounded-pill xl:inset-x-4', overDark ? 'bg-sky' : 'bg-signal')}
+                        className={cx('absolute inset-x-3 bottom-1.5 h-[2px] rounded-pill', overDark ? 'bg-sky' : 'bg-signal')}
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -109,8 +122,8 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
         </nav>
 
         <div className="relative z-[2] flex items-center gap-2">
-          {/* From 1400px only: the menu keeps one width in every language, and below that there is no room left for the switcher. The footer and the mobile menu always have it. */}
-          <LanguageSwitcher tone={overDark ? 'light' : 'dark'} className="hidden min-[1400px]:flex" />
+          {/* The compact language button at every size the bar can hold it (globals.css, "Header bar"); the footer and the mobile menu always list the languages */}
+          <LanguageMenu tone={overDark ? 'light' : 'dark'} className="kd-bar-langmenu" />
           <Link
             href={joinLink.href}
             aria-current={isActive(pathname, joinLink.href) ? 'page' : undefined}
@@ -141,18 +154,18 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
           <motion.div
             id="mobile-menu"
             ref={menuRef}
-            className="kd-nav-mobile ground-deep fixed inset-0 z-[1] flex flex-col overflow-y-auto pt-[96px] text-white lg:hidden"
+            className="kd-nav-mobile ground-deep fixed inset-0 z-[1] flex flex-col overflow-y-auto pt-[96px] text-white"
             initial={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
             animate={{ clipPath: 'circle(150% at calc(100% - 48px) 38px)' }}
             exit={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
             transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
           >
             <nav aria-label={t.nav.label} className="wrap flex-1">
-              <ul className="border-t border-white/15">
+              <ul className="kd-menu-list border-t border-white/15">
                 {[{ href: '/', label: t.nav.home }, ...mainNav, joinLink].map((item, i) => (
                   <motion.li
                     key={item.href}
-                    className="border-b border-white/15"
+                    className={cx('kd-menu-item border-b border-white/15', item.href === joinLink.href && 'kd-menu-join')}
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -170,8 +183,8 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
               </ul>
             </nav>
             <PrintField variant="band" className="absolute inset-0 -z-[1] opacity-50" delay={0.3} />
-            <LanguageSwitcher tone="light" size="large" className="wrap pt-8" />
-            <div className="wrap pb-24 pt-8 text-body-sm text-sky">
+            <LanguageSwitcher tone="light" size="large" className="kd-menu-lang wrap pt-8" />
+            <div className="kd-menu-social wrap pb-24 pt-8 text-body-sm text-sky">
               <a href={instagram.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 underline underline-offset-4">
                 Instagram {instagram.value}
                 <span className="sr-only">({t.common.externalLink})</span>

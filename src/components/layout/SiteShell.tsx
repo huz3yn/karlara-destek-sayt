@@ -7,6 +7,7 @@ import { prefsScript } from '@/components/a11y/prefs';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BootLoader } from '@/components/layout/BootLoader';
+import { GlassAmbient } from '@/components/motion/GlassAmbient';
 import { getT } from '@/i18n/server';
 import { clientVariantMap } from '@/i18n/dictionaries';
 import { I18nProvider } from '@/i18n/client';
@@ -69,6 +70,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
         </main>
         <Footer />
         <A11yToolbar />
+        <GlassAmbient />
       </A11yProvider>
       </I18nProvider>
     </body>

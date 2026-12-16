@@ -118,7 +118,7 @@ export default async function ActivityPage({ params }: Params) {
             <ul className={`mt-10 grid gap-6 ${projects.filter(Boolean).length > 1 ? 'md:grid-cols-2' : ''}`}>
               {projects.filter(Boolean).map((p) => (
                 <li key={p!.slug}>
-                  <Link href={`/layiheler/${p!.slug}`} className={`group flex h-full flex-col justify-between gap-8 rounded-lg bg-surface p-8 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lift ${projects.filter(Boolean).length > 1 ? '' : 'md:flex-row md:items-end md:p-10'}`}>
+                  <Link href={`/layiheler/${p!.slug}`} className={`kd-tile group flex h-full flex-col justify-between gap-8 rounded-lg bg-surface p-8 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lift ${projects.filter(Boolean).length > 1 ? '' : 'md:flex-row md:items-end md:p-10'}`}>
                     <span>
                       <span className="text-body-sm text-ink-mute">{p!.period}</span>
                       <span className="mt-2 block font-display font-semibold text-h3">{p!.title}</span>

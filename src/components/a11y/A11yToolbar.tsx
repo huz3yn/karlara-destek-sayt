@@ -51,7 +51,7 @@ export function A11yToolbar() {
     prefs.text !== 'md' || prefs.contrast !== 'normal' || prefs.motion !== 'auto' || prefs.focus !== 'normal' || prefs.readable !== 'off';
 
   return (
-    <div className="fixed bottom-4 left-4 z-[60] print:hidden">
+    <div className="kd-a11y-fab fixed bottom-4 left-4 z-[60] print:hidden">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -63,7 +63,7 @@ export function A11yToolbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-16 left-0 w-[min(22rem,calc(100vw-2rem))] origin-bottom-left rounded-lg border border-line bg-surface p-5 shadow-lift"
+            className="absolute bottom-16 left-0 max-h-[calc(100dvh-11rem)] w-[min(22rem,calc(100vw-2rem))] origin-bottom-left overflow-y-auto overscroll-contain kd-panel rounded-lg border border-line bg-surface p-5 shadow-lift"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -87,7 +87,7 @@ export function A11yToolbar() {
 
             <fieldset className="mt-5">
               <legend className="text-body-sm font-semibold">{t.a11y.textSize}</legend>
-              <div className="mt-2 grid grid-cols-3 gap-1 rounded-pill bg-ice p-1">
+              <div className="kd-a11y-size mt-2 grid grid-cols-3 gap-1 rounded-pill bg-ice p-1">
                 {(['md', 'lg', 'xl'] as const).map((size, i) => (
                   <button
                     key={size}
@@ -96,7 +96,7 @@ export function A11yToolbar() {
                     onClick={() => setPref('text', size)}
                     className={cx(
                       'min-h-[44px] rounded-pill font-semibold transition-colors',
-                      prefs.text === size ? 'bg-ocean text-white' : 'text-ink-soft hover:bg-white',
+                      prefs.text === size ? 'text-navy' : 'text-ink-soft hover:text-ink',
                     )}
                     style={{ fontSize: `${0.875 + i * 0.125}rem` }}
                   >
@@ -119,19 +119,8 @@ export function A11yToolbar() {
                       className="flex min-h-[52px] w-full items-center justify-between gap-4 text-left text-body-sm font-medium"
                     >
                       <span>{s.label}</span>
-                      <span
-                        aria-hidden
-                        className={cx(
-                          'relative h-7 w-12 shrink-0 rounded-pill border-2 transition-colors',
-                          checked ? 'border-ocean bg-ocean' : 'border-line-strong bg-white',
-                        )}
-                      >
-                        <span
-                          className={cx(
-                            'absolute top-0.5 h-5 w-5 rounded-pill transition-transform duration-300 ease-out',
-                            checked ? 'translate-x-[22px] bg-white' : 'translate-x-0.5 bg-ink-mute',
-                          )}
-                        />
+                      <span aria-hidden className="kd-switch" data-on={checked ? '' : undefined}>
+                        <span />
                       </span>
                     </button>
                     {s.key === 'motion' && systemReduce && !checked && (
@@ -161,7 +150,7 @@ export function A11yToolbar() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={t.a11y.open}
-        className="grid h-14 w-14 place-items-center rounded-pill bg-navy text-white shadow-lift transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
+        className="kd-a11y-btn grid h-14 w-14 place-items-center rounded-pill bg-navy text-white shadow-lift transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
       >
         <Accessibility size={26} aria-hidden />
       </button>

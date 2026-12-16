@@ -120,7 +120,7 @@ export default async function PartnersPage({ params }: LocaleParams) {
             <h2 id="partner-cta" className="max-w-[20ch] text-h2 tracking-display">{t.partners.ctaTitle}</h2>
             <p className="mt-4 max-w-[52ch] text-body text-ink-soft">{t.partners.ctaText}</p>
           </div>
-          <Link href="/qosul?forma=terefdas#muraciet" className="btn btn-primary px-7">
+          <Link href="/qosul?forma=terefdas#muraciet" className="btn btn-primary shrink-0 px-7">
             <StableT k="partners.ctaButton" /> <ArrowRight size={18} aria-hidden className="btn-icon" />
           </Link>
         </div>

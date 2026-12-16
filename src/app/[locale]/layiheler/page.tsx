@@ -101,7 +101,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
             <h2 id="propose" className="max-w-[18ch] text-h2 tracking-display">{t.projects.proposeTitle}</h2>
             <p className="mt-4 max-w-[48ch] text-body text-ink-soft">{t.projects.proposeText}</p>
           </div>
-          <Link href="/qosul?forma=terefdas" className="btn btn-primary px-7"><StableT k="projects.proposeCta" /> <ArrowRight size={18} aria-hidden className="btn-icon" /></Link>
+          <Link href="/qosul?forma=terefdas" className="btn btn-primary shrink-0 px-7"><StableT k="projects.proposeCta" /> <ArrowRight size={18} aria-hidden className="btn-icon" /></Link>
         </div>
       </section>
     </>

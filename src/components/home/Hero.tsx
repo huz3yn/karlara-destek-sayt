@@ -36,7 +36,7 @@ export function Hero({ legalName, message, photos }: { legalName: string; messag
       <PrintField variant="hero" className="absolute inset-0 -z-10 opacity-60 lg:opacity-100" delay={0.4} />
 
       <div className="wrap grid-12 min-h-[100svh] content-center gap-y-12 pb-16 pt-[calc(var(--header-h)+2rem)] lg:pb-20">
-        <div className="relative z-10 col-span-4 md:col-span-8 lg:col-span-7 lg:self-center">
+        <div className="kd-hero-pane relative z-10 col-span-4 md:col-span-8 lg:col-span-7 lg:self-center">
           <motion.p {...fade(0.05)} className="eyebrow on-dark">
             {legalName}
           </motion.p>
@@ -63,10 +63,11 @@ export function Hero({ legalName, message, photos }: { legalName: string; messag
         </div>
 
         {/* Photos only from 1080px: on phones and tablets the message stands alone. */}
-        <div className="relative hidden lg:col-span-5 lg:block lg:self-center">
+        {/* Photos sit above the text pane (z-20) and the small one stays clear of it, so the glass pane never covers a photo */}
+        <div className="relative z-20 hidden lg:col-span-5 lg:block lg:self-center">
           <div className="relative ml-auto w-[78%]">
             <motion.div
-              className="relative aspect-[5/6] overflow-hidden rounded-[32px] bg-navy-700 ring-1 ring-white/15"
+              className="kd-photo relative aspect-[5/6] overflow-hidden rounded-[32px] bg-navy-700 ring-1 ring-white/15"
               {...(ok
                 ? {
                     initial: { clipPath: 'inset(100% 0% 0% 0% round 32px)' },
@@ -91,13 +92,14 @@ export function Hero({ legalName, message, photos }: { legalName: string; messag
                 />
               </motion.div>
               <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-950/75 to-transparent" />
-              <p className="absolute bottom-4 right-5 text-[0.8125rem] text-white/90">{t.common.photo}: {applause.context}</p>
+              {/* Top corner: at the bottom the small photo would cover the caption */}
+              <p className="kd-caption absolute right-5 top-4 text-[0.8125rem] text-white/90">{t.common.photo}: {applause.context}</p>
             </motion.div>
           </div>
 
-          <div className="absolute -bottom-8 -left-[6%] w-[46%]">
+          <div className="absolute -bottom-8 left-0 w-[46%] -translate-x-3">
             <motion.div
-              className="relative aspect-[5/4] overflow-hidden rounded-[22px] bg-navy-700 shadow-lift ring-4 ring-navy"
+              className="kd-photo relative aspect-[5/4] overflow-hidden rounded-[22px] bg-navy-700 shadow-lift ring-4 ring-navy"
               {...(ok
                 ? { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, delay: 0.9, ease } }
                 : {})}

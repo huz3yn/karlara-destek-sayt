@@ -116,7 +116,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           <h2 id="team" className="col-span-4 text-h2 tracking-display md:col-span-8 lg:col-span-4">{t.about.team}</h2>
           <ul className="col-span-4 grid gap-8 sm:grid-cols-2 md:col-span-8 lg:col-span-7 lg:col-start-6">
             {team.map((p) => (
-              <li key={p.name} className="rounded-lg border border-line p-8">
+              <li key={p.name} className="kd-panel rounded-lg border border-line p-8">
                 <span aria-hidden className="grid h-14 w-14 place-items-center rounded-pill bg-sky font-display font-semibold text-h4 text-navy">
                   {p.name.split(' ').map((x) => x[0]).join('')}
                 </span>
@@ -140,7 +140,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           </div>
           <ul className="col-span-4 flex flex-wrap gap-2 md:col-span-8 lg:col-span-6 lg:col-start-7">
             {partners.map((p) => (
-              <li key={p.slug} className="rounded-pill border border-line-strong bg-surface px-4 py-2 text-body-sm font-medium text-ink">{p.name}</li>
+              <li key={p.slug} className="kd-chip rounded-pill border border-line-strong bg-surface px-4 py-2 text-body-sm font-medium text-ink">{p.name}</li>
             ))}
           </ul>
         </div>

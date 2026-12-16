@@ -100,7 +100,7 @@ export async function Footer() {
         {/* Three columns with the switcher in a fixed centre, so the texts beside it (different in every language) never move it. */}
         <div className="mt-16 flex flex-col gap-3 border-t border-white/15 pt-6 text-[0.8125rem] text-white/70 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
           <p>© {year} {site.legalName}</p>
-          <LanguageSwitcher tone="light" className="-mx-2 md:mx-0" />
+          <LanguageSwitcher tone="light" className="kd-foot-lang justify-self-start md:justify-self-center" />
           <p className="md:text-right">{t.footer.photoCredit}</p>
         </div>
       </div>

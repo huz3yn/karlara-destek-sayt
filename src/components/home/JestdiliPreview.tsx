@@ -21,7 +21,7 @@ export function JestdiliPreview({ links }: { links: Links }) {
     { href: links.compare, k: 'home.dictCompare' as const },
   ];
   return (
-    <div role="group" aria-label={t.home.dictPanel} className="overflow-hidden rounded-lg bg-surface text-ink shadow-lift ring-1 ring-white/10">
+    <div role="group" aria-label={t.home.dictPanel} className="kd-window overflow-hidden rounded-lg bg-surface text-ink shadow-lift ring-1 ring-white/10">
       {/* Window bar: says where these links go */}
       <div aria-hidden className="flex items-center gap-3 border-b border-line bg-cloud px-4 py-3">
         <span className="flex gap-1.5">
@@ -57,7 +57,7 @@ export function JestdiliPreview({ links }: { links: Links }) {
             {/* Phones: 4 topics, so the panel stays short; the full list is one tap away on jestdili.az */}
             {links.categories.map((c, i) => (
               <li key={c.href} className={i >= 4 ? 'hidden sm:block' : undefined}>
-                <a href={c.href} {...ext} className="inline-flex min-h-[36px] items-center rounded-pill bg-ice px-3 text-body-sm text-navy transition-colors hover:bg-sky/60">
+                <a href={c.href} {...ext} className="kd-chip inline-flex min-h-[36px] items-center rounded-pill bg-ice px-3 text-body-sm text-navy transition-colors hover:bg-sky/60">
                   {c.label}
                   {nw}
                 </a>
@@ -66,7 +66,7 @@ export function JestdiliPreview({ links }: { links: Links }) {
           </ul>
         </div>
 
-        <a href={links.alphabet} {...ext} aria-label={`${t.home.dictLetters} ${t.common.newWindow}`} className="hidden grid-cols-[repeat(16,minmax(0,1fr))] gap-1 rounded-md transition-opacity hover:opacity-80 sm:grid">
+        <a href={links.alphabet} {...ext} translate="no" aria-label={`${t.home.dictLetters} ${t.common.newWindow}`} className="hidden grid-cols-[repeat(16,minmax(0,1fr))] gap-1 rounded-md transition-opacity hover:opacity-80 sm:grid">
           {alphabet.map((l) => (
             <span key={l} aria-hidden className="grid aspect-square place-items-center rounded-sm bg-cloud font-display text-[0.8rem] ring-1 ring-inset ring-line font-semibold text-navy">{l}</span>
           ))}
