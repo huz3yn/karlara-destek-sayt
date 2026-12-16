@@ -17,14 +17,14 @@ export function JoinBand() {
         <p className="eyebrow">{t.home.joinEyebrow}</p>
         <RevealText as="h2" id="join-title" text={t.join.title} className="mt-6 max-w-[18ch] text-mega font-extrabold tracking-display text-navy" />
 
-        <ol className="relative mt-16 grid gap-5 md:grid-cols-3 md:gap-6">
+        <ol className="kd-tiles relative mt-16 grid gap-5 md:grid-cols-3 md:gap-6">
           {/* The line that ties the three ways together */}
           <span aria-hidden className="absolute left-6 right-6 top-[30px] hidden h-[2px] rounded-pill bg-signal opacity-60 md:block" />
           {paths.map((p) => (
             <li key={p.href} className="relative">
               <Link
                 href={p.href}
-                className="group flex h-full min-h-[200px] flex-col gap-6 rounded-lg border border-line bg-surface p-7 shadow-[0_1px_0_rgb(var(--c-line))] transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-ocean/40 hover:shadow-lift"
+                className="kd-tile group flex h-full min-h-[200px] flex-col gap-6 rounded-lg border border-line bg-surface p-7 shadow-[0_1px_0_rgb(var(--c-line))] transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-ocean/40 hover:shadow-lift"
               >
                 {/* Dot and arrow share the top row, so the title gets the full width (long RU words at 820px) */}
                 <span className="flex items-center justify-between gap-4">

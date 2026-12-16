@@ -84,9 +84,7 @@ export default async function ContactPage({ params }: LocaleParams) {
           </div>
 
           <div id="yazin" className="col-span-4 scroll-mt-[var(--header-h)] md:col-span-8 lg:col-span-6 lg:col-start-7">
-            <div className="rounded-xl bg-surface p-6 shadow-lift md:p-10">
-              <InquiryForm kinds={['elaqe']} />
-            </div>
+            <InquiryForm kinds={['elaqe']} />
           </div>
         </div>
       </section>

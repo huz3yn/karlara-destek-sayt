@@ -35,7 +35,7 @@ export function PartnersStrip({ partners }: { partners: PartnerOrg[] }) {
 
         <ul className="mt-8 flex flex-wrap items-center gap-2">
           {shown.map((p) => (
-            <li key={p.slug} className="rounded-pill border border-line bg-surface px-4 py-2 text-body-sm font-medium text-ink-soft">{p.name}</li>
+            <li key={p.slug} className="kd-chip rounded-pill border border-line bg-surface px-4 py-2 text-body-sm font-medium text-ink-soft">{p.name}</li>
           ))}
           {rest > 0 && (
             <li>

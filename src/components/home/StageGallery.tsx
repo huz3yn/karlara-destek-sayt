@@ -29,7 +29,7 @@ export function StageGallery({ images, title, text, href }: { images: Media[]; t
 
         <ul className="hidden gap-4 lg:col-span-8 lg:grid lg:grid-cols-2">
           {grid.map((img) => (
-            <li key={img.src} className="img-zoom relative aspect-[4/3] overflow-hidden rounded-lg bg-ice">
+            <li key={img.src} className="kd-photo img-zoom relative aspect-[4/3] overflow-hidden rounded-lg bg-ice">
               <Image src={img.src} alt={img.alt} fill loading="lazy" sizes="(min-width: 1440px) 420px, 30vw" className="object-cover" style={{ objectPosition: img.focus }} />
             </li>
           ))}

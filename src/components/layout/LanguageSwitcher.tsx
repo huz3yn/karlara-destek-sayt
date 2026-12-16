@@ -41,7 +41,7 @@ export function LanguageSwitcher({ tone = 'dark', size = 'compact', className }:
           >
             {size === 'compact' ? (
               <>
-                <span aria-hidden>{l.code.toUpperCase()}</span>
+                <span aria-hidden translate="no">{l.code.toUpperCase()}</span>
                 <span className="sr-only">{l.label}</span>
               </>
             ) : (

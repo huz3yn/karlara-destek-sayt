@@ -16,10 +16,10 @@ export function NewsCard({ item, size = 'md', headingLevel = 3 }: { item: NewsIt
   const date = item.date ? <time dateTime={item.date}>{formatNewsDate(item.date, locale, t.common.dateUnknown)}</time> : <span>{t.common.dateUnknown}</span>;
   if (size === 'row') {
     return (
-      <article className="group relative flex flex-col sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-5">
+      <article className="kd-news group relative flex flex-col sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-5">
         <NewsCover item={item} sizes="(min-width: 1080px) 190px, (min-width: 600px) 40vw, 100vw" className="aspect-[4/3] rounded-md" />
         <div className="mt-4 sm:mt-0">
-          <div className="flex items-center gap-3 text-body-sm text-ink-mute">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-ink-mute">
             <span className="rounded-pill bg-ice px-3 py-0.5 font-medium text-ocean">{category}</span>
             {date}
           </div>
@@ -33,13 +33,13 @@ export function NewsCard({ item, size = 'md', headingLevel = 3 }: { item: NewsIt
     );
   }
   return (
-    <article className="group relative flex h-full flex-col">
+    <article className="kd-news group relative flex h-full flex-col">
       <NewsCover
         item={item}
         sizes={size === 'lg' ? '(min-width: 1080px) 58vw, 100vw' : '(min-width: 1080px) 30vw, (min-width: 600px) 50vw, 100vw'}
         className={cx('rounded-lg', size === 'lg' ? 'aspect-[16/10]' : 'aspect-[4/3]')}
       />
-      <div className="mt-5 flex items-center gap-3 text-body-sm text-ink-mute">
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-ink-mute">
         <span className="rounded-pill bg-ice px-3 py-1 font-medium text-ocean">{category}</span>
         {date}
       </div>

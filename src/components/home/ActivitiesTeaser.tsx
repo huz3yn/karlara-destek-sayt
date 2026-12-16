@@ -8,12 +8,12 @@ import type { Activity } from '@/content/types';
  */
 export function ActivitiesTeaser({ activities }: { activities: Activity[] }) {
   return (
-    <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="kd-tiles grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
       {activities.map((a) => (
         <li key={a.slug} className="bg-surface">
           <Link
             href={`/fealiyyetimiz/${a.slug}`}
-            className="group flex h-full flex-col gap-4 p-6 transition-colors duration-300 hover:bg-ice md:p-7"
+            className="kd-tile group flex h-full flex-col gap-4 p-6 transition-colors duration-300 hover:bg-ice md:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="font-display text-h4 font-bold leading-tight text-navy transition-colors duration-300 group-hover:text-ocean">

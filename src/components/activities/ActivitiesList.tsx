@@ -19,7 +19,7 @@ export function ActivitiesList({ activities }: { activities: Activity[] }) {
             href={`/fealiyyetimiz/${a.slug}`}
             tabIndex={-1}
             aria-hidden
-            className={`group relative col-span-4 block aspect-[4/3] overflow-hidden rounded-lg bg-ice md:col-span-4 lg:col-span-6 ${i % 2 ? 'lg:order-2 lg:col-start-7' : ''}`}
+            className={`kd-photo group relative col-span-4 block aspect-[4/3] overflow-hidden rounded-lg bg-ice md:col-span-4 lg:col-span-6 ${i % 2 ? 'lg:order-2 lg:col-start-7' : ''}`}
           >
             <Image
               src={a.cover.src}

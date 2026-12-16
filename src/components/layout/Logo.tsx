@@ -19,8 +19,8 @@ export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; cl
         <Image src="/brand/karlara-destek-logo-ig.png" alt="" width={88} height={88} className="h-full w-full object-cover" priority />
       </span>
       <span className="flex flex-col whitespace-nowrap leading-none">
-        <span className={cx('font-display text-[1.125rem] font-bold tracking-tightish', tone === 'light' ? 'text-white' : 'text-navy')}>{t.brand.name}</span>
-        <span className={cx('mt-1 text-[0.75rem] font-medium', tone === 'light' ? 'text-sky' : 'text-ink-mute')}>
+        <span className={cx('kd-logo-name font-display text-[1.125rem] font-bold tracking-tightish', tone === 'light' ? 'text-white' : 'text-navy')}>{t.brand.name}</span>
+        <span className={cx('kd-logo-type mt-1 text-[0.75rem] font-medium', tone === 'light' ? 'text-sky' : 'text-ink-mute')}>
           <Stable text={t.brand.type} variants={variants['brand.type']} align="start" />
         </span>
       </span>

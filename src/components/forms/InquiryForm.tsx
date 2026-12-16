@@ -121,7 +121,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
         role="status"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border border-line bg-surface p-8 outline-none md:p-12"
+        className="kd-panel rounded-xl border border-line bg-surface p-8 outline-none md:p-12"
       >
         <CheckCircle2 size={40} className="text-success" aria-hidden />
         <h3 className="mt-6 text-h3">{t.forms.sentTitle}</h3>
@@ -145,7 +145,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="rounded-xl border border-line bg-surface p-6 sm:p-8 md:p-10" aria-describedby={id('intro')}>
+    <form noValidate onSubmit={onSubmit} className="kd-panel rounded-xl border border-line bg-surface p-6 sm:p-8 md:p-10" aria-describedby={id('intro')}>
       {kinds.length > 1 && (
         <fieldset className="mb-10">
           <legend className="field-label">{switchLabel}</legend>

@@ -17,12 +17,23 @@ const A11yContext = createContext<Ctx | null>(null);
 
 export function A11yProvider({ children }: { children: React.ReactNode }) {
   const [prefs, setPrefs] = useState<A11yPrefs>(defaultPrefs);
-  const systemReduce = useReducedMotion() ?? false;
+  // The server cannot know the visitor's motion setting, so the first client render must assume the
+  // same as the server ("no"); otherwise every motion component hydrates against different HTML and
+  // React rebuilds the page. The real setting applies right after mount (CSS already honours it).
+  const [hydrated, setHydrated] = useState(false);
+  const osReduce = useReducedMotion() ?? false;
+  const systemReduce = hydrated && osReduce;
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-      setPrefs({ ...defaultPrefs, ...saved });
+      const saved = { ...defaultPrefs, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') };
+      setPrefs(saved);
+      // Switching the language re-renders <html> without the data-* attributes the head script set: restore them
+      applyPrefs(saved);
     } catch {
       /* storage blocked: defaults stay */
     }
