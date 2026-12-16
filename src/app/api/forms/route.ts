@@ -5,6 +5,7 @@ import { emptyValues, formConfig, formKinds, validate, type FormKind, type FormV
 import { getDictionary } from '@/i18n/dictionaries';
 import { locales } from '@/i18n/config';
 import type { Locale } from '@/content/types';
+import { cmsSaveSubmission } from '@/lib/cms';
 
 export const runtime = 'nodejs';
 
@@ -66,6 +67,20 @@ export async function POST(req: Request) {
     signLevelKey: data.signLevel,
   };
 
+  // With the database connected, every submission is kept in the admin panel (Müraciətlər)
+  const stored = await cmsSaveSubmission({
+    kind,
+    locale,
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    organization: data.organization,
+    choice: record.choice,
+    signLevel: record.signLevel,
+    message: data.message,
+    consent: data.consent,
+  });
+
   const webhook = process.env.FORMS_WEBHOOK_URL;
   if (webhook) {
     try {
@@ -80,9 +95,12 @@ export async function POST(req: Request) {
       if (!res.ok) throw new Error(`webhook ${res.status}`);
       return NextResponse.json({ ok: true });
     } catch {
+      // Already in the admin panel: the message is not lost even if the webhook failed
+      if (stored) return NextResponse.json({ ok: true });
       return NextResponse.json({ ok: false, message: t.forms.networkError }, { status: 502 });
     }
   }
+  if (stored) return NextResponse.json({ ok: true });
 
   // No endpoint configured. Production answers honestly instead of pretending to deliver.
   if (process.env.NODE_ENV === 'production') {
