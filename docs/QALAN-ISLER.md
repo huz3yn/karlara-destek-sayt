@@ -6,17 +6,17 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 ## Vəziyyət
 
 - Faza 1–4 bitib: analiz, səhifələrin düzəlişi, tərəfdaşlar və portallar, üç dil (AZ, EN, RU). PR #1 merge olunub, sayt canlıdadır.
-- **PR #2 açıqdır, merge gözləyir:** https://github.com/huzeynlee/karlara-destek-sayt/pull/2. Budaq `huz3yn/liquid-glass`. İçində:
+- **PR #2 merge olunub** (liquid glass dizaynı): https://github.com/huzeynlee/karlara-destek-sayt/pull/2. İçində:
   - liquid glass dizaynı bütün saytda (şüşə header, kartlar, formalar, footer, əlçatanlıq paneli);
   - iOS tipli seçim linzası menyularda;
   - header mətn ölçüsünə görə özünü uyğunlaşdırır, dil seçimi hər ölçüdə "AZ ⌄" düyməsidir;
   - əlçatanlıq düzəlişləri (rahat oxu, ən böyük mətn, telefon daşmaları);
   - performans düzəlişi: sürüşmə 60fps.
-- **Backend və admin panel hazırdır** (ayrıca PR, 2-ci bölməyə baxın).
+- **PR #3 açıqdır, merge gözləyir** (backend və admin panel): https://github.com/huzeynlee/karlara-destek-sayt/pull/3. Merge-dən əvvəl 2-ci bölmədəki addımlar.
 
 ## 1. Evdə görüləcəklər
 
-- [ ] **PR #2-ni merge edin.** Fork-dan gələn PR-da Vercel əvvəlcədən önizləmə (preview) qurmur, ona görə yoxlama merge-dən sonra olur. Deploy uğursuz olsa, canlı sayt dəyişmir: Vercel əvvəlki işlək versiyanı saxlayır. Merge-dən sonra Vercel → Deployments bölməsində build-in uğurlu olduğuna baxın.
+- [x] **PR #2-ni merge edin.** Fork-dan gələn PR-da Vercel əvvəlcədən önizləmə (preview) qurmur, ona görə yoxlama merge-dən sonra olur. Deploy uğursuz olsa, canlı sayt dəyişmir: Vercel əvvəlki işlək versiyanı saxlayır. Merge-dən sonra Vercel → Deployments bölməsində build-in uğurlu olduğuna baxın.
 - [ ] **Brauzerdə yoxlayın:** ana səhifə, menyu, dil seçimi, telefonda burger menyu, sol aşağıdakı əlçatanlıq paneli.
 - [ ] **Vercel planı.** Vercel-in pulsuz Hobby planı qaydalara görə yalnız şəxsi və qeyri-kommersiya istifadə üçündür. Qeyri-kommersiya təşkilatları üçün ayrıca bənd yoxdur. Vercel dəstəyinə yazıb Birliyin saytı üçün Hobby planının uyğun olduğuna yazılı təsdiq alın. Təsdiq olmasa, Pro plana keçmək lazımdır (aylıq ödəniş; qiyməti vercel.com/pricing-də).
 - [ ] EN və RU mətnlərinə baxın. Backend qoşulandan sonra məzmun mətnləri admin paneldən (dil menyusu ilə) düzəldilir; interfeys mətnləri və backend-dən əvvəlki vəziyyət üçün fayllar:
@@ -31,7 +31,7 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 
 ## 2. Backend və admin panel
 
-**Hazırdır, GitHub-a göndəriləcək** (`huz3yn/backend` budağı, ayrıca PR). Seçilən yol: **Payload CMS**. Bu CMS elə Next.js layihəsinin içində işləyir. Məlumat **Neon Postgres**-də saxlanır (pulsuz plan: 1 GB), şəkillər **Vercel Blob**-da. Domendən başqa heç nə almaq lazım deyil; yeganə şərt Vercel planıdır, 1-ci bölməyə baxın.
+**Hazırdır: PR #3** (`huz3yn/backend` budağı). Seçilən yol: **Payload CMS**. Bu CMS elə Next.js layihəsinin içində işləyir. Məlumat **Neon Postgres**-də saxlanır (pulsuz plan: 1 GB), şəkillər **Vercel Blob**-da. Domendən başqa heç nə almaq lazım deyil; yeganə şərt Vercel planıdır, 1-ci bölməyə baxın.
 
 **Admin paneldə idarə olunanlar** (`/admin`):
 - xəbərlər, layihələr, fəaliyyətlər, tədbirlər, tərəfdaşlar, platformalar, suallar, şəkillər;
