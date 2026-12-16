@@ -16,6 +16,7 @@ import { platforms } from '@/content/platforms';
 import { site, team, contactChannels, address } from '@/content/site';
 import { involvementFaq, jestdiliLinks } from '@/content/sign-language';
 import { M, NM } from '@/content/media';
+import { S } from '@/content/sources';
 import { getOverlay, localizeMedia, overlay, overlayBySlug } from '@/content/i18n';
 import { switcherLocales } from '@/i18n/config';
 import type { Activity, EventItem, Locale, NewsCategory, NewsItem, PartnerOrg, Platform, Project } from '@/content/types';
@@ -79,6 +80,8 @@ export async function getTeam(locale: Locale) { return content(locale).team; }
 export async function getContactChannels(locale: Locale) { return content(locale).contactChannels; }
 /** Office address and map position; null while unpublished. Not translated (street names stay as written). */
 export async function getAddress() { return address; }
+/** Source citations (titles stay in their original language, so the same for every locale) */
+export async function getSources() { return S; }
 export async function getOrgHistoryIntro(locale: Locale) { return content(locale).historyIntro; }
 export async function getPlatforms(locale: Locale) { return content(locale).platforms; }
 export async function getPartners(locale: Locale) { return content(locale).partners; }
