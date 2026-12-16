@@ -1,0 +1,130 @@
+/**
+ * Payload CMS: the site's backend and admin panel, inside this Next.js app. The panel's address is
+ * /<ADMIN_PATH> when that is set (Vercel → Environment Variables; never in the code, the repository is
+ * public), otherwise /admin. The middleware serves it from app/(payload)/admin and answers /admin with 404.
+ *
+ * - Database: Postgres. Locally `npm run db:local` (scripts/db-local.mjs); in production Neon on Vercel.
+ *   Schema changes are pushed automatically in development only; production runs committed migrations
+ *   (src/migrations, `npm run payload migrate`), see docs/QALAN-ISLER.md.
+ * - Content is translated per field: Azerbaijani is the default, English and Russian fall back to it.
+ * - Images: Vercel Blob when BLOB_READ_WRITE_TOKEN is set (production), otherwise .data/media on disk.
+ * - The site keeps working without a database: src/lib/content.ts reads Payload only when DATABASE_URI
+ *   is set and the collection has content, and otherwise uses the files in src/content.
+ */
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildConfig } from 'payload';
+import { postgresAdapter } from '@payloadcms/db-postgres';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob';
+import { az } from '@payloadcms/translations/languages/az';
+import { en } from '@payloadcms/translations/languages/en';
+import { ru } from '@payloadcms/translations/languages/ru';
+import sharp from 'sharp';
+import { Users } from './payload/collections/Users.ts';
+import { Media } from './payload/collections/Media.ts';
+import { News } from './payload/collections/News.ts';
+import { Activities, Events, Faq, History, Partners, Platforms, Projects, Team } from './payload/collections/Content.ts';
+import { Submissions } from './payload/collections/Submissions.ts';
+import { SiteGlobal } from './payload/globals/Site.ts';
+import { readableArrays } from './payload/fields.ts';
+
+const dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const adminPath = process.env.ADMIN_PATH?.replace(/^\/+|\/+$/g, '');
+
+export default buildConfig({
+  routes: { admin: adminPath ? `/${adminPath}` : '/admin' },
+  admin: {
+    user: Users.slug,
+    meta: { titleSuffix: ' · Karlara Dəstək', icons: [{ rel: 'icon', type: 'image/png', url: '/icon.png' }] },
+    // Light like the site; the brand colours and glass are in app/(payload)/custom.scss
+    theme: 'light',
+    components: {
+      graphics: { Logo: '/payload/components/Brand#Logo', Icon: '/payload/components/Brand#Icon' },
+      beforeDashboard: ['/payload/components/Welcome#Welcome'],
+      beforeNavLinks: ['/payload/components/NavLinks#NavLinks'],
+    },
+    importMap: { baseDir: path.resolve(dirname) },
+  },
+  // Lists inside forms open collapsed and titled by their own text (payload/fields.ts readableArrays)
+  collections: [News, Projects, Activities, Events, Partners, Platforms, Faq, Media, Team, History, Submissions, Users].map((c) => ({ ...c, fields: readableArrays(c.fields) })),
+  globals: [SiteGlobal].map((g) => ({ ...g, fields: readableArrays(g.fields) })),
+  editor: lexicalEditor(),
+  // Not used by the site or the panel: one less door open (its routes are removed from app/(payload)/api)
+  graphQL: { disable: true },
+  secret: process.env.PAYLOAD_SECRET || '',
+  i18n: {
+    supportedLanguages: { az, en, ru },
+    fallbackLanguage: 'az',
+    // Clearer Azerbaijani for the language tools than Payload's own ("Lokal", "Yerliyə köçürün")
+    translations: {
+      az: {
+        general: {
+          locale: 'Dil',
+          locales: 'Dillər',
+          allLocales: 'Bütün dillər',
+          fallbackToDefaultLocale: 'Azərbaycanca mətn götürülür',
+          duplicate: 'Dublikat yarat',
+          confirmDuplication: 'Dublikatı təsdiqlə',
+          duplicateWithoutSaving: 'Saxlamadan dublikat yarat',
+          successfullyDuplicated: '{{label}}: dublikat yaradıldı.',
+        },
+        localization: {
+          copyToLocale: 'Başqa dilə köçür',
+          selectLocaleToCopy: 'Hansı dilə köçürülsün',
+          selectLocaleToDuplicate: 'Dublikata daxil olacaq dillər',
+          selectedLocales: '(yalnız seçilmiş dillər)',
+          copyFromTo: '{{from}} → {{to}}',
+          copyTo: 'Köçür',
+          copyFrom: 'Haradan',
+          cannotCopySameLocale: 'Eyni dilə köçürmək olmaz',
+          localeToPublish: 'Dərc ediləcək dil',
+        },
+        error: {
+          localesNotSaved_one: 'Bu dil saxlanılmadı:',
+          localesNotSaved_other: 'Bu dillər saxlanılmadı:',
+        },
+      },
+    },
+  },
+  localization: {
+    locales: [
+      { code: 'az', label: 'Azərbaycanca' },
+      { code: 'en', label: 'English' },
+      { code: 'ru', label: 'Русский' },
+    ],
+    defaultLocale: 'az',
+    fallback: true,
+  },
+  db: postgresAdapter({
+    // DATABASE_URI, or DATABASE_URL as Vercel's Neon integration names it
+    pool: { connectionString: process.env.DATABASE_URI || process.env.DATABASE_URL || '' },
+    migrationDir: path.resolve(dirname, 'migrations'),
+  }),
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  // The first administrator comes from ADMIN_EMAIL and ADMIN_PASSWORD (Vercel → Environment Variables),
+  // never from the code: the repository is public. Created once, only while there are no users at all;
+  // later changes to the password are made in the admin panel, and the variables can then be removed.
+  onInit: async (payload) => {
+    const email = process.env.ADMIN_EMAIL;
+    const password = process.env.ADMIN_PASSWORD;
+    if (!email || !password) return;
+    try {
+      const { totalDocs } = await payload.count({ collection: 'users', overrideAccess: true });
+      if (totalDocs > 0) return;
+      await payload.create({ collection: 'users', overrideAccess: true, data: { email, password, name: 'Administrator', role: 'admin' } });
+      payload.logger.info(`First administrator created: ${email}`);
+    } catch (error) {
+      payload.logger.error({ err: error, msg: 'Could not create the first administrator' });
+    }
+  },
+  sharp,
+  plugins: [
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+    }),
+  ],
+});

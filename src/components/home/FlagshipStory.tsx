@@ -50,7 +50,7 @@ export function FlagshipStory({ project, links }: { project: Project; links: Awa
                 <dt className="sr-only">{f.label}</dt>
                 <dd>
                   <span className="block font-display font-semibold text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none text-white">{f.value}</span>
-                  <span className="mt-3 block max-w-[18ch] text-body-sm text-sky">{f.label}</span>
+                  <span className="mt-3 block max-w-[18ch] text-[clamp(1.125rem,0.95rem+0.6vw,1.5rem)] font-medium leading-snug text-sky">{f.label}</span>
                 </dd>
               </div>
             ))}

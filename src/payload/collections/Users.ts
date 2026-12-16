@@ -1,0 +1,53 @@
+import type { CollectionConfig } from 'payload';
+import { adminField, adminOnly, selfOrAdmin } from '../access.ts';
+
+export const Users: CollectionConfig = {
+  slug: 'users',
+  labels: { singular: { az: 'İstifadəçi', en: 'User', ru: 'Пользователь' }, plural: { az: 'İstifadəçilər', en: 'Users', ru: 'Пользователи' } },
+  auth: {
+    // After 5 wrong passwords the account is locked for 15 minutes (guessing attacks)
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
+    // A sign-in expires after 8 hours; the panel renews it while it is in use
+    tokenExpiration: 8 * 60 * 60,
+    cookies: { secure: process.env.NODE_ENV === 'production', sameSite: 'Lax' },
+  },
+  admin: { useAsTitle: 'email', group: { az: 'Sistem', en: 'System', ru: 'Система' } },
+  access: {
+    // Only administrators add accounts. The very first one comes from Payload's own "create first user"
+    // screen on /admin, which works only while there are no users; the hook below makes it the administrator.
+    create: adminOnly,
+    read: selfOrAdmin,
+    update: selfOrAdmin,
+    delete: adminOnly,
+  },
+  fields: [
+    { name: 'name', type: 'text', label: { az: 'Ad', en: 'Name', ru: 'Имя' } },
+    {
+      name: 'role',
+      type: 'select',
+      required: true,
+      defaultValue: 'editor',
+      label: { az: 'Rol', en: 'Role', ru: 'Роль' },
+      options: [
+        { value: 'admin', label: { az: 'Administrator', en: 'Administrator', ru: 'Администратор' } },
+        { value: 'editor', label: { az: 'Redaktor', en: 'Editor', ru: 'Редактор' } },
+      ],
+      access: { update: adminField },
+      // Not on the "create first user" screen: that account always becomes the administrator
+      admin: { condition: (_data, _sibling, { user }) => Boolean(user) },
+    },
+  ],
+  hooks: {
+    beforeChange: [
+      async ({ req, operation, data }) => {
+        // The first user of an empty site is the administrator, whatever the form said
+        if (operation === 'create') {
+          const { totalDocs } = await req.payload.count({ collection: 'users', req });
+          if (totalDocs === 0) return { ...data, role: 'admin' };
+        }
+        return data;
+      },
+    ],
+  },
+};

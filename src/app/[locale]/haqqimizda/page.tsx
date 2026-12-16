@@ -9,8 +9,7 @@ import { Timeline } from '@/components/home/Timeline';
 import { Parallax } from '@/components/motion/Parallax';
 import { RevealText } from '@/components/motion/RevealText';
 import { Reveal } from '@/components/motion/Reveal';
-import { S } from '@/content/sources';
-import { contentVariants, getMedia, getOrgHistory, getOrgHistoryIntro, getPartners, getSite, getTeam } from '@/lib/content';
+import { contentVariants, getMedia, getOrgHistory, getOrgHistoryIntro, getPartners, getSite, getSources, getTeam } from '@/lib/content';
 import { Stable } from '@/components/ui/Stable';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageMetadata } from '@/lib/seo';
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function AboutPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const t = getT();
-  const [history, partners, site, team, orgHistoryIntro] = await Promise.all([getOrgHistory(locale), getPartners(locale), getSite(locale), getTeam(locale), getOrgHistoryIntro(locale)]);
+  const [history, partners, site, team, orgHistoryIntro, S] = await Promise.all([getOrgHistory(locale), getPartners(locale), getSite(locale), getTeam(locale), getOrgHistoryIntro(locale), getSources()]);
   const { M } = await getMedia(locale);
 
   // About page: the organisation, its leadership (names and roles only) and its sponsors

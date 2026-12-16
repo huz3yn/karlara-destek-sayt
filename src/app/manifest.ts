@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/content/site';
+import { getSite } from '@/lib/content';
+import { defaultLocale } from '@/i18n/config';
 
 /** Web app manifest: name and icon when the site is added to a phone's home screen. Only a 150px logo exists, so no 512px icon yet. */
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const site = await getSite(defaultLocale);
   return {
     name: site.legalName,
     short_name: site.name,
