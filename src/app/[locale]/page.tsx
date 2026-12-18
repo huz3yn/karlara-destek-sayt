@@ -5,16 +5,19 @@ import { MissionStatement } from '@/components/home/MissionStatement';
 import { ActivitiesTeaser } from '@/components/home/ActivitiesTeaser';
 import { FlagshipStory } from '@/components/home/FlagshipStory';
 import { StageGallery } from '@/components/home/StageGallery';
+import { ChevirStory } from '@/components/home/ChevirStory';
 import { JoinBand } from '@/components/home/JoinBand';
 import { UpcomingEvents } from '@/components/home/UpcomingEvents';
 import { PartnersStrip } from '@/components/home/PartnersStrip';
 import { NewsCard } from '@/components/ui/NewsCard';
 import { RevealText } from '@/components/motion/RevealText';
-import { getActivities, getFlagshipProject, getNews, getPartners, getProject, getSite, getUpcomingEvents, getMedia, getJestdiliLinks } from '@/lib/content';
+import { getOpenCourses, getActivities, getFlagshipProject, getNews, getPartners, getPlatforms, getProject, getSite, getUpcomingEvents, getMedia, getJestdiliLinks } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { getT, resolveLocale, type LocaleParams } from '@/i18n/server';
 import { StableT } from '@/components/ui/StableT';
 import { fill } from '@/i18n';
+import { CourseFloat } from '@/components/courses/CourseFloat';
+import { formatDate } from '@/lib/format';
 
 export async function generateMetadata({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
@@ -42,7 +45,10 @@ export default async function HomePage({ params }: LocaleParams) {
     getPartners(locale),
     getMedia(locale),
   ]);
-  const jestdiliLinks = await getJestdiliLinks(locale);
+  const [jestdiliLinks, platforms] = await Promise.all([getJestdiliLinks(locale), getPlatforms(locale)]);
+  // The nearest group still taking registrations (admin panel: Kurslar)
+  const nextCourse = (await getOpenCourses(locale))[0];
+  const chevir = platforms.find((p) => p.slug === 'chevir');
   const [lead, ...rest] = latest;
 
   const orgJsonLd = {
@@ -79,6 +85,8 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       <FlagshipStory project={flagship} links={jestdiliLinks} />
+
+      {chevir && <ChevirStory chevir={chevir} />}
 
       {festival && (
         <StageGallery
@@ -118,6 +126,16 @@ export default async function HomePage({ params }: LocaleParams) {
       <PartnersStrip partners={partners} />
 
       <JoinBand />
+      {nextCourse && (
+        <CourseFloat
+          title={nextCourse.title}
+          meta={`${formatDate(nextCourse.start, locale)} · ${nextCourse.place}`}
+          short={formatDate(nextCourse.start, locale).replace(/\s*\d{4}.*$/, '')}
+          href="/dersler"
+          label={t.courses.lp.more}
+          storageKey={`kd-course-${nextCourse.slug}`}
+        />
+      )}
     </>
   );
 }

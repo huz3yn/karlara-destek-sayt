@@ -8,6 +8,7 @@ import { useLocale, useT, useVariants } from '@/i18n/client';
 import { Stable } from '@/components/ui/Stable';
 import { fill } from '@/i18n';
 import { cx } from '@/lib/format';
+import Link from '@/i18n/link';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -18,20 +19,24 @@ type Props = {
   switchLabel?: string;
   /** Optional line under each choice, saying who it is for */
   kindHints?: Partial<Record<FormKind, string>>;
+  /** Course group picked on the lessons page (/qosul?forma=istirak&kurs=slug) */
+  course?: { slug: string; title: string; meta: string };
 };
 
 /**
  * Accessible form: visible labels, errors under each field and in a summary,
  * focus moves to the first problem, confirmation only after the server accepted it.
  */
-export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, kindHints }: Props) {
+export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, kindHints, course }: Props) {
   const t = useT();
   const variants = useVariants();
   const locale = useLocale();
   const switchLabel = switchLabelProp ?? t.forms.switchLabel;
   const uid = useId();
   const [kind, setKind] = useState<FormKind>(initialKind && kinds.includes(initialKind) ? initialKind : kinds[0]);
-  const [values, setValues] = useState<FormValues>(emptyValues);
+  // A course chosen on the lessons page: shown as a card, sent with the registration, sign language preselected
+  const [values, setValues] = useState<FormValues>(() => (course ? { ...emptyValues, course: course.slug, choice: 'azsl' } : emptyValues));
+  const courseOn = kind === 'istirak' && !!course && values.course === course.slug;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
@@ -132,7 +137,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
           type="button"
           className="btn btn-secondary mt-8"
           onClick={() => {
-            setValues(emptyValues);
+            setValues(course ? { ...emptyValues, course: course.slug, choice: 'azsl' } : emptyValues);
             setTried(false);
             setErrors({});
             setStatus('idle');
@@ -201,6 +206,20 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {courseOn && course && (
+          <div className="kd-course-picked md:col-span-2">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-body-sm font-semibold text-[#0b6b3a]"><span aria-hidden className="kd-course-dot" />{t.forms.courseSelected}</p>
+              <p className="mt-1 font-display text-h4 font-semibold text-navy">{course.title}</p>
+              <p className="text-body-sm text-ink-soft">{course.meta}</p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1 text-body-sm">
+              <Link href="/dersler#qruplar" className="link">{t.forms.courseChange}</Link>
+              <button type="button" className="link text-ink-mute" onClick={() => setValues((v) => ({ ...v, course: '', choice: '' }))}>{t.forms.courseRemove}</button>
+            </div>
+          </div>
+        )}
+
         <div className="md:col-span-2">
           <label htmlFor={id('name')} className="field-label">{t.forms.name} <span aria-hidden className="text-danger">*</span></label>
           <input id={id('name')} className="field" autoComplete="name" required maxLength={LIMITS.name} value={values.name} aria-invalid={!!errors.name} aria-describedby={describedBy('name')} onChange={(e) => set('name', e.target.value)} />
@@ -230,6 +249,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
           <ErrorText k="contact" />
         </div>
 
+        {!courseOn && (
         <fieldset className="md:col-span-2" aria-describedby={errors.choice ? id('choice-err') : undefined}>
           <legend className="field-label">{cfg.choiceLabel} <span aria-hidden className="text-danger">*</span></legend>
           <div className="mt-1 flex flex-wrap gap-2">
@@ -255,6 +275,7 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
           </div>
           <ErrorText k="choice" />
         </fieldset>
+        )}
 
         {cfg.askSignLevel && (
           <div className="md:col-span-2">
@@ -269,7 +290,9 @@ export function InquiryForm({ kinds, initialKind, switchLabel: switchLabelProp, 
         )}
 
         <div className="md:col-span-2">
-          <label htmlFor={id('message')} className="field-label">{cfg.messageLabel} <span aria-hidden className="text-danger">*</span></label>
+          <label htmlFor={id('message')} className="field-label">
+            {cfg.messageLabel} {courseOn ? <span className="font-normal text-ink-mute">({t.forms.optional})</span> : <span aria-hidden className="text-danger">*</span>}
+          </label>
           <textarea id={id('message')} className="field min-h-[160px] resize-y" maxLength={LIMITS.message} value={values.message} aria-invalid={!!errors.message} aria-describedby={[describedBy('message'), id('message-count')].filter(Boolean).join(' ')} onChange={(e) => set('message', e.target.value)} />
           <p id={id('message-count')} className="field-hint text-right">{values.message.length} / {LIMITS.message}</p>
           <ErrorText k="message" />

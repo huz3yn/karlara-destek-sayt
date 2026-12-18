@@ -4,6 +4,7 @@ import { SiteShell } from '@/components/layout/SiteShell';
 import { NotFoundView } from '@/components/layout/NotFoundView';
 import { defaultLocale, isLocale, LOCALE_HEADER } from '@/i18n/config';
 import { setLocale } from '@/i18n/server';
+import { loadEditedTexts } from '@/i18n/dictionaries';
 import { siteMetadata, siteViewport } from '@/lib/seo';
 
 /**
@@ -15,6 +16,7 @@ async function requestLocale() {
   const value = (await headers()).get(LOCALE_HEADER) ?? '';
   const locale = isLocale(value) ? value : defaultLocale;
   setLocale(locale);
+  await loadEditedTexts();
   return locale;
 }
 

@@ -60,22 +60,23 @@ export const core: ContentOverlay = {
     },
     telim: {
       title: 'Training',
-      summary: 'Opportunities to learn sign language and inclusive communication.',
+      summary: 'Vocational training and job preparation for deaf and hard of hearing people.',
       body: [
-        'Training is one of the four main areas of work the association lists on its Instagram profile. The Jestdili.az platform has a form where you can register your interest in courses in Azerbaijani Sign Language and International Sign.',
-        'The topics, schedule and registration process of the training programmes will be published on this page once the association has approved them. For now, you can tell us you are interested through the form on the “Get involved” page.',
+        'The association helps deaf and hard of hearing people learn a trade and find work.',
+        'In the “Təlim Məktəbi” (Training School) project run with Nar, 45 participants spent 4 months learning to work as cooks, pastry chefs and car mechanics, and several of them have since found jobs.',
+        'In 2024 the association signed a cooperation agreement with the Vocational Rehabilitation Centre of the State Social Services Agency: deaf and hard of hearing people join its “Fashion designer” vocational programmes.',
       ],
       offers: [
-        'Register your interest in learning Azerbaijani Sign Language',
-        'Register your interest in learning International Sign',
-        'Cooperation with organisations on inclusive communication',
+        'Vocational courses: cook, pastry chef, car mechanic',
+        '“Fashion designer” vocational training',
+        'Help finding a job',
       ],
       audience: [
-        'People who want to learn sign language from scratch',
-        'Families of deaf and hard of hearing children',
-        'Organisations that want to communicate better with their customers or staff',
+        'Deaf and hard of hearing young people and adults',
+        'Companies that want to hire them',
+        'Organisations that want to partner in vocational training',
       ],
-      cta: { label: 'Tell us you are interested' },
+      cta: { label: 'Sign up for training' },
     },
     'sosial-layiheler': {
       title: 'Social projects',
@@ -133,7 +134,7 @@ export const core: ContentOverlay = {
       role: 'Originator and lead implementer',
       partners: ['Nar', 'ADA University', 'Regional Development Public Union'],
       facts: [
-        { label: 'words in the dictionary (jestdili.az counter, 12 December 2026)' },
+        { label: 'words in the dictionary' },
         { label: 'topic categories' },
         { label: 'letters in the fingerspelling alphabet' },
         { label: 'everyday example sentences (2024 update)' },

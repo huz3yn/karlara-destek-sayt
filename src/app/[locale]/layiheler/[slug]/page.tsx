@@ -6,7 +6,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Gallery } from '@/components/ui/Gallery';
 import { NewsCard } from '@/components/ui/NewsCard';
-import { ReviewNote } from '@/components/ui/ReviewNote';
 import { SourceList } from '@/components/ui/SourceList';
 import { Timeline } from '@/components/home/Timeline';
 import { RevealText } from '@/components/motion/RevealText';
@@ -51,7 +50,6 @@ export default async function ProjectPage({ params }: Params) {
           </div>
           <RevealText as="h1" text={p.title} immediate className="mt-6 text-mega tracking-display" />
           <p className="mt-6 max-w-[40ch] font-display font-semibold text-h3 text-ocean">{p.subtitle}</p>
-          <div className="mt-6"><ReviewNote status={p.status} /></div>
         </div>
       </section>
 

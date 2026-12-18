@@ -38,6 +38,7 @@ export const Submissions: CollectionConfig = {
     { name: 'email', type: 'text', label: t('E-poçt', 'Email', 'Эл. почта'), admin: { readOnly: true } },
     { name: 'phone', type: 'text', label: t('Telefon', 'Phone', 'Телефон'), admin: { readOnly: true } },
     { name: 'organization', type: 'text', label: t('Təşkilat', 'Organization', 'Организация'), admin: { readOnly: true } },
+    { name: 'course', type: 'text', label: t('Kurs qrupu', 'Course group', 'Группа курса'), admin: { readOnly: true, condition: (d) => !!d?.course } },
     { name: 'choice', type: 'text', label: t('Seçim', 'Choice', 'Выбор'), admin: { readOnly: true } },
     { name: 'signLevel', type: 'text', label: t('İşarət dili səviyyəsi', 'Sign language level', 'Уровень жестового языка'), admin: { readOnly: true } },
     { name: 'message', type: 'textarea', label: t('Mesaj', 'Message', 'Сообщение'), admin: { readOnly: true } },

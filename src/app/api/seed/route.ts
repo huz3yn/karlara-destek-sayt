@@ -14,6 +14,7 @@ import { revalidatePath } from 'next/cache';
 import { getPayload, type Payload } from 'payload';
 import config from '@payload-config';
 import { builtInContent } from '@/lib/content';
+import { builtInTexts } from '@/i18n/dictionaries';
 import { defaultLocale, locales } from '@/i18n/config';
 import type { Locale, Media, Source } from '@/content/types';
 
@@ -41,7 +42,7 @@ export async function GET(req: Request) {
   const { ok, payload } = await admin(req);
   if (!ok) return html(`<p>Bu səhifə yalnız administrator üçündür. Əvvəl <a href="${payload.config.routes.admin}">admin panelə</a> daxil olun.</p>`, 403);
   return html(`<h1>Başlanğıc məzmunu admin panelə köçür</h1>
-<p>Saytın indiki bütün məzmunu (xəbərlər, layihələr, fəaliyyətlər, tərəfdaşlar, platformalar, rəhbərlik, tarixçə, suallar, sayt məlumatları və şəkillər; AZ, EN, RU) admin paneldəki bazaya köçürüləcək. Artıq orada olan elementlərə toxunulmur, yəni təkrar basmaq təhlükəsizdir.</p>
+<p>Saytın indiki bütün məzmunu (xəbərlər, layihələr, fəaliyyətlər, tərəfdaşlar, platformalar, rəhbərlik, tarixçə, suallar, sayt məlumatları, sayt yazıları və şəkillər; AZ, EN, RU) admin paneldəki bazaya köçürüləcək. Artıq orada olan elementlərə toxunulmur, yəni təkrar basmaq təhlükəsizdir.</p>
 <form method="post"><button style="font:inherit;padding:.7rem 1.4rem;border-radius:999px;border:0;background:#1769AA;color:#fff;cursor:pointer">Köçür</button></form>`);
 }
 
@@ -187,9 +188,18 @@ async function seed(ctx: Ctx) {
     (b) => b.activities,
     (a, m) => ({
       title: a.title, summary: a.summary, body: a.body.join('\n\n'), offers: lines(a.offers), audience: lines(a.audience),
-      relatedProjects: a.relatedProjects.map((slug) => ({ slug })), cta: a.cta, slug: a.slug, status: a.status, sources: a.sources, ...m,
+      relatedProjects: a.relatedProjects.map((slug) => ({ slug })), relatedNews: (a.relatedNews ?? []).map((slug) => ({ slug })),
+      cta: a.cta, slug: a.slug, status: a.status, sources: a.sources, ...m,
     }),
-    async (a) => ({ cover: await mediaId(ctx, a.cover, (l) => sameItem((b) => b.activities, (x) => x.slug, a)(l)?.cover) }),
+    async (a) => {
+      const other = sameItem((b) => b.activities, (x) => x.slug, a);
+      const gallery: number[] = [];
+      for (const [i, g] of (a.gallery ?? []).entries()) {
+        const id = await mediaId(ctx, g, (l) => other(l)?.gallery?.[i]);
+        if (id) gallery.push(id);
+      }
+      return { cover: await mediaId(ctx, a.cover, (l) => other(l)?.cover), gallery };
+    },
   );
 
   // Events
@@ -238,6 +248,24 @@ async function seed(ctx: Ctx) {
   count(ctx.report.created, 'site');
   }
 
+  // Site texts (menus, buttons, headings…): every key the code has, added when missing, never overwritten
+  const have = new Set(
+    (await ctx.payload.find({ collection: 'texts', limit: 5000, pagination: false, depth: 0, select: { key: true } })).docs.map((d) => d.key),
+  );
+  for (const item of builtInTexts()) {
+    if (have.has(item.key)) {
+      count(ctx.report.skipped, 'texts');
+      continue;
+    }
+    try {
+      const doc = await ctx.payload.create({ collection: 'texts', locale: defaultLocale, data: { key: item.key, group: item.group as never, text: item.text.az }, context: ctx.quiet });
+      for (const l of others) if (item.text[l]) await ctx.payload.update({ collection: 'texts', id: doc.id, locale: l, data: { text: item.text[l] }, context: ctx.quiet });
+      count(ctx.report.created, 'texts');
+    } catch (error) {
+      ctx.report.errors.push(`texts ${item.key}: ${(error as Error).message}`);
+    }
+  }
+
   // Page photos (Site information → Page photos), only while none is chosen
   const withPhotos = await ctx.payload.findGlobal({ slug: 'site', depth: 0 });
   if (!withPhotos?.heroLarge) {
@@ -264,7 +292,7 @@ async function seed(ctx: Ctx) {
 
 const names: Record<string, string> = {
   news: 'Xəbərlər', projects: 'Layihələr', activities: 'Fəaliyyətlər', events: 'Tədbirlər', partners: 'Tərəfdaşlar',
-  platforms: 'Platformalar', faq: 'Suallar', team: 'Rəhbərlik', history: 'Tarixçə', site: 'Sayt məlumatları', photos: 'Səhifə şəkilləri',
+  platforms: 'Platformalar', faq: 'Suallar', team: 'Rəhbərlik', history: 'Tarixçə', site: 'Sayt məlumatları', photos: 'Səhifə şəkilləri', texts: 'Sayt yazıları',
 };
 
 export async function POST(req: Request) {

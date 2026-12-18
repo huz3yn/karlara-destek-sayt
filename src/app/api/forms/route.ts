@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server';
 import { appendFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { emptyValues, formConfig, formKinds, validate, type FormKind, type FormValues } from '@/lib/forms';
-import { getDictionary } from '@/i18n/dictionaries';
+import { getDictionary, loadEditedTexts } from '@/i18n/dictionaries';
 import { locales } from '@/i18n/config';
 import type { Locale } from '@/content/types';
 import { cmsSaveSubmission } from '@/lib/cms';
+import { getOpenCourses } from '@/lib/content';
 
 export const runtime = 'nodejs';
 
@@ -20,7 +21,8 @@ function limited(ip: string) {
 }
 
 export async function POST(req: Request) {
-  // Messages first in Azerbaijani; once the body is read, in the visitor's language.
+  // Messages first in Azerbaijani; once the body is read, in the visitor's language (with admin edits)
+  await loadEditedTexts();
   let t = getDictionary('az');
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
   if (limited(ip)) {
@@ -45,6 +47,11 @@ export async function POST(req: Request) {
     else values[key] = String(body[key] ?? '').slice(0, 3200) as never;
   }
 
+  // Only a known, open course group counts; its title is stored, not what the browser sent
+  // Titles are read in Azerbaijani: the Association reads submissions in Azerbaijani
+  const course = kind === 'istirak' && values.course ? (await getOpenCourses('az')).find((c) => c.slug === values.course) : undefined;
+  values.course = course?.slug ?? '';
+
   // Honeypot filled: answer like a success so bots learn nothing, but store nothing.
   if (values.website) return NextResponse.json({ ok: true });
 
@@ -65,6 +72,8 @@ export async function POST(req: Request) {
     choiceKey: data.choice,
     signLevel: data.signLevel ? az.forms.signLevels[data.signLevel as keyof typeof az.forms.signLevels] : '',
     signLevelKey: data.signLevel,
+    course: course ? `${course.title} (${course.start})` : '',
+    courseKey: data.course,
   };
 
   // With the database connected, every submission is kept in the admin panel (Müraciətlər)
@@ -79,6 +88,7 @@ export async function POST(req: Request) {
     signLevel: record.signLevel,
     message: data.message,
     consent: data.consent,
+    course: record.course,
   });
 
   const webhook = process.env.FORMS_WEBHOOK_URL;

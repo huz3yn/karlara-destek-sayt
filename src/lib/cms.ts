@@ -11,10 +11,11 @@
 import 'server-only';
 import { cache } from 'react';
 import type { Payload } from 'payload';
-import type { Activity, ContactChannel, EventItem, FaqItem, Locale, Media, Milestone, NewsItem, PartnerOrg, Person, Platform, Project, Source } from '@/content/types';
+import type { Activity, ContactChannel, Course, EventItem, FaqItem, Locale, Media, Milestone, NewsItem, PartnerOrg, Person, Platform, Project, Source } from '@/content/types';
 import type {
   Activity as ActivityDoc,
   Event as EventDoc,
+  Course as CourseDoc,
   Faq as FaqDoc,
   History as HistoryDoc,
   Media as MediaDoc,
@@ -102,7 +103,7 @@ const source = (g: Group): Source => toSource(g) ?? { label: '', url: '', access
 const medias = (a: (number | MediaDoc)[] | null | undefined) => (a ?? []).map(toMedia).filter((m): m is Media => Boolean(m));
 
 /** Every document of a collection in the locale (Azerbaijani where untranslated); null when there are none or on error */
-async function all<T>(collection: 'projects' | 'activities' | 'partners' | 'platforms' | 'team' | 'history' | 'events' | 'faq', locale: Locale, sort: string): Promise<T[] | null> {
+async function all<T>(collection: 'projects' | 'activities' | 'courses' | 'partners' | 'platforms' | 'team' | 'history' | 'events' | 'faq', locale: Locale, sort: string): Promise<T[] | null> {
   if (!cmsEnabled()) return null;
   try {
     const p = await payload();
@@ -145,7 +146,9 @@ export const cmsActivities = cache(async (locale: Locale): Promise<Activity[] | 
     offers: linesOf(d.offers),
     audience: linesOf(d.audience),
     cover: toMedia(d.cover) as Media,
+    gallery: medias(d.gallery),
     relatedProjects: (d.relatedProjects ?? []).map((r) => r.slug),
+    relatedNews: (d.relatedNews ?? []).map((r) => r.slug),
     cta: { label: d.cta.label, href: d.cta.href },
     status: d.status,
     sources: sources(d.sources),
@@ -203,6 +206,27 @@ export const cmsEvents = cache(async (locale: Locale): Promise<EventItem[] | nul
     text: d.text,
     newsSlug: d.newsSlug || undefined,
     sources: sources(d.sources),
+  })) ?? null,
+);
+
+/** Course groups; whatsapp '' means the site's WhatsApp number (filled in by lib/content) */
+export const cmsCourses = cache(async (locale: Locale): Promise<Course[] | null> =>
+  (await all<CourseDoc>('courses', locale, 'start'))?.map((d) => ({
+    slug: d.slug ?? '',
+    title: d.title,
+    level: d.level,
+    format: d.format,
+    place: d.place,
+    start: day(d.start),
+    deadline: day(d.deadline),
+    schedule: d.schedule,
+    duration: d.duration,
+    seatsTotal: d.seatsTotal,
+    seatsLeft: d.seatsLeft,
+    price: d.price,
+    summary: d.summary,
+    learn: linesOf(d.learn),
+    whatsapp: d.whatsapp ?? '',
   })) ?? null,
 );
 
@@ -266,6 +290,7 @@ export async function cmsSaveSubmission(data: {
   signLevel: string;
   message: string;
   consent: boolean;
+  course: string;
 }): Promise<boolean> {
   if (!cmsEnabled()) return false;
   try {
@@ -289,3 +314,24 @@ export function pagePhotos(d: SiteDoc) {
     joinPhoto: toMedia(d.joinPhoto),
   };
 }
+
+/** Site texts edited in the admin panel (collection "texts"): key → wording per language; null when none */
+export const cmsTexts = cache(async (): Promise<Record<string, Partial<Record<Locale, string>>> | null> => {
+  if (!cmsEnabled()) return null;
+  try {
+    const p = await payload();
+    const { docs } = await p.find({ collection: 'texts', locale: 'all', depth: 0, limit: 5000, pagination: false });
+    if (!docs.length) return null;
+    const out: Record<string, Partial<Record<Locale, string>>> = {};
+    for (const d of docs) {
+      const text = (d as unknown as { text?: Partial<Record<Locale, string | null>> }).text ?? {};
+      const entry: Partial<Record<Locale, string>> = {};
+      for (const [l, v] of Object.entries(text)) if (typeof v === 'string' && v.trim()) entry[l as Locale] = v;
+      if (Object.keys(entry).length) out[d.key] = entry;
+    }
+    return out;
+  } catch (error) {
+    console.error('[cms] texts: using the built-in texts', error);
+    return null;
+  }
+});

@@ -16,12 +16,14 @@ export type FormValues = {
   signLevel: string;
   message: string;
   consent: boolean;
+  /** Course group slug, when the visitor registers for a course from the lessons page (form istirak) */
+  course: string;
   /** Honeypot: real people never see or fill this */
   website: string;
 };
 
 export const emptyValues: FormValues = {
-  name: '', email: '', phone: '', organization: '', choice: '', signLevel: '', message: '', consent: false, website: '',
+  name: '', email: '', phone: '', organization: '', choice: '', signLevel: '', message: '', consent: false, course: '', website: '',
 };
 
 /**
@@ -64,7 +66,9 @@ export function validate(kind: FormKind, v: FormValues, t: Dictionary): FieldErr
   if (cfg.needsOrg && v.organization.trim().length < 2) e.organization = t.forms.errors.organization;
   if (!(cfg.choices as readonly string[]).includes(v.choice)) e.choice = t.forms.errors.choice;
   if (cfg.askSignLevel && v.signLevel && !(signLevelKeys as readonly string[]).includes(v.signLevel)) e.signLevel = t.forms.errors.choice;
-  if (v.message.trim().length < 10 || v.message.length > LIMITS.message) e.message = t.forms.errors.message;
+  // A course registration needs no message: the group says what the visitor wants
+  const messageOptional = kind === 'istirak' && !!v.course;
+  if (v.message.length > LIMITS.message || (!(messageOptional && !v.message.trim()) && v.message.trim().length < 10)) e.message = t.forms.errors.message;
   if (!v.consent) e.consent = t.forms.errors.consent;
   return e;
 }

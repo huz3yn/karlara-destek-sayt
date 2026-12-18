@@ -8,7 +8,6 @@ import { NewsCover } from '@/components/ui/NewsCover';
 import { Gallery } from '@/components/ui/Gallery';
 import { ShareButtons } from '@/components/ui/ShareButtons';
 import { SourceList } from '@/components/ui/SourceList';
-import { ReviewNote } from '@/components/ui/ReviewNote';
 import { RevealText } from '@/components/motion/RevealText';
 import { getNews, getNewsItem, getProject, getRelatedNews } from '@/lib/content';
 import { defaultLocale } from '@/i18n/config';
@@ -61,7 +60,6 @@ export default async function NewsArticle({ params }: Params) {
           </div>
           <RevealText as="h1" text={item.title} immediate className="mt-6 max-w-[22ch] text-[clamp(1.875rem,1.4rem+1.8vw,2.875rem)] leading-[1.08] tracking-display" />
           <p className="mt-8 max-w-[56ch] text-lead text-ink-soft">{item.excerpt}</p>
-          <div className="mt-6"><ReviewNote status={item.status} /></div>
         </div>
       </header>
 

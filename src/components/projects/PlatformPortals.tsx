@@ -2,7 +2,6 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import type { Platform } from '@/content/types';
 import { SourceList } from '@/components/ui/SourceList';
 import { RevealText } from '@/components/motion/RevealText';
-import { ReviewNote } from '@/components/ui/ReviewNote';
 import { cx } from '@/lib/format';
 import { getT } from '@/i18n/server';
 import { Stable } from '@/components/ui/Stable';
@@ -99,7 +98,6 @@ function Chevir({ p, v }: { p: Platform; v?: string[] }) {
       <p className="mt-6 max-w-[52ch] text-body text-[#3E5478]">{p.summary}</p>
       <div className="mt-6"><Features items={p.features} /></div>
       <div className="mt-8"><Part p={p} /></div>
-      <ReviewNote status={p.status} />
       <div className="mt-auto flex flex-col items-start gap-6 pt-8">
         <a href={p.url} target="_blank" rel="noopener noreferrer"
           className="inline-flex min-h-[48px] items-center gap-2 rounded-pill px-6 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(0,113,239,.7)] transition-transform hover:-translate-y-0.5"

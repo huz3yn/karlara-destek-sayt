@@ -15,6 +15,7 @@ const searchIn: Record<string, string[]> = {
   news: ['title', 'excerpt'],
   projects: ['title', 'subtitle'],
   activities: ['title', 'summary'],
+  courses: ['title', 'place'],
   events: ['title', 'place'],
   partners: ['name', 'summary'],
   platforms: ['name', 'tagline'],
@@ -22,10 +23,11 @@ const searchIn: Record<string, string[]> = {
   media: ['alt', 'filename'],
   team: ['name', 'role'],
   history: ['title', 'text'],
+  texts: ['text', 'key'],
   submissions: ['name', 'email', 'message'],
   users: ['email', 'name'],
 };
-const titleOf: Record<string, string> = { partners: 'name', platforms: 'name', team: 'name', faq: 'q', media: 'alt', submissions: 'name', users: 'email' };
+const titleOf: Record<string, string> = { texts: 'text', partners: 'name', platforms: 'name', team: 'name', faq: 'q', media: 'alt', submissions: 'name', users: 'email' };
 
 const copy = {
   az: { placeholder: 'Axtar: xəbər, layihə, tərəfdaş, şəkil…', none: 'Heç nə tapılmadı', clear: 'Təmizlə', hint: 'Klaviaturada "/" basın' },

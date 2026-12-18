@@ -125,6 +125,7 @@ export function Hero({ legalName, message, photos }: { legalName: string; messag
 
       <motion.a
         href="#missiya"
+        data-smooth
         {...fade(1.4)}
         className="group absolute bottom-7 left-[var(--gutter)] hidden items-center gap-3 text-[0.8125rem] font-medium text-white/70 hover:text-white lg:flex xl:left-[max(var(--gutter),calc((100vw-1440px)/2+var(--gutter)))]"
       >

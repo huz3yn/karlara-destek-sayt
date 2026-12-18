@@ -35,6 +35,8 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 
 **Admin paneldə idarə olunanlar** (`/admin`):
 - xəbərlər, layihələr, fəaliyyətlər, tədbirlər, tərəfdaşlar, platformalar, suallar, şəkillər;
+- **Kurslar:** işarət dili kurslarının qrupları. Bu bölmə evdə boş başlayır, nümunə qruplar köçürülmür: real qrupları paneldə özün əlavə edirsən. Qrup olmayanda Dərslər səhifəsi "Hazırda açıq qrup yoxdur" yazır.
+- **Sayt yazıları:** menyu, düymələr, başlıqlar, forma mətnləri və s. (318 mətn, üç dildə; {…} içindəki dəyişən yerləri panel qoruyur);
 - rəhbərlik və tarixçə;
 - "Sayt məlumatları": ad, missiya, dəyərlər, əlaqə kanalları, ofis ünvanı və səhifə şəkilləri (ana səhifə hero və digərləri);
 - formalardan gələn müraciətlər.

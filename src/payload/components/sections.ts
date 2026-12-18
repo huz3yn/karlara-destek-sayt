@@ -5,6 +5,7 @@
 import {
   Building2,
   CalendarDays,
+  GraduationCap,
   FolderKanban,
   HandHeart,
   Handshake,
@@ -14,6 +15,7 @@ import {
   MessageCircleQuestion,
   MonitorSmartphone,
   Newspaper,
+  Type,
   UserCog,
   Users,
   type LucideIcon,
@@ -27,7 +29,7 @@ export type Section = {
   /** Path inside the admin panel; components put the panel's own address in front (config.routes.admin) */
   href: string;
   /** Collection to count and to offer "+ New" for; absent for the site information global */
-  collection?: 'news' | 'projects' | 'activities' | 'events' | 'partners' | 'platforms' | 'faq' | 'media' | 'team' | 'history' | 'submissions' | 'users';
+  collection?: 'news' | 'projects' | 'activities' | 'courses' | 'events' | 'partners' | 'platforms' | 'faq' | 'media' | 'team' | 'history' | 'texts' | 'submissions' | 'users';
   icon: LucideIcon;
   name: Text;
   hint: Text;
@@ -46,6 +48,7 @@ export const groups: Group[] = [
       { key: 'news', href: '/collections/news', collection: 'news', icon: Newspaper, name: { az: 'Xəbərlər', en: 'News', ru: 'Новости' }, hint: { az: 'Xəbər səhifəsi və ana səhifədəki son xəbərlər', en: 'The news page and the latest news on the home page', ru: 'Новости и последние новости на главной' } },
       { key: 'projects', href: '/collections/projects', collection: 'projects', icon: FolderKanban, name: { az: 'Layihələr', en: 'Projects', ru: 'Проекты' }, hint: { az: 'Doğma Jest Dili, festival: mətn, rəqəmlər, yol xəritəsi', en: 'Doğma Jest Dili, the festival: text, facts, roadmap', ru: 'Doğma Jest Dili, фестиваль: текст, факты' } },
       { key: 'activities', href: '/collections/activities', collection: 'activities', icon: HandHeart, name: { az: 'Fəaliyyətlər', en: 'Activities', ru: 'Направления' }, hint: { az: 'İşarət dili, təlim, sosial layihələr, maarifləndirmə', en: 'Sign language, training, social projects, awareness', ru: 'Жестовый язык, обучение, проекты' } },
+      { key: 'courses', href: '/collections/courses', collection: 'courses', icon: GraduationCap, name: { az: 'Kurslar', en: 'Courses', ru: 'Курсы' }, hint: { az: 'İşarət dili kurslarının qrupları: tarix, qiymət, yer sayı', en: 'Sign language course groups: dates, price, places', ru: 'Группы курсов: даты, цена, места' } },
       { key: 'events', href: '/collections/events', collection: 'events', icon: CalendarDays, name: { az: 'Tədbirlər', en: 'Events', ru: 'События' }, hint: { az: 'Gələcək tədbirlər ana səhifədə görünür', en: 'Upcoming events show on the home page', ru: 'Предстоящие события на главной' } },
       { key: 'partners', href: '/collections/partners', collection: 'partners', icon: Handshake, name: { az: 'Tərəfdaşlar', en: 'Partners', ru: 'Партнёры' }, hint: { az: 'Sponsorlar və tərəfdaş təşkilatlar', en: 'Sponsors and partner organisations', ru: 'Спонсоры и партнёры' } },
       { key: 'platforms', href: '/collections/platforms', collection: 'platforms', icon: MonitorSmartphone, name: { az: 'Platformalar', en: 'Platforms', ru: 'Платформы' }, hint: { az: 'Jestdili.az, Chevir, JestPlus blokları', en: 'The Jestdili.az, Chevir and JestPlus blocks', ru: 'Блоки Jestdili.az, Chevir, JestPlus' } },
@@ -59,6 +62,7 @@ export const groups: Group[] = [
     sections: [
       { key: 'site', href: '/globals/site', icon: Building2, name: { az: 'Sayt məlumatları', en: 'Site information', ru: 'Данные сайта' }, hint: { az: 'Ad, missiya, əlaqə, ünvan, səhifə şəkilləri', en: 'Name, mission, contacts, address, page photos', ru: 'Название, миссия, контакты, фото' } },
       { key: 'team', href: '/collections/team', collection: 'team', icon: Users, name: { az: 'Rəhbərlik', en: 'Leadership', ru: 'Руководство' }, hint: { az: 'Haqqımızda səhifəsindəki rəhbərlər', en: 'Leaders on the About page', ru: 'Руководители на странице «О нас»' } },
+      { key: 'texts', href: '/collections/texts', collection: 'texts', icon: Type, noCreate: true, name: { az: 'Sayt yazıları', en: 'Site texts', ru: 'Тексты сайта' }, hint: { az: 'Menyu, düymələr, başlıqlar, forma mətnləri', en: 'Menus, buttons, headings, form texts', ru: 'Меню, кнопки, заголовки, формы' } },
       { key: 'history', href: '/collections/history', collection: 'history', icon: History, name: { az: 'Tarixçə', en: 'History', ru: 'История' }, hint: { az: '"Yolumuzdan anlar" addımları', en: 'The steps of the timeline', ru: 'Шаги хронологии' } },
     ],
   },

@@ -22,7 +22,7 @@ const icons = { instagram: InstagramIcon, web: Globe, phone: Phone, whatsapp: Me
 export async function Footer() {
   const [t, locale] = [getT(), getLocale()];
   const [site, contactChannels] = await Promise.all([getSite(locale), getContactChannels(locale)]);
-  const { mainNav, joinLink } = getNav(t);
+  const { mainNav, joinLink, lessonsLink } = getNav(t);
   const own = contactChannels.filter((c) => c.owner === 'birlik');
   const project = contactChannels.filter((c) => c.owner === 'jestdili');
   const year = new Date().getFullYear();
@@ -44,7 +44,7 @@ export async function Footer() {
           <nav aria-label={t.footer.sitemap} className="col-span-2 md:col-span-3 lg:col-span-2">
             <h2 className="font-sans text-body-sm font-semibold text-sky">{t.footer.site}</h2>
             <ul className="mt-4 space-y-1">
-              {[...mainNav, joinLink].map((item) => (
+              {[...mainNav.flatMap((i) => (i.href === '/fealiyyetimiz' ? [i, lessonsLink] : [i])), joinLink].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="inline-flex min-h-[40px] items-center text-body-sm text-white/85 hover:text-white">
                     <span className="draw-line pb-0.5">{item.label}</span>

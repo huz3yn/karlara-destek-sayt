@@ -26,8 +26,9 @@ import { useEffect } from 'react';
  */
 
 const GROUPS: { host: string; items: string; axis: 'x' | 'y' }[] = [
-  { host: '.kd-nav-desktop ul', items: 'a', axis: 'x' },
-  { host: '.kd-menu-list', items: '.kd-menu-item:not(.kd-menu-join) a', axis: 'y' },
+  { host: '.kd-nav-desktop > ul', items: ':scope > li > a', axis: 'x' },
+  // Sub-pages under "Fəaliyyətimiz" (.kd-menu-sub) are not lens items: only the row links are
+  { host: '.kd-menu-list', items: '.kd-menu-item:not(.kd-menu-join) > a, .kd-menu-item > .kd-menu-row > a', axis: 'y' },
   { host: '.kd-menu-lang', items: 'a', axis: 'x' },
   { host: '.kd-foot-lang', items: 'a', axis: 'x' },
   { host: '.kd-a11y-size', items: 'button', axis: 'x' },
@@ -148,6 +149,8 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
   pill.className = 'kd-lens-pill';
   const lens = document.createElement('span');
   lens.className = axis === 'y' ? 'kd-lens kd-lens--rows' : 'kd-lens';
+  // Safari and Firefox cannot refract through an SVG backdrop filter: they get a plain glass lens (CSS)
+  if (!optics) lens.classList.add('kd-lens--plain');
   // Groups inside the accessibility panel (z-index 60) need their lens above it
   if (host.closest('.kd-a11y-fab')) lens.style.zIndex = '61';
   const glass = document.createElement('span');
@@ -401,7 +404,8 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
   // Each interaction starts from fresh measurements: rows can still be moving in (the menu's entrance)
   const onEnter = () => invalidate();
   const onOver = (e: PointerEvent) => {
-    if (pressed) return;
+    // Hover is the mouse's only: a phone sends pointerover on every touch, which left the lens on the touched row
+    if (pressed || e.pointerType !== 'mouse') return;
     const a = itemAt(e.target);
     if (a && a !== target) goTo(a);
   };
@@ -442,7 +446,8 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
   };
   const onFocus = (e: FocusEvent) => {
     const a = itemAt(e.target);
-    if (!a) return;
+    // Keyboard focus only: a tap can focus the link too, and the lens would stay on it
+    if (!a || !a.matches(':focus-visible')) return;
     invalidate();
     goTo(a);
   };

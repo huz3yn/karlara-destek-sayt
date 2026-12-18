@@ -24,7 +24,7 @@ export const projects: Project[] = [
     gallery: [],
     externalUrl: 'https://jestdili.az/az',
     facts: [
-      { value: '3 266', label: 'söz lüğətdə (jestdili.az sayğacı, 12.12.2026)', source: S.jdHome },
+      { value: '3 266', label: 'söz lüğətdə', source: S.jdHome },
       { value: '45', label: 'mövzu kateqoriyası', source: S.jdHome },
       { value: '32', label: 'hərf barmaq əlifbasında', source: S.jdHome },
       { value: '500', label: 'gündəlik cümlə nümunəsi (2024 yenilənməsi)', source: S.jdRenew2024 },
