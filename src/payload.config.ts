@@ -125,6 +125,9 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // The plugin adds its own media columns (prefix, _objectKey). Insert them even when Blob is off, so the
+      // local schema, the migrations and the live database stay the same.
+      alwaysInsertFields: true,
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
