@@ -1,6 +1,6 @@
 /**
  * Copies the built-in content (src/content, with its English and Russian translations) into Payload CMS:
- * news, projects, activities, events, partners, platforms, questions, leadership, history and the
+ * news, projects, activities, events, partners, platforms, questions, board, history and the
  * site information (names, mission, values, contact channels, the About timeline copy).
  *
  * Open /api/seed in the browser while signed in to the admin panel as an administrator and press the button.
@@ -42,7 +42,7 @@ export async function GET(req: Request) {
   const { ok, payload } = await admin(req);
   if (!ok) return html(`<p>Bu səhifə yalnız administrator üçündür. Əvvəl <a href="${payload.config.routes.admin}">admin panelə</a> daxil olun.</p>`, 403);
   return html(`<h1>Başlanğıc məzmunu admin panelə köçür</h1>
-<p>Saytın indiki bütün məzmunu (xəbərlər, layihələr, fəaliyyətlər, tərəfdaşlar, platformalar, rəhbərlik, tarixçə, suallar, sayt məlumatları, sayt yazıları və şəkillər; AZ, EN, RU) admin paneldəki bazaya köçürüləcək. Artıq orada olan elementlərə toxunulmur, yəni təkrar basmaq təhlükəsizdir.</p>
+<p>Saytın indiki bütün məzmunu (xəbərlər, layihələr, fəaliyyətlər, tərəfdaşlar, platformalar, idarə heyəti, tarixçə, suallar, sayt məlumatları, sayt yazıları və şəkillər; AZ, EN, RU) admin paneldəki bazaya köçürüləcək. Artıq orada olan elementlərə toxunulmur, yəni təkrar basmaq təhlükəsizdir.</p>
 <form method="post"><button style="font:inherit;padding:.7rem 1.4rem;border-radius:999px;border:0;background:#1769AA;color:#fff;cursor:pointer">Köçür</button></form>`);
 }
 
@@ -221,7 +221,13 @@ async function seed(ctx: Ctx) {
 
   // Questions on /qosul, leadership and history (no slug: matched by position)
   await copyList(ctx, 'faq', (b) => b.involvementFaq, (f) => ({ q: f.q, a: f.a, sources: f.sources ?? [] }));
-  await copyList(ctx, 'team', (b) => b.team, (p) => ({ name: p.name, role: p.role, note: p.note, status: p.status, sources: p.sources }));
+  await copyList(
+    ctx,
+    'team',
+    (b) => b.team,
+    (p, m) => ({ name: p.name, role: p.role, note: p.note, status: p.status, sources: p.sources, ...m }),
+    async (p, i) => ({ photo: await mediaId(ctx, p.photo, (l) => built(l).team[i]?.photo) }),
+  );
   await copyList(ctx, 'history', (b) => b.history, (h) => ({ title: h.title, text: h.text, date: at(h.date), dateLabel: h.dateLabel, source: src(h.source) }));
 
   // Site information (only while it is empty); the page photos below need its required fields first
@@ -292,7 +298,7 @@ async function seed(ctx: Ctx) {
 
 const names: Record<string, string> = {
   news: 'Xəbərlər', projects: 'Layihələr', activities: 'Fəaliyyətlər', events: 'Tədbirlər', partners: 'Tərəfdaşlar',
-  platforms: 'Platformalar', faq: 'Suallar', team: 'Rəhbərlik', history: 'Tarixçə', site: 'Sayt məlumatları', photos: 'Səhifə şəkilləri', texts: 'Sayt yazıları',
+  platforms: 'Platformalar', faq: 'Suallar', team: 'İdarə heyəti', history: 'Tarixçə', site: 'Sayt məlumatları', photos: 'Səhifə şəkilləri', texts: 'Sayt yazıları',
 };
 
 export async function POST(req: Request) {

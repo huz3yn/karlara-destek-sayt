@@ -225,7 +225,7 @@ export const Platforms: CollectionConfig = {
 
 export const Team: CollectionConfig = {
   slug: 'team',
-  labels: { singular: t('Rəhbər', 'Leader', 'Руководитель'), plural: t('Rəhbərlik', 'Leadership', 'Руководство') },
+  labels: { singular: t('Heyət üzvü', 'Board member', 'Член правления'), plural: t('İdarə heyəti', 'Board', 'Правление') },
   admin: { listSearchableFields: ['name', 'role'], group: about, useAsTitle: 'name', defaultColumns: ['name', 'role', 'order'] },
   access,
   defaultSort: 'order',
@@ -234,10 +234,20 @@ export const Team: CollectionConfig = {
     text('name', t('Ad, soyad', 'Name', 'Имя, фамилия')),
     text('role', t('Vəzifə', 'Position', 'Должность')),
     text('note', t('Qeyd', 'Note', 'Примечание'), { required: false }),
+    {
+      ...image('photo', t('Foto', 'Photo', 'Фото')),
+      admin: {
+        description: t(
+          'Portret, saytda kvadrat kəsilir. Üz kadrın yuxarı hissəsində olsun; lazım olsa şəklin "Kəsim nöqtəsi" sahəsini dəyişin (məs. 50% 28%). Boş qalarsa ad-soyadın baş hərfləri görünür.',
+          'Portrait, cropped to a square on the site. Keep the face in the upper part; adjust the image\'s "Crop focus" if needed. When empty, the initials show.',
+          'Портрет, на сайте обрезается до квадрата. Лицо в верхней части; при необходимости измените «Точку кадрирования» изображения. Если пусто, показываются инициалы.',
+        ),
+      },
+    } as Field,
     orderField,
     statusField,
     sourcesField,
-  ], [{ label: t('Əsas', 'Main', 'Основное'), fields: ['role', 'note'] }, { label: t('Mənbələr', 'Sources', 'Источники'), fields: ['sources'] }]),
+  ], [{ label: t('Əsas', 'Main', 'Основное'), fields: ['role', 'note', 'photo'] }, { label: t('Mənbələr', 'Sources', 'Источники'), fields: ['sources'] }]),
   hooks,
 };
 

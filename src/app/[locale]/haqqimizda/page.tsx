@@ -114,7 +114,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           <TeamCarousel
             title={t.about.team}
             headingId="team"
-            people={team.map((p) => ({ name: p.name, role: p.role, area: p.note, photo: p.photo, sources: p.sources }))}
+            people={team.map((p) => ({ name: p.name, role: p.role, area: p.note, photo: p.photo?.src, focus: p.photo?.focus, sources: p.sources }))}
           />
         </div>
       </section>

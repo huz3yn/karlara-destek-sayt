@@ -16,6 +16,8 @@ export function SmoothScroll() {
   const motion = useMotionOK();
   useEffect(() => {
     if (!motion) return;
+    // Touch screens scroll natively anyway (Lenis leaves touch alone); skip its per-frame loop there
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     const lenis = new Lenis({ autoRaf: true });
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[data-smooth][href^="#"]');

@@ -4,6 +4,7 @@ import * as migration_20261218_075147_site_texts from './20261218_075147_site_te
 import * as migration_20261218_084746_activities_gallery_news from './20261218_084746_activities_gallery_news';
 import * as migration_20261218_090959_submissions_course from './20261218_090959_submissions_course';
 import * as migration_20261218_095338_courses from './20261218_095338_courses';
+import * as migration_20261220_124337_team_photo from './20261220_124337_team_photo';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261218_095338_courses.up,
     down: migration_20261218_095338_courses.down,
-    name: '20261218_095338_courses'
+    name: '20261218_095338_courses',
+  },
+  {
+    up: migration_20261220_124337_team_photo.up,
+    down: migration_20261220_124337_team_photo.down,
+    name: '20261220_124337_team_photo'
   },
 ];

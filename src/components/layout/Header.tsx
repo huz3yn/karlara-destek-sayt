@@ -231,20 +231,20 @@ export function Header({ instagram, activityLinks }: { instagram: ContactChannel
             ref={menuRef}
             data-lenis-prevent
             className="kd-nav-mobile ground-deep fixed inset-0 z-[1] flex flex-col overflow-y-auto pt-[96px] text-white"
-            initial={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
-            animate={{ clipPath: 'circle(150% at calc(100% - 48px) 38px)' }}
-            exit={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
-            transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
+            // Opacity only, which the browser can run on the compositor; the rows rise with a CSS animation
+            // (kd-menu-in). The earlier growing clip-path circle changed the visible area on every frame,
+            // which made the browser redraw the whole full-screen menu each time.
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.28, ease: 'easeOut' } }}
+            exit={{ opacity: 0, transition: { duration: 0.18, ease: 'easeIn' } }}
           >
             <nav aria-label={t.nav.label} className="wrap flex-1">
               <ul className="kd-menu-list border-t border-white/15">
                 {[{ href: '/', label: t.nav.home }, ...mainNav, joinLink].map((item, i) => (
-                  <motion.li
+                  <li
                     key={item.href}
-                    className={cx('kd-menu-item border-b border-white/15', item.href === joinLink.href && 'kd-menu-join')}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className={cx('kd-menu-item kd-menu-in border-b border-white/15', item.href === joinLink.href && 'kd-menu-join')}
+                    style={{ animationDelay: `${80 + i * 35}ms` }}
                   >
                     {isParent(item.href) ? (
                       <>
@@ -294,11 +294,11 @@ export function Header({ instagram, activityLinks }: { instagram: ContactChannel
                       <ArrowUpRight size={22} aria-hidden className="opacity-50" />
                     </Link>
                     )}
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
-            <PrintField variant="band" className="absolute inset-0 -z-[1] opacity-50" delay={0.3} />
+            <PrintField variant="band" className="absolute inset-0 -z-[1] opacity-50" fade={false} />
             <LanguageSwitcher tone="light" size="large" className="kd-menu-lang wrap pt-8" />
             <div className="kd-menu-social wrap pb-24 pt-8 text-body-sm text-sky">
               <a href={instagram.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 underline underline-offset-4">

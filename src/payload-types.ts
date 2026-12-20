@@ -607,6 +607,10 @@ export interface Team {
   status: 'verified' | 'needs-approval';
   role: string;
   note?: string | null;
+  /**
+   * Portrait, cropped to a square on the site. Keep the face in the upper part; adjust the image's "Crop focus" if needed. When empty, the initials show.
+   */
+  photo?: (number | null) | Media;
   sources?:
     | {
         label: string;
@@ -1194,6 +1198,7 @@ export interface TeamSelect<T extends boolean = true> {
   status?: T;
   role?: T;
   note?: T;
+  photo?: T;
   sources?:
     | T
     | {

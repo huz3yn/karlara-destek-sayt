@@ -61,7 +61,7 @@ export const groups: Group[] = [
     name: { az: 'Birlik', en: 'Association', ru: 'Объединение' },
     sections: [
       { key: 'site', href: '/globals/site', icon: Building2, name: { az: 'Sayt məlumatları', en: 'Site information', ru: 'Данные сайта' }, hint: { az: 'Ad, missiya, əlaqə, ünvan, səhifə şəkilləri', en: 'Name, mission, contacts, address, page photos', ru: 'Название, миссия, контакты, фото' } },
-      { key: 'team', href: '/collections/team', collection: 'team', icon: Users, name: { az: 'Rəhbərlik', en: 'Leadership', ru: 'Руководство' }, hint: { az: 'Haqqımızda səhifəsindəki rəhbərlər', en: 'Leaders on the About page', ru: 'Руководители на странице «О нас»' } },
+      { key: 'team', href: '/collections/team', collection: 'team', icon: Users, name: { az: 'İdarə heyəti', en: 'Board', ru: 'Правление' }, hint: { az: 'Haqqımızda səhifəsindəki idarə heyəti', en: 'The board on the About page', ru: 'Правление на странице «О нас»' } },
       { key: 'texts', href: '/collections/texts', collection: 'texts', icon: Type, noCreate: true, name: { az: 'Sayt yazıları', en: 'Site texts', ru: 'Тексты сайта' }, hint: { az: 'Menyu, düymələr, başlıqlar, forma mətnləri', en: 'Menus, buttons, headings, form texts', ru: 'Меню, кнопки, заголовки, формы' } },
       { key: 'history', href: '/collections/history', collection: 'history', icon: History, name: { az: 'Tarixçə', en: 'History', ru: 'История' }, hint: { az: '"Yolumuzdan anlar" addımları', en: 'The steps of the timeline', ru: 'Шаги хронологии' } },
     ],

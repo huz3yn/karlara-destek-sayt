@@ -196,8 +196,11 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
   };
 
   host.prepend(pill);
-  document.body.appendChild(lens);
-  document.body.appendChild(svg);
+  // A still lens never lifts, so it is not put on the page at all (no fixed layer, no backdrop filter)
+  if (!still) {
+    document.body.appendChild(lens);
+    document.body.appendChild(svg);
+  }
 
   // Spring state, in host coordinates: centre position along the axis, the pill's size, lift 0..1
   const pos: Spring = { x: 0, v: 0 };
@@ -482,7 +485,11 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
   window.addEventListener('resize', reflow);
 
   // The mobile menu's rows slide in after it mounts: place the resting pill again once they have landed
-  const settle = globalThis.setTimeout(() => { if (!pressed && !host.matches(':hover')) reflow(); }, 900);
+  const settle = globalThis.setTimeout(() => { if (!pressed && !host.matches(':hover')) reflow(); }, 850);
+  // ...and again as each row's entrance animation ends (kd-menu-in), which also covers touch screens,
+  // where a stale :hover can block the timer above
+  const onAnimEnd = (e: AnimationEvent) => { if (e.target !== pill && !pressed) reflow(); };
+  host.addEventListener('animationend', onAnimEnd);
 
   // Build each link's filter ahead of time, one per idle moment, so the first hover does no work
   let warm = 0;
@@ -513,6 +520,7 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
     host.removeEventListener('pointerenter', onEnter);
     host.removeEventListener('pointerover', onOver);
     globalThis.clearTimeout(settle);
+    host.removeEventListener('animationend', onAnimEnd);
     host.removeEventListener('pointerleave', onLeave);
     host.removeEventListener('pointerdown', onDown);
     window.removeEventListener('pointermove', onMove);
@@ -533,10 +541,14 @@ function attach(host: Host, itemSel: string, axis: 'x' | 'y', still: boolean, op
 export function NavLens() {
   useEffect(() => {
     const root = document.documentElement;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'reduce';
-    // Only Chromium applies an SVG filter as backdrop-filter; elsewhere the lens is clear glass without refraction
-    const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData?.brands ?? [];
-    const optics = brands.some((b) => /Chromium/.test(b.brand)) && !window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
+    // Touch screens get the resting pill only: the floating lens is fixed on <body>, so while the mobile menu
+    // animated it was measured off its row, and on a tap that navigated it stayed on the next page as a bar
+    const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const still = touch || window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'reduce';
+    // Refraction (an SVG displacement filter as backdrop-filter, Chromium only) is off everywhere: it bent and
+    // colour-fringed the labels under the lens and cost a filter pass on every frame of its movement.
+    // Every browser now gets the clear glass drop (kd-lens--plain). The optics code stays for a later try.
+    const optics = false;
     const scan = () => {
       // A group that left the page (the mobile menu closed) takes its lens with it
       for (const h of Array.from(attached)) if (!h.isConnected) h.__lens?.();

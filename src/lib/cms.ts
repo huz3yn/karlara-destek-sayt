@@ -189,7 +189,7 @@ export const cmsPlatforms = cache(async (locale: Locale): Promise<Platform[] | n
 );
 
 export const cmsTeam = cache(async (locale: Locale): Promise<Person[] | null> =>
-  (await all<TeamDoc>('team', locale, 'order'))?.map((d) => ({ name: d.name, role: d.role, note: d.note || undefined, status: d.status, sources: sources(d.sources) })) ?? null,
+  (await all<TeamDoc>('team', locale, 'order'))?.map((d) => ({ name: d.name, role: d.role, note: d.note || undefined, photo: toMedia(d.photo), status: d.status, sources: sources(d.sources) })) ?? null,
 );
 
 export const cmsHistory = cache(async (locale: Locale): Promise<Milestone[] | null> =>

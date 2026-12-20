@@ -288,6 +288,8 @@ body { overflow-wrap: break-word; }
 
 /* The print stays still: its slow turn made the glass surfaces over it (header, cards) re-blur on every frame */
 .kd-print-layer { transform-origin: 72% 50%; }
+.kd-print-in { animation: kd-print-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes kd-print-in { from { opacity: 0; } }
 /* The print covers the whole section; it fades on the left, where the text column sits */
 .kd-print {
   contain: strict;
@@ -329,7 +331,6 @@ body { overflow-wrap: break-word; }
 .kd-seal.is-done .kd-seal-arc { stroke-dasharray: 1 0; }
 .kd-seal.is-done .kd-seal-body { animation: kd-seal-lift 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.35s forwards; }
 @keyframes kd-seal-lift { to { opacity: 0; transform: translateY(-14px); } }
-
 
 /* ---------------------------------------------------------------------------------------------
    Liquid glass: the site's surface style. components/motion/GlassAmbient (in SiteShell) draws the
@@ -605,11 +606,20 @@ body { overflow-wrap: break-word; }
 }
 :root .kd-menu-list { display: flex; flex-direction: column; border: 0; }
 :root .kd-menu-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  /* No backdrop blur per row: eight blurred rows over the navy ground cost every frame of the menu's
+     entrance and looked like separate bands. One tint reads as a single glass list. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.055));
+  -webkit-tap-highlight-color: transparent;
 }
+:root .kd-menu-item a:active { background-color: rgba(255, 255, 255, 0.08); }
+/* Menu rows rise in one after another (delay set inline); a CSS animation of transform and opacity runs
+   entirely on the compositor, where the same animation driven from JavaScript restyled the rows each frame */
+.kd-menu-in { animation: kd-menu-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes kd-menu-in { from { opacity: 0; transform: translateY(14px); } }
+:root[data-motion='reduce'] .kd-menu-in { animation: none; }
+@media (prefers-reduced-motion: reduce) { .kd-menu-in { animation: none; } }
+:root:not([data-motion='reduce']) .kd-menu-item a:active { transform: scale(0.985); }
 :root .kd-menu-item:first-child { border-radius: 26px 26px 0 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28); }
 :root .kd-menu-item:nth-last-child(2) { border-bottom: 0; border-radius: 0 0 26px 26px; box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7); }
 :root .kd-menu-item a {
@@ -696,7 +706,6 @@ body { overflow-wrap: break-word; }
   :root .kd-menu-join a { min-height: 56px; }
 }
 
-
 /* ---- Lens: the selection of a link group (components/motion/NavLens) ----
    .kd-lens-pill: the frosted pill under the current link at rest, below the text.
    .kd-lens: the clear lens it lifts into while travelling, above the text. Its glass refracts what is
@@ -742,7 +751,17 @@ body { overflow-wrap: break-word; }
 /* Mobile list rows: the pill spans the row inside the grouped panel */
 :root .kd-menu-list .kd-lens-pill,
 :root .kd-lens--rows { border-radius: 18px; }
-:root .kd-menu-list .kd-lens-pill { background: rgba(255, 255, 255, 0.12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root .kd-menu-list .kd-lens-pill {
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  /* the rows slide in for about 0.8 s; the pill appears once they have landed, so it never jumps */
+  animation: kd-pill-in 0.3s ease 0.85s backwards;
+}
+@keyframes kd-pill-in { from { opacity: 0; } to { opacity: 1; } }
+:root[data-motion='reduce'] .kd-menu-list .kd-lens-pill { animation: none; }
 /* The language segment: the selection is the pill, no other marker */
 :root .kd-menu-lang .kd-lens-pill { background: rgba(255, 255, 255, 0.2); }
 :root .kd-menu-lang a[aria-current='true'] { color: #fff; }
@@ -754,6 +773,30 @@ body { overflow-wrap: break-word; }
 :root[data-contrast='high'] .kd-lens { display: none; }
 
 /* ---- Where glass is unwanted or unsupported: same shapes, solid surfaces, no motion ---- */
+/* ---- Touch screens: glass without live blur on anything that scrolls ----
+   A backdrop-filter is recomputed on every frame in which what lies behind it moves. On a phone every
+   card, chip and caption scrolls over the page, so each visible one was re-blurred on every scroll frame
+   (costly on phones). The ground behind them is soft colour, where a blur changes almost nothing,
+   so here the same glass is drawn with a fuller fill, a top highlight and the rim instead.
+   Fixed layers keep their blur: the header capsule, dropdowns, the accessibility button and panel.
+   Placed before the reduced-transparency and readable rules, so those still win. */
+@media (hover: none) and (pointer: coarse) {
+  :root { --glass-fill: rgba(255, 255, 255, 0.8); --glass-fill-hover: rgba(255, 255, 255, 0.88); }
+  :root :is(.kd-tile, .kd-news, .btn-secondary, .kd-panel, .kd-chip, .kd-window, .kd-caption, .btn-ghost-light, .kd-menu-lang, .kd-foot-lang, .kd-lens-pill),
+  :root main [class*='backdrop-blur'] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root .kd-panel { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.8)); }
+  :root .kd-window { background: rgba(255, 255, 255, 0.92); }
+  :root .kd-caption { background: rgba(10, 29, 61, 0.66); }
+  :root .btn-ghost-light { background: rgba(255, 255, 255, 0.14); }
+  :root .kd-menu-lang { background: rgba(255, 255, 255, 0.09); }
+  :root .kd-foot-lang { background: rgba(255, 255, 255, 0.09); }
+  /* The header capsule switches colour and height at once instead of fading: its background, shadow and
+     height transitions repainted the blurred capsule and the page under it on every frame of the menu's
+     opening (in a trace: 161 paints, 46 ms, down to 43 paints, 13 ms). Press and chevron motion stay. */
+  :root header.fixed > .wrap,
+  :root header.fixed > .wrap * { transition-property: transform, opacity; }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   :root .kd-ambient { display: none; }
   :root :is(.kd-tile, .kd-news, .btn-secondary, .kd-chip, .kd-window, .kd-caption, .kd-panel),
@@ -807,6 +850,16 @@ body { overflow-wrap: break-word; }
   backdrop-filter: blur(20px) saturate(170%);
 }
 /* Header over the dark hero: dark glass capsule, light content */
+/* Touch screens: the hero pane without live blur (see "Touch screens" above) */
+@media (hover: none) and (pointer: coarse) {
+  :root .kd-hero-pane {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 60%),
+      rgba(10, 29, 61, 0.38);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 :root[data-contrast='high'] .kd-hero-pane,
 :root[data-readable='on'] .kd-hero-pane { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (prefers-reduced-transparency: reduce) {

@@ -123,7 +123,8 @@ export const team: Person[] = [
     name: 'Heydər Rəhimli',
     role: 'Sədr müavini',
     note: 'Jestdili.az layihəsinin koordinatoru',
-    photo: '/media/rehberlik/heyder-rehimli-azertac.jpg',
+    // Temporary: from the AZƏRTAC interview, until the Association sends its own portrait
+    photo: { src: '/media/rehberlik/heyder-rehimli-azertac.jpg', width: 480, height: 600, alt: 'Heydər Rəhimli', focus: '50% 28%' },
     status: 'verified',
     sources: [S.igAzertag, S.azertag, S.jdHome],
   },

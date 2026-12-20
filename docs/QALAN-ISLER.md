@@ -1,6 +1,6 @@
 # Karlara Dəstək saytı: qalan işlər
 
-Son yenilənmə: 18.12.2026 (axşam). Bu fayl saytın təhvilindən əvvəl görüləcək işlərin siyahısıdır.
+Son yenilənmə: 20.12.2026. Bu fayl saytın təhvilindən əvvəl görüləcək işlərin siyahısıdır.
 Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu faylı ona göstərin.
 
 > **Claude üçün:** işə başlamazdan əvvəl bu faylı bütünlüklə oxu. "Bu gün əlavə olunanlar" nəyin harada olduğunu, "Seçim gələndə" bölməsi isə istifadəçi "X-i seçdik" deyəndə addım-addım nə ediləcəyini göstərir. İstifadəçiyə işi yenidən izah etdirmə. Ümumi qaydalar 5-ci bölmədədir.
@@ -35,7 +35,7 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 - **Hamar sürüşdürmə** (Lenis 1.3.26): `src/components/motion/SmoothScroll.tsx`. Öz sürüşən hissələrdə `data-lenis-prevent`; yana sürüşən sıralarda `data-lenis-prevent-horizontal` (adi `data-lenis-prevent` siçan üstündə olanda səhifəni dayandırır).
 - **"Təsdiq gözləyir" qeydləri silindi** (mətnlər admin paneldən yoxlanılacaq).
 - **Admin formalarının yazarkən boşalması düzəldi** (`src/middleware.ts`: `kd-gate` kukisi yalnız səhifə yüklənəndə qoyulur).
-- **Safari/Firefox-da menyu linzası** düz şüşə görünür (`NavLens.tsx`, `.kd-lens--plain`).
+- **Menyu linzası** bütün brauzerlərdə sadə şüşədir (`NavLens.tsx`, `.kd-lens--plain`); sınma effekti 20.12.2026-da söndürüldü (aşağıda "20.12.2026").
 - **Sayt yazıları admin paneldə** (`src/payload/collections/Texts.ts`): bütün interfeys mətnləri AZ/EN/RU. Bazadakı mətn koddakı lüğətdən üstündür (`src/i18n/dictionaries.ts` → `loadEditedTexts`). **Diqqət:** kodda `src/i18n/*.ts` mətnini dəyişəndə bazada köhnə mətn qalırsa saytda köhnəsi görünür, onu admin → Sayt yazıları-da da dəyişin.
 - **Kurslar:**
   - admin → Kurslar (`Courses`, `src/payload/collections/Content.ts`); oxuyan: `getCourses`/`getOpenCourses` (`src/lib/content.ts`). Koddakı nümunə qruplar yoxdur, saytda saxta qiymət görünməz.
@@ -46,6 +46,21 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 - **Fəaliyyət səhifələri yenidən quruldu** (`src/app/[locale]/fealiyyetimiz/[slug]/page.tsx`): yığcam hero (foto yanda), təkliflər kart kimi, qalereya (tam ekran baxıcı, oxlar, sürüşdürmə), hər fəaliyyətin öz xəbərləri, şəkilli "Digər istiqamətlər", mənbələr səhifənin sonunda. Adminə fəaliyyətlər üçün "Qalereya" və "Əlaqəli xəbərlər" sahələri əlavə olundu. **Təlim** artıq kar insanlar üçün peşə təlimləridir; eşidənlər üçün işarət dili kursları yalnız Dərslər səhifəsindədir.
 - **Responsivlik:** 9 səhifə × 320–1440px × 3 dil yoxlandı; planşet düzəlişləri edildi.
 - **Rəhbərlik kartları:** 20.12.2026-da 7-ci variant seçildi və Haqqımızda səhifəsinə qoyuldu; `/numune-rehberlik` silindi (aşağıda A).
+
+## 20.12.2026-da əlavə olunanlar
+
+- **Bölmənin adı "İdarə heyəti"** (EN "Board", RU "Правление"): saytda (`t.about.team`), admin paneldə və seed səhifəsində.
+- **Admin paneldə İdarə heyətinin fotosu:** üzvün "Foto" sahəsi (`Team.photo`, miqrasiya `20261220_124337_team_photo`). Saytda kvadrat kəsilir; kəsimi şəklin "Kəsim nöqtəsi" sahəsi dəyişir. Seed Heydər Rəhimlinin müvəqqəti fotosunu da köçürür. Ayrıca "qrup" sahəsi əlavə olunmadı: bölmənin hamısı idarə heyətidir.
+- **Admin panelin dili** hər brauzerdə azərbaycancadır (`src/middleware.ts` → `panelRequest`); başqa dil Hesab bölməsindən seçilir və yadda qalır.
+- **Telefonda performans** (iPhone videosundakı FPS düşmələri):
+  - menyu dairə ilə yox, yumşaq görünmə ilə açılır, sətirlər CSS animasiyası ilə qalxır;
+  - toxunma ekranlarında sürüşən şüşədə canlı blur yoxdur (`globals.css` → "Touch screens"), header kapsulu keçidsiz dəyişir;
+  - Lenis telefonda işə düşmür;
+  - seçim linzası telefonda yalnız sabit zolaqdır (əyri durma və keçiddən sonra qalan ağ zolaq düzəldi).
+  
+  Kompüterdə telefon emulyasiyası ilə ölçülüb; əsl iPhone-da yoxlanmalıdır.
+- **Desktop linza:** mətni əyən sınma effekti söndürüldü, hər brauzerdə sadə şüşə damlasıdır.
+- **Lokal iş, baza ilə:** `npm run db:local`, sonra Claude-un `karlara-dev-db` serveri (port 3101, build qovluğu `.next-dev`, `NEXT_DIST_DIR`), beləcə `npm run start` (3100) eyni vaxtda işləyə bilir. Lokal açarlar `.env.local`-dadır (gitə düşmür).
 - Videolar (`docs/*.mp4`) gitə düşmür; sifarişçiyə göndərilib.
 
 ## Seçim gələndə nə edilməli
@@ -57,7 +72,7 @@ Seçim: **7, mərkəzdəki kart önə çıxır**. Haqqımızda səhifəsində (`
 Qalanlar:
 1. [ ] **Heydər Rəhimlinin vəzifəsini təsdiqləyin:** saytda "Sədr müavini", İctimai TV kadrında isə "Karlara Dəstək İctimai Birliyinin sədri" yazılıb.
 2. [ ] **Fotolar:** Heydər Rəhimlinin fotosu müvəqqətidir (AZƏRTAC müsahibəsindən, `public/media/rehberlik/heyder-rehimli-azertac.jpg`, kodda `src/content/site.ts` → `team[].photo`). Birliyin öz fotosu ilə əvəz edin. Kamran Abasovun fotosu yoxdur (baş hərflər görünür).
-3. [ ] **Admin paneldə sahələr** (baza qoşulandan sonra): Rəhbərlik (`Team`, `src/payload/collections/Content.ts`) kolleksiyasına `photo` (upload), `group` (`rehberlik` / `idare-heyeti`; əvvəl rəhbərlik, sonra idarə heyəti). Sonra `npm run migrate:create team_photo_group`, `npm run generate:types`, `cmsTeam` (`src/lib/cms.ts`) foto ünvanını `Person.photo`-ya ötürsün, seed (`src/app/api/seed/route.ts`) fotonu da köçürsün. İş sahəsi indiki `note` sahəsidir.
+3. [x] **Admin paneldə foto sahəsi** (20.12.2026): İdarə heyəti → üzv → "Foto". "Qrup" sahəsi lazım olmadı: bölmənin adı artıq "İdarə heyəti"dir.
 4. [ ] İdarə heyətinin üzvləri (ad, vəzifə, iş sahəsi, foto) gələndə əlavə edin: karusel 10+ nəfərə hazırdır.
 
 ### B. Kurslar
@@ -152,7 +167,7 @@ Problem olarsa: deploy uğursuz olsa, canlı sayt dəyişmir, Vercel əvvəlki i
 - [ ] Xəta səhifəsi (`src/app/[locale]/error.tsx`): dizayn və üç dildə mətn.
 - [ ] Son əlçatanlıq yoxlaması: klaviatura ilə gəzmək və ekran oxuyucu etiketləri. Ölçülər, rejimlər və kontrast 16.12.2026-da yoxlanıb.
 - [ ] Domen və webhook qurulandan sonra canlı saytda formların və paylaşım şəklinin yoxlanması.
-- [ ] Safari və Firefox-da baxış. Yalnız Edge-də (Chromium) yoxlanıb; linzanın sınma effekti yalnız Chromium-dadır, digərlərində sadə şüşədir.
+- [ ] Safari və Firefox-da baxış. Yalnız Edge/Chrome-da (Chromium) yoxlanıb. Əsl iPhone-da menyunun və sürüşmənin axıcılığına baxın.
 
 ## 5. Ümumi qaydalar (Claude üçün)
 

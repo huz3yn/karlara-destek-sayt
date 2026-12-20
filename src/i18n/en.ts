@@ -125,7 +125,7 @@ export const en: Dictionary = {
     focusAreas: 'What we focus on',
     vision: 'Where we are heading',
     visionDraft: 'The vision and values were drafted for this website and remain a draft until the association approves them.',
-    team: 'Leadership',
+    team: 'Board',
   },
   activities: {
     title: 'What we do',

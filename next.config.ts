@@ -12,6 +12,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // A second dev server (e.g. with the local database) can build into its own folder while `next start` runs
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   // app/global-not-found.tsx: the root layout sits under [locale], so unknown addresses need their own document.
   experimental: { globalNotFound: true },
   poweredByHeader: false,

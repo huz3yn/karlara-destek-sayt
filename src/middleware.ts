@@ -15,6 +15,10 @@ import { defaultLocale, LOCALE_HEADER, locales } from '@/i18n/config';
  * 2. Language in the address. Azerbaijani has no prefix: /haqqimizda is served from app/[locale] as
  *    /az/haqqimizda. Other languages carry theirs (/ru/haqqimizda). A typed /az/... address redirects to the
  *    unprefixed one. The locale comes only from the address, never from cookies or Accept-Language.
+ *
+ * The admin panel's own interface language: Payload takes it from its "payload-lng" cookie (set when someone
+ * picks a language under Account), else from the browser's Accept-Language. The panel is meant to open in
+ * Azerbaijani for everyone, so without that cookie the panel and its API see Accept-Language "az".
  */
 const GATE_COOKIE = 'kd-gate';
 const GATE_DAYS = 180;
@@ -22,6 +26,14 @@ const GATE_DAYS = 180;
 function withLocale(req: NextRequest, locale: string) {
   const headers = new Headers(req.headers);
   headers.set(LOCALE_HEADER, locale);
+  return { request: { headers } };
+}
+
+/** Request headers for the panel and its API: Azerbaijani interface unless a language was picked under Account */
+function panelRequest(req: NextRequest) {
+  if (req.cookies.has('payload-lng')) return undefined;
+  const headers = new Headers(req.headers);
+  headers.set('accept-language', 'az');
   return { request: { headers } };
 }
 
@@ -46,7 +58,7 @@ export async function middleware(req: NextRequest) {
       // The panel itself, served from app/(payload)/admin; the address bar keeps the secret path
       const url = req.nextUrl.clone();
       url.pathname = `/admin${pathname.slice(base.length)}`;
-      const res = NextResponse.rewrite(url);
+      const res = NextResponse.rewrite(url, panelRequest(req));
       res.headers.set('X-Robots-Tag', 'noindex, nofollow');
       // Set the gate cookie only on a page load that lacks it. Setting a cookie on the panel's own server
       // actions (every keystroke in a form) makes Next.js refresh the page, which emptied new-item forms.
@@ -68,7 +80,7 @@ export async function middleware(req: NextRequest) {
       return NextResponse.rewrite(url, withLocale(req, defaultLocale));
     }
   }
-  if (isAdmin(pathname) || pathname.startsWith('/api/')) return NextResponse.next();
+  if (isAdmin(pathname) || pathname.startsWith('/api/')) return NextResponse.next(panelRequest(req));
 
   const first = pathname.split('/')[1];
   if (first === defaultLocale) {

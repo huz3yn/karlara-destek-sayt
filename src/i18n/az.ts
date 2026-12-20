@@ -123,7 +123,7 @@ export const az = {
     focusAreas: 'Fəaliyyət istiqamətlərimiz',
     vision: 'Gələcəyə baxışımız',
     visionDraft: 'Baxış və dəyərlər sayt üçün təklif olunub; Birlik təsdiqləyənə qədər qaralama sayılır.',
-    team: 'Rəhbərlik',
+    team: 'İdarə heyəti',
   },
   activities: {
     title: 'Fəaliyyətimiz',

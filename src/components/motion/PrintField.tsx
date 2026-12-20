@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { useMotionOK } from '@/components/a11y/A11yProvider';
 import { cx } from '@/lib/format';
 
@@ -60,14 +59,17 @@ export function PrintField({
   className,
   tone = 'dark',
   delay = 0.2,
+  fade = true,
 }: {
   variant?: Variant;
   className?: string;
   /** dark: drawn on navy grounds; light: drawn on ice and cloud grounds */
   tone?: 'dark' | 'light';
   delay?: number;
+  /** false: no fade of its own, for a print inside a layer that already fades in (the mobile menu) */
+  fade?: boolean;
 }) {
-  const ok = useMotionOK();
+  const ok = useMotionOK() && fade;
   const s = specs[variant];
   const stroke = tone === 'dark' ? 'rgb(var(--c-sky))' : 'rgb(var(--c-ocean))';
   const peak = tone === 'dark' ? 0.15 : 0.14;
@@ -85,26 +87,12 @@ export function PrintField({
 
   return (
     <div aria-hidden data-decorative className={cx('kd-print pointer-events-none overflow-hidden', className)}>
-      {/* The whole print moves as one composited layer: animating each ring on its own made the
-          browser repaint every path on every frame, which stalled scrolling and left sections blank. */}
-      <div className={ok ? 'kd-print-layer h-full w-full' : 'h-full w-full'}>
-        {ok ? (
-          <motion.svg
-            viewBox={`0 0 ${BOX.w} ${BOX.h}`}
-            fill="none"
-            className="h-full w-full"
-            preserveAspectRatio="xMidYMid slice"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.4, delay, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {rings}
-          </motion.svg>
-        ) : (
-          <svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} fill="none" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-            {rings}
-          </svg>
-        )}
+      {/* The print fades in with a CSS animation on its wrapper, kept to one layer: animating each ring on its
+          own stalled scrolling and left sections blank. */}
+      <div className={ok ? 'kd-print-layer kd-print-in h-full w-full' : 'h-full w-full'} style={ok ? { animationDelay: `${delay}s` } : undefined}>
+        <svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} fill="none" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
+          {rings}
+        </svg>
       </div>
     </div>
   );
