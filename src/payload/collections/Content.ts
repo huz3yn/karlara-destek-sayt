@@ -92,6 +92,13 @@ export const Activities: CollectionConfig = {
     lines('offers', t('Nə təklif edir', 'What it offers', 'Что предлагает'), t('Təklif', 'Offer', 'Предложение')),
     lines('audience', t('Kimlər üçün', 'For whom', 'Для кого'), t('Auditoriya', 'Audience', 'Аудитория')),
     image('cover', t('Üz şəkli', 'Cover image', 'Обложка'), true),
+    { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true, label: t('Qalereya', 'Gallery', 'Галерея') },
+    {
+      name: 'relatedNews',
+      type: 'array',
+      label: t('Əlaqəli xəbərlər (slug)', 'Related news (slug)', 'Связанные новости (slug)'),
+      fields: [{ name: 'slug', type: 'text', required: true, label: 'slug' }],
+    },
     {
       name: 'relatedProjects',
       type: 'array',
@@ -111,7 +118,7 @@ export const Activities: CollectionConfig = {
     orderField,
     statusField,
     sourcesField,
-  ], [{ label: t('Əsas', 'Main', 'Основное'), fields: ['summary', 'cta', 'relatedProjects'] }, { label: t('Mətn', 'Text', 'Текст'), fields: ['body', 'offers', 'audience'] }, { label: t('Şəkil', 'Image', 'Изображение'), fields: ['cover'] }, { label: t('Mənbələr', 'Sources', 'Источники'), fields: ['sources'] }]),
+  ], [{ label: t('Əsas', 'Main', 'Основное'), fields: ['summary', 'cta', 'relatedProjects', 'relatedNews'] }, { label: t('Mətn', 'Text', 'Текст'), fields: ['body', 'offers', 'audience'] }, { label: t('Şəkillər', 'Images', 'Изображения'), fields: ['cover', 'gallery'] }, { label: t('Mənbələr', 'Sources', 'Источники'), fields: ['sources'] }]),
   hooks,
 };
 
@@ -284,5 +291,92 @@ export const Faq: CollectionConfig = {
     orderField,
     sourcesField,
   ], [{ label: t('Cavab', 'Answer', 'Ответ'), fields: ['a'] }, { label: t('Mənbələr', 'Sources', 'Источники'), fields: ['sources'] }]),
+  hooks,
+};
+
+/** Sign language course groups for hearing people (lessons page /dersler, home page card, İşarət dili page, registration form) */
+export const Courses: CollectionConfig = {
+  slug: 'courses',
+  labels: { singular: t('Kurs qrupu', 'Course group', 'Группа курса'), plural: t('Kurslar', 'Courses', 'Курсы') },
+  admin: {
+    listSearchableFields: ['title', 'place'],
+    group: content,
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'start', 'deadline', 'seatsLeft', 'price'],
+    description: t(
+      'Açıq qruplar Dərslər səhifəsində, ana səhifədə və İşarət dili səhifəsində görünür. Qeydiyyatın son günü keçəndə və ya yer qalmayanda qrup özü bağlanır.',
+      'Open groups show on the Courses page, the home page and the Sign language page. A group closes by itself after its registration deadline or when no places are left.',
+      'Открытые группы показываются на странице «Курсы», на главной и на странице «Жестовый язык». Группа закрывается сама после последнего дня записи или когда мест не осталось.',
+    ),
+  },
+  access,
+  defaultSort: 'start',
+  fields: withTabs([
+    translationStatus(),
+    text('title', t('Ad', 'Name', 'Название'), { description: t('Məsələn: "İşarət dili: başlanğıc qrup".', 'For example "Sign language: beginners".', 'Например: «Жестовый язык: начальная группа».') }),
+    dayField('start', t('Başlayır', 'Starts', 'Начало'), { sidebar: true }),
+    dayField('deadline', t('Qeydiyyatın son günü', 'Registration deadline', 'Последний день записи'), { sidebar: true }),
+    {
+      name: 'seatsTotal',
+      type: 'number',
+      required: true,
+      min: 1,
+      label: t('Yer sayı', 'Places', 'Мест всего'),
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'seatsLeft',
+      type: 'number',
+      required: true,
+      min: 0,
+      label: t('Qalan yer', 'Places left', 'Осталось мест'),
+      admin: { position: 'sidebar', description: t('Qeydiyyat qəbul etdikcə azaldın; 0 olanda qrup bağlanır.', 'Lower it as you accept registrations; at 0 the group closes.', 'Уменьшайте по мере записи; при 0 группа закрывается.') },
+    },
+    {
+      name: 'level',
+      type: 'select',
+      required: true,
+      defaultValue: 'beginner',
+      label: t('Səviyyə', 'Level', 'Уровень'),
+      options: [
+        { value: 'beginner', label: t('Başlanğıc', 'Beginner', 'Начальный') },
+        { value: 'intermediate', label: t('Orta', 'Intermediate', 'Средний') },
+        { value: 'advanced', label: t('İrəli', 'Advanced', 'Продвинутый') },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'format',
+      type: 'select',
+      required: true,
+      defaultValue: 'in-person',
+      label: t('Format', 'Format', 'Формат'),
+      options: [
+        { value: 'in-person', label: t('Əyani', 'In person', 'Очно') },
+        { value: 'online', label: t('Onlayn', 'Online', 'Онлайн') },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    text('price', t('Qiymət', 'Price', 'Цена'), { description: t('Məsələn: "120 AZN / ay".', 'For example "120 AZN / month".', 'Например: «120 AZN / месяц».') }),
+    text('place', t('Yer', 'Place', 'Место'), { description: t('Məsələn: "Bakı, Birliyin ofisi" və ya "Onlayn, Zoom".', 'For example "Baku, the Association’s office" or "Online, Zoom".', 'Например: «Баку, офис объединения» или «Онлайн, Zoom».') }),
+    text('schedule', t('Dərs günləri', 'Class days', 'Дни занятий'), { description: t('Məsələn: "Çərşənbə və şənbə, 19:00–20:30".', 'For example "Wednesday and Saturday, 7–8:30 pm".', 'Например: «Среда и суббота, 19:00–20:30».') }),
+    text('duration', t('Müddət', 'Duration', 'Длительность'), { description: t('Məsələn: "8 həftə, 16 dərs".', 'For example "8 weeks, 16 classes".', 'Например: «8 недель, 16 занятий».') }),
+    textarea('summary', t('Qısa təsvir', 'Summary', 'Кратко'), { description: t('Kimlər üçündür və nədən başlayır.', 'Who it is for and where it starts.', 'Для кого и с чего начинается.') }),
+    {
+      ...lines('learn', t('Nə öyrənəcəksiniz', 'What you will learn', 'Чему вы научитесь'), t('Mövzu', 'Topic', 'Тема')),
+      admin: { description: t('"Kursun sonunda bacaracaqsınız" bölməsində və qrupun kartında görünür. 3 mövzu ən yaxşı görünür.', 'Shown in "By the end of the course" and on the group card. Three topics look best.', 'Показывается в блоке «К концу курса» и в карточке группы. Лучше всего три темы.') },
+    } as Field,
+    {
+      name: 'whatsapp',
+      type: 'text',
+      label: t('WhatsApp nömrəsi', 'WhatsApp number', 'Номер WhatsApp'),
+      admin: { description: t('Yalnız rəqəmlər, ölkə kodu ilə: 994501234567. Boş qalsa, saytın WhatsApp nömrəsi işlədilir.', 'Digits only, with the country code: 994501234567. Empty: the site’s WhatsApp number.', 'Только цифры с кодом страны: 994501234567. Пусто: номер WhatsApp сайта.') },
+      validate: (v: unknown) => (!v || /^\d{10,15}$/.test(String(v)) ? true : t('Yalnız rəqəmlər, 10–15 rəqəm', 'Digits only, 10–15', 'Только цифры, 10–15').az),
+    },
+    slugField('/dersler#'),
+  ], [
+    { label: t('Əsas', 'Main', 'Основное'), fields: ['price', 'place', 'schedule', 'duration', 'whatsapp'] },
+    { label: t('Mətn', 'Text', 'Текст'), fields: ['summary', 'learn'] },
+  ]),
   hooks,
 };

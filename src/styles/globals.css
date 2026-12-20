@@ -13,6 +13,8 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     html:not([data-motion='reduce']) { scroll-behavior: smooth; }
+    /* Lenis (components/motion/SmoothScroll) moves the page itself; CSS smoothing on top makes it stutter */
+    html.lenis { scroll-behavior: auto !important; }
   }
   body {
     @apply bg-cloud font-sans text-body text-ink antialiased;
@@ -128,10 +130,6 @@
   }
   .skip-link:focus-visible { transform: translateY(0); }
 
-  .review-note {
-    @apply inline-flex items-center gap-2 rounded-pill border border-warn/30 bg-warn-bg px-3 py-1 text-[0.8125rem] font-medium text-warn;
-  }
-
   .img-zoom img { transition: transform 0.9s var(--ease-out); }
   .group:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.03); }
 
@@ -204,15 +202,22 @@ header[data-over='dark'] .kd-lang-menu-btn:hover { background: rgba(255, 255, 25
 .kd-lang-menu-list {
   z-index: 3;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px rgba(16, 43, 85, 0.06), 0 24px 48px -20px rgba(16, 43, 85, 0.45);
   color: rgb(var(--c-ink));
+}
+/* Header dropdowns: liquid glass like the capsule (light frost, bright rim, soft depth) */
+.kd-lang-menu-list, .kd-subnav__panel {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.6), transparent 70%),
+    rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(16, 43, 85, 0.05), 0 28px 56px -22px rgba(16, 43, 85, 0.5);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
 }
 .kd-lang-menu-list a { transition: background-color 0.2s; }
 .kd-lang-menu-list a:hover { background: rgba(23, 105, 170, 0.08); }
 .kd-lang-menu-list a[aria-current='true'] { color: rgb(var(--c-ocean)); font-weight: 600; }
 :root[data-contrast='high'] .kd-lang-menu-btn { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
-:root[data-contrast='high'] .kd-lang-menu-list { background: rgb(var(--c-surface)); box-shadow: inset 0 0 0 2px currentColor; }
+:root[data-contrast='high'] .kd-lang-menu-list { background: rgb(var(--c-surface)); box-shadow: inset 0 0 0 2px currentColor; -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Long words (Azerbaijani compounds, Russian) never push past the screen: a word wider than its line breaks.
    On phones the large type is also capped by the screen width, so with larger text such a break stays rare. */
 body { overflow-wrap: break-word; }
@@ -556,9 +561,20 @@ body { overflow-wrap: break-word; }
     radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 70%),
     rgba(255, 255, 255, 0.74);
   box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 18px 40px -20px rgba(16, 43, 85, 0.45);
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+/* The capsule's blur lives on a layer behind its content, not on .wrap itself: an element with a
+   backdrop-filter is a backdrop root, and the dropdowns inside it (language list, "Fəaliyyətimiz" list)
+   would then blur only the capsule instead of the page. */
+:root header.fixed > .wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
   -webkit-backdrop-filter: blur(20px) saturate(200%);
   backdrop-filter: blur(20px) saturate(200%);
-  transition: background-color 0.4s, box-shadow 0.4s;
 }
 :root header.fixed[data-over='dark'] > .wrap {
   background:
@@ -711,6 +727,15 @@ body { overflow-wrap: break-word; }
   -webkit-backdrop-filter: var(--kd-lens-filter, saturate(150%) brightness(1.06));
   backdrop-filter: var(--kd-lens-filter, saturate(150%) brightness(1.06));
 }
+/* Safari and Firefox: no refraction, so the lens is a clear glass drop of its own (a light sheen and a bright
+   rim) instead of the bare saturate filter, which on the navy menu looked like a solid blue bar. No blur: the
+   lens sits over the label, which must stay readable. */
+.kd-lens--plain .kd-lens-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 5px 11px rgba(0, 0, 0, 0.11);
+  -webkit-backdrop-filter: brightness(1.08);
+  backdrop-filter: brightness(1.08);
+}
 /* On the light capsule (header after scrolling) the resting pill is a soft grey */
 :root header.fixed:not([data-over='dark']) > .wrap .kd-lens-pill { background: rgba(16, 43, 85, 0.07); box-shadow: inset 0 0 0 0.5px rgba(16, 43, 85, 0.06); }
 :root header.fixed:not([data-over='dark']) .kd-nav-desktop a[aria-current='page'] { color: rgb(var(--c-ocean)); }
@@ -733,6 +758,8 @@ body { overflow-wrap: break-word; }
   :root .kd-ambient { display: none; }
   :root :is(.kd-tile, .kd-news, .btn-secondary, .kd-chip, .kd-window, .kd-caption, .kd-panel),
   :root header.fixed > .wrap { background: rgb(var(--c-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root header.fixed > .wrap::before { display: none; }
+  :root :is(.kd-lang-menu-list, .kd-subnav__panel) { background: rgb(var(--c-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root .kd-caption { background: rgb(var(--c-navy-950)); }
   :root :is(.kd-menu-item, .kd-menu-lang, .kd-foot-lang) { background: rgb(var(--c-navy)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
@@ -740,6 +767,8 @@ body { overflow-wrap: break-word; }
 :root[data-contrast='high'] header.fixed > .wrap,
 :root[data-readable='on'] :is(.kd-tile, .kd-news, .btn-secondary, .kd-chip, .kd-window, .kd-panel),
 :root[data-readable='on'] header.fixed > .wrap { background: rgb(var(--c-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:is([data-contrast='high'], [data-readable='on']) header.fixed > .wrap::before { display: none; }
+:root[data-readable='on'] .kd-lang-menu-list { background: rgb(var(--c-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Over the dark hero (or with the menu open) the header's content is light: its solid capsule must be dark */
 :root[data-contrast='high'] header.fixed[data-over='dark'] > .wrap,
 :root[data-readable='on'] header.fixed[data-over='dark'] > .wrap { background: rgb(var(--c-navy-950)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
@@ -751,6 +780,7 @@ body { overflow-wrap: break-word; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root :is(.kd-tile, .kd-news, .btn-secondary, .kd-chip, .kd-panel),
   :root header.fixed > .wrap { background: rgba(255, 255, 255, 0.93); }
+  :root :is(.kd-lang-menu-list, .kd-subnav__panel) { background: #fff; }
 }
 
 /* ---- Dark grounds: coloured light inside the band, so glass on it has something to bend ---- */
@@ -837,3 +867,176 @@ body { overflow-wrap: break-word; }
 
 /* While the mobile menu is open the accessibility button would cover its last items; the menu is modal, so it steps aside. */
 body:has(#mobile-menu) .kd-a11y-fab { display: none; }
+
+/* ---- Chevir window (components/projects/ChevirPreview): a miniature of chevirapp.com's hero ---- */
+/* chevirapp.com's own hero ground */
+:root .kd-chevir-hero {
+  background:
+    radial-gradient(45% 35% at 12% 18%, rgba(12, 12, 16, 0.09), transparent 70%),
+    radial-gradient(40% 30% at 88% 28%, rgba(12, 12, 16, 0.07), transparent 70%),
+    radial-gradient(50% 40% at 22% 90%, rgba(12, 12, 16, 0.06), transparent 70%),
+    #F3F7FC;
+}
+.kd-chevir-btn {
+  align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; white-space: nowrap; transition: background-color 0.2s, color 0.2s;
+}
+.kd-chevir-btn--line { color: #0021BF; background: rgba(0, 113, 239, 0.08); box-shadow: inset 0 0 0 1px rgba(0, 33, 191, 0.25); }
+.kd-chevir-btn--line:hover { background: rgba(0, 113, 239, 0.16); }
+.kd-chevir-btn--fill { color: #fff; background: linear-gradient(180deg, #0071EF, #0021BF); }
+.kd-chevir-btn--fill:hover { background: #0021BF; }
+/* Chevir's wordmark behind the hands, full width at the bottom like on chevirapp.com */
+.kd-chevir-word { position: absolute; left: -4%; right: -4%; bottom: -1.25rem; width: 108%; height: auto; color: #0021BF; opacity: 0.14; pointer-events: none; }
+:root[data-contrast='high'] .kd-chevir-hero { background: #fff; }
+:root[data-contrast='high'] .kd-chevir-word { opacity: 0.08; }
+/* Chevir section on the home page (components/home/ChevirStory): the reverse of the Jestdili band (white ground, navy text) */
+/* Doubled class: the glass block makes light sections transparent with a (0,4,2) selector */
+:root main section.kd-chevir-band.kd-chevir-band:not(.ground-deep) { background: linear-gradient(180deg, #fff, rgb(var(--c-cloud))); color: rgb(var(--c-navy)); }
+:root .kd-chevir-band .kd-chevir { box-shadow: 0 0 0 1px rgba(16, 43, 85, 0.08), 0 30px 60px -30px rgba(16, 43, 85, 0.45); }
+
+/* ---- Course announcements (components/courses) ---- */
+.kd-course-strip { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); position: relative; z-index: 2; }
+.kd-course-badge { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 0.8125rem; }
+.kd-course-badge--open { color: #0b6b3a; background: rgba(22, 163, 74, 0.12); }
+.kd-course-badge--fewSeats { color: #8a4b00; background: rgba(245, 158, 11, 0.16); }
+.kd-course-dot { width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .kd-course-dot { animation: kd-course-pulse 2s ease-in-out infinite; }
+}
+@keyframes kd-course-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.75); } }
+.kd-course-seats { height: 8px; border-radius: 999px; background: rgb(var(--c-ice)); overflow: hidden; }
+.kd-course-seats > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, rgb(var(--c-electric)), rgb(var(--c-ocean))); transform-origin: 0 50%; }
+/* Course notice chip (lessons page hero) */
+.kd-notice {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 40px; padding: 4px 14px 4px 4px; border-radius: 999px;
+  color: #fff; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition: background-color 0.25s;
+}
+.kd-notice:hover { background: rgba(255, 255, 255, 0.18); }
+.kd-notice__tag { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; color: #0b6b3a; font-size: 0.8125rem; font-weight: 700; }
+.kd-notice__text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.875rem; font-weight: 600; }
+.kd-notice__arrow { flex-shrink: 0; transition: transform 0.3s var(--spring); }
+.kd-notice:hover .kd-notice__arrow { transform: translateX(3px); }
+/* Course floating card (home page) */
+.kd-float {
+  position: fixed; right: 16px; bottom: 16px; z-index: 55; width: min(20rem, calc(100vw - 6.5rem)); padding: 16px 18px; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9); box-shadow: inset 0 1px 1px #fff, 0 0 0 1px rgba(16, 43, 85, 0.06), 0 24px 50px -20px rgba(16, 43, 85, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity 0.35s, transform 0.5s var(--spring);
+}
+.kd-float[data-shown] { opacity: 1; transform: none; pointer-events: auto; }
+.kd-float__close { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; }
+.kd-float__pill { display: none; }
+@media (max-width: 639.98px) {
+  .kd-float { left: 5rem; right: 1rem; width: auto; padding: 4px 44px 4px 14px; border-radius: 999px; }
+  .kd-float__card { display: none; }
+  .kd-float__pill { display: flex; align-items: center; gap: 8px; min-height: 48px; font-size: 0.875rem; }
+  .kd-float__close { top: 50%; right: 4px; transform: translateY(-50%); }
+}
+/* Course landing page (/dersler) */
+.kd-count { display: inline-flex; flex-direction: column; align-items: center; min-width: 56px; padding: 8px 10px; border-radius: 14px; color: #fff; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.kd-count__n { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.kd-count__u { margin-top: 4px; font-size: 0.75rem; opacity: 0.75; }
+.kd-course-seats--dark { background: rgba(255, 255, 255, 0.14); }
+.kd-course-seats--dark > span { background: linear-gradient(90deg, rgb(var(--c-sky)), rgb(var(--c-electric))); }
+/* "Fəaliyyətimiz" list in the desktop menu: opens on mouse hover or keyboard focus (Header). Glass styles
+   shared with the language list above; they blur the page because the capsule's own blur sits on .wrap::before. */
+.kd-subnav { position: absolute; left: 50%; top: 100%; padding-top: 10px; transform: translate(-50%, 6px); visibility: hidden; transition: transform 0.35s var(--spring), visibility 0s 0.2s; z-index: 3; }
+.kd-subnav[data-open] { visibility: visible; transform: translate(-50%, 0); transition: transform 0.35s var(--spring), visibility 0s; }
+/* Opacity on the panel itself, not on .kd-subnav: a faded parent would empty the panel's backdrop */
+.kd-subnav__panel { width: 19rem; padding: 8px; border-radius: 22px; opacity: 0; transition: opacity 0.2s; }
+.kd-subnav[data-open] .kd-subnav__panel { opacity: 1; }
+:root .kd-nav-desktop .kd-subnav__link { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 14px; border-radius: 14px; color: rgb(var(--c-navy)); font-size: 0.9375rem; line-height: 1.3; white-space: normal; transition: background-color 0.2s; }
+:root .kd-nav-desktop .kd-subnav__link:hover, :root .kd-nav-desktop .kd-subnav__link:focus-visible { background: rgba(255, 255, 255, 0.7); }
+:root .kd-nav-desktop .kd-subnav__link[aria-current='page'] { color: rgb(var(--c-ocean)); background: rgba(255, 255, 255, 0.7); }
+.kd-subnav__lessons { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(16, 43, 85, 0.1); }
+:root[data-contrast='high'] .kd-subnav__panel, :root[data-readable='on'] .kd-subnav__panel { background: rgb(var(--c-surface)); box-shadow: 0 0 0 2px currentColor; }
+@media (prefers-reduced-motion: reduce) { .kd-subnav, .kd-subnav[data-open], .kd-subnav__panel { transition: none; } }
+:root[data-motion='reduce'] :is(.kd-subnav, .kd-subnav__panel) { transition: none; }
+/* Courses card on the sign language activity pages */
+.kd-course-promo { background: linear-gradient(135deg, rgb(var(--c-ocean)), rgb(var(--c-navy-700)) 60%, rgb(var(--c-navy))); box-shadow: 0 24px 50px -24px rgba(16, 43, 85, 0.6); transition: transform 0.4s var(--spring), box-shadow 0.4s; }
+.kd-course-promo:hover { transform: translateY(-2px); box-shadow: 0 30px 60px -24px rgba(16, 43, 85, 0.7); }
+.kd-course-promo .kd-course-dot { background: #6ee7a0; }
+/* Gallery tiles: a small enlarge mark, shown on hover and keyboard focus (always on touch screens) */
+.kd-zoom-hint { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: #fff; background: rgba(10, 29, 61, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transform: scale(0.85); transition: opacity 0.25s, transform 0.35s var(--spring); pointer-events: none; }
+button:hover > .kd-zoom-hint, button:focus-visible > .kd-zoom-hint { opacity: 1; transform: none; }
+@media (hover: none) { .kd-zoom-hint { opacity: 1; transform: none; } }
+/* Registration form: the course group chosen on the lessons page */
+.kd-course-picked { display: flex; justify-content: space-between; gap: 16px; padding: 16px 18px; border-radius: 18px; background: rgba(22, 163, 74, 0.07); box-shadow: inset 0 0 0 1px rgba(22, 163, 74, 0.28); }
+@media (max-width: 479.98px) { .kd-course-picked { flex-direction: column; } .kd-course-picked > div:last-child { align-items: flex-start; } }
+.kd-subnav__all { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(16, 43, 85, 0.1); }
+/* Activity hero audience chips: one swipeable row on phones */
+@media (max-width: 639.98px) {
+  .kd-chip-row { overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-bottom: 4px; }
+  .kd-chip-row::-webkit-scrollbar { display: none; }
+}
+/* Sources at the end of the activity page: small print */
+.kd-sources-foot :is(h2, h3) { font-size: 0.8125rem; }
+.kd-sources-foot ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.kd-sources-foot ul > li { margin-top: 0 !important; }
+/* Over the dark home hero the glass dropdowns take more white, so their navy text keeps its contrast */
+:root header.fixed[data-over='dark'] :is(.kd-lang-menu-list, .kd-subnav__panel) {
+  background: radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%), rgba(255, 255, 255, 0.86);
+}
+/* Leadership card samples (/numune-rehberlik) */
+.kd-person-photo { background: linear-gradient(160deg, rgb(var(--c-electric)), rgb(var(--c-ocean)) 45%, rgb(var(--c-navy-700))); }
+.kd-person-plate { background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 36px -18px rgba(10, 29, 61, 0.55); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+.kd-person-ring { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9), 0 0 0 7px rgba(16, 43, 85, 0.08), 0 24px 40px -18px rgba(16, 43, 85, 0.5); }
+/* Leadership hover samples. Hover effects only for a fine pointer; touch and reduced motion show everything. */
+.kd-person-zoom { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+/* E: the plate shows name and role; the area slides in on hover/focus */
+.kd-person-reveal .kd-person-more { display: grid; grid-template-rows: 1fr; }
+@media (hover: hover) and (pointer: fine) {
+  :root:not([data-motion='reduce']) .kd-person-reveal .kd-person-more { opacity: 0; transform: translateY(6px); max-height: 0; margin-top: 0; transition: opacity 0.35s, transform 0.45s var(--spring); }
+  :root:not([data-motion='reduce']) .kd-person-reveal:is(:hover, :focus-visible) .kd-person-more { opacity: 1; transform: none; max-height: 4em; margin-top: 2px; }
+  :root:not([data-motion='reduce']) .kd-person-reveal:is(:hover, :focus-visible) .kd-person-zoom { transform: scale(1.05); }
+}
+/* K: name and role over a soft gradient; on hover/focus the navy veil deepens and the area appears */
+.kd-person-cover__shade { background: linear-gradient(180deg, transparent 35%, rgba(10, 29, 61, 0.55) 62%, rgba(10, 29, 61, 0.94)); text-shadow: 0 1px 12px rgba(10, 29, 61, 0.5); }
+.kd-person-cover__shade::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(23, 64, 122, 0.25), rgba(10, 29, 61, 0.92)); opacity: 0; transition: opacity 0.45s; }
+.kd-person-cover__shade { isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .kd-person-cover .kd-person-cover__more { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.45s var(--spring); }
+  .kd-person-cover:is(:hover, :focus-visible) .kd-person-cover__more { opacity: 1; transform: none; }
+  .kd-person-cover:is(:hover, :focus-visible) .kd-person-cover__shade::before { opacity: 1; }
+  :root:not([data-motion='reduce']) .kd-person-cover:is(:hover, :focus-visible) .kd-person-zoom { transform: scale(1.06); }
+}
+/* L: the round photo sits half outside the card and lifts on hover/focus */
+.kd-person-pop__photo { transition: transform 0.5s var(--spring), box-shadow 0.5s; }
+:root:not([data-motion='reduce']) .kd-person-pop:is(:hover, :focus-visible) .kd-person-pop__photo { transform: translate(-50%, -58%) scale(1.04); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.95), 0 0 0 7px rgba(16, 43, 85, 0.08), 0 30px 46px -16px rgba(16, 43, 85, 0.6); }
+/* N: dark glass card; the site's pointer sheen (kd-tile) lights it */
+:root .kd-tile.kd-person-dark { background-color: rgb(var(--c-navy-950)); background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(131, 213, 232, calc(0.08 + var(--spec) * 0.22)), transparent 70%), linear-gradient(160deg, rgb(var(--c-navy-700)), rgb(var(--c-navy-950))); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 24px 48px -24px rgba(10, 29, 61, 0.7); }
+/* 5: hovering one card sends the others back (fine pointers; keyboard focus too) */
+.kd-person-spot__item { transition: opacity 0.4s, transform 0.5s var(--spring), filter 0.4s; }
+@media (hover: hover) and (pointer: fine) {
+  .kd-person-spot:has(.kd-person-spot__item:is(:hover, :focus-visible)) .kd-person-spot__item:not(:hover, :focus-visible) { opacity: 0.45; filter: saturate(0.4); }
+  :root:not([data-motion='reduce']) .kd-person-spot .kd-person-spot__item:is(:hover, :focus-visible) { transform: translateY(-6px); }
+}
+/* 6: round photos; on hover/focus the photo grows and the area appears in a glass tip (touch: always shown) */
+.kd-person-dot__photo { transition: transform 0.5s var(--spring); }
+.kd-person-dot__tip { display: inline-block; margin-top: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .kd-person-dot__tip { position: absolute; left: 50%; top: calc(100% + 6px); z-index: 2; margin: 0; white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity 0.3s, transform 0.4s var(--spring); }
+  .kd-person-dot:is(:hover, :focus-visible) .kd-person-dot__tip { opacity: 1; transform: translate(-50%, 0); }
+  :root:not([data-motion='reduce']) .kd-person-dot:is(:hover, :focus-visible) .kd-person-dot__photo { transform: scale(1.06); }
+}
+/* 7: snap row; the hovered card lifts and its photo zooms */
+.kd-person-row { scrollbar-width: none; }
+.kd-person-row::-webkit-scrollbar { display: none; }
+/* In a scroll row the area tip sits inside the item's bottom padding (the row clips anything below) */
+@media (hover: hover) and (pointer: fine) { .kd-person-row .kd-person-dot__tip { top: auto; bottom: 0.25rem; } }
+.kd-sample-label { box-shadow: 0 14px 30px -16px rgba(10, 29, 61, 0.6); }
+/* 7: centred carousel; side cards shrink and fade with their distance --d (set by CenterRow) */
+.kd-center-row { scrollbar-width: none; padding-inline: max(0px, calc(50% - 9.5rem)); }
+.kd-center-item { transform: scale(calc(1 - var(--d, 0) * 0.12)); opacity: calc(1 - var(--d, 0) * 0.45); transition: transform 0.15s linear, opacity 0.15s linear; }
+:root[data-motion='reduce'] .kd-center-item { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .kd-center-item { transform: none; opacity: 1; } }
+/* 8: wide card, the accent bar grows and the photo zooms on hover/focus */
+.kd-person-bar { background: linear-gradient(90deg, rgb(var(--c-electric)), rgb(var(--c-ocean))); transform-origin: 0 50%; transform: scaleX(0.4); transition: transform 0.5s var(--spring); }
+.kd-person-split:is(:hover, :focus-visible) .kd-person-bar { transform: none; }
+@media (hover: hover) and (pointer: fine) { :root:not([data-motion='reduce']) .kd-person-split:is(:hover, :focus-visible) .kd-person-zoom { transform: scale(1.05); } }
+/* 9: the photo itself is the tilting glass tile (site pointer tilt + sheen) */
+:root .kd-tile.kd-person-tilt { padding: 0; background: transparent; }
+/* 10: two-row compact cards; the photo grows a little on hover/focus */
+.kd-person-mini__photo { transition: transform 0.45s var(--spring); }
+:root:not([data-motion='reduce']) .kd-person-mini:is(:hover, :focus-visible) .kd-person-mini__photo { transform: scale(1.08); }

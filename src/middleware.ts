@@ -7,7 +7,7 @@ import { defaultLocale, LOCALE_HEADER, locales } from '@/i18n/config';
  * 1. Hidden admin panel. When ADMIN_PATH is set (Vercel → Environment Variables, never in the code: the
  *    repository is public), the panel lives at /<ADMIN_PATH>/… (payload.config routes.admin) and is served
  *    from app/(payload)/admin by a rewrite; /admin itself always answers the site's ordinary 404, for
- *    everyone. Every request through the secret address also refreshes a gate cookie, and Payload's API
+ *    everyone. Opening a page at the secret address sets a gate cookie (when missing), and Payload's API
  *    (/api/*, which the panel calls) answers only browsers holding it. The site's own form endpoint
  *    (/api/forms) and the photos (/api/media/file/…, excluded by the matcher) stay public. The gate only
  *    hides; signing in still needs the account and password.
@@ -48,7 +48,11 @@ export async function middleware(req: NextRequest) {
       url.pathname = `/admin${pathname.slice(base.length)}`;
       const res = NextResponse.rewrite(url);
       res.headers.set('X-Robots-Tag', 'noindex, nofollow');
-      res.cookies.set(GATE_COOKIE, await gateToken(secret), {
+      // Set the gate cookie only on a page load that lacks it. Setting a cookie on the panel's own server
+      // actions (every keystroke in a form) makes Next.js refresh the page, which emptied new-item forms.
+      const token = await gateToken(secret);
+      const pageLoad = req.method === 'GET' && !req.headers.has('next-action') && !req.headers.has('rsc');
+      if (pageLoad && req.cookies.get(GATE_COOKIE)?.value !== token) res.cookies.set(GATE_COOKIE, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',

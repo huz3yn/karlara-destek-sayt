@@ -4,7 +4,7 @@ import Link from '@/i18n/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, GraduationCap, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { LanguageMenu } from './LanguageMenu';
@@ -18,15 +18,28 @@ import { cx } from '@/lib/format';
 
 const isActive = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-/** instagram: the association's Instagram channel, read on the server (SiteShell) in the page's language. */
-export function Header({ instagram }: { instagram: ContactChannel }) {
+type SubLink = { href: string; label: string; hint?: string };
+
+/** instagram: the association's Instagram channel, read on the server (SiteShell) in the page's language.
+ *  activityLinks: the activity pages, listed with the lessons page under "Fəaliyyətimiz". */
+export function Header({ instagram, activityLinks }: { instagram: ContactChannel; activityLinks: SubLink[] }) {
   const t = useT();
   const variants = useVariants();
-  const { mainNav, joinLink } = getNav(t);
+  const { mainNav, joinLink, lessonsLink } = getNav(t);
+  const subLinks: SubLink[] = [...activityLinks, lessonsLink];
+  const subIds = new Set(subLinks.map((s) => s.href));
+  const isParent = (href: string) => href === '/fealiyyetimiz';
   // Compared without the language prefix, so /ru/xeberler marks "Xəbərlər" as current.
   const pathname = stripLocale(usePathname());
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Desktop: the "Fəaliyyətimiz" list opens on mouse hover or keyboard focus. Phones: a toggle in the menu row.
+  const [sub, setSub] = useState(false);
+  const [subMobile, setSubMobile] = useState(false);
+  const subTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const subRef = useRef<HTMLLIElement>(null);
+  const escaped = useRef(false); // Escape returns focus to "Fəaliyyətimiz" without reopening the list
+  const lastPointer = useRef(''); // touch or pen: the first tap on "Fəaliyyətimiz" opens the list (tablets)
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -37,7 +50,30 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setSub(false);
+  }, [pathname]);
+  // A tap outside closes the list opened by touch
+  useEffect(() => {
+    if (!sub) return;
+    const onDown = (e: PointerEvent) => { if (!subRef.current?.contains(e.target as Node)) setSub(false); };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [sub]);
+  useEffect(() => {
+    if (!open) setSubMobile(subLinks.some((s) => isActive(pathname, s.href)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, pathname]);
+  const openSub = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(subTimer.current);
+    setSub(true);
+  };
+  const closeSub = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    subTimer.current = setTimeout(() => setSub(false), 180);
+  };
 
   // The burger button shows or hides with the bar's width and the text size (globals.css, "Header bar"):
   // when it disappears, an open full-screen menu closes with it
@@ -95,18 +131,34 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
         <nav aria-label={t.nav.label} className="kd-nav-desktop hidden lg:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
+              const parent = isParent(item.href);
+              // A page in the "Fəaliyyətimiz" list marks the parent as the current section (aria-current="true")
+              const inSection = parent && subLinks.some((s) => isActive(pathname, s.href));
+              const active = isActive(pathname, item.href) || inSection;
               return (
-                <li key={item.href} className="relative">
+                <li
+                  key={item.href}
+                  ref={parent ? subRef : undefined}
+                  className="relative"
+                  onPointerEnter={parent ? openSub : undefined}
+                  onPointerLeave={parent ? closeSub : undefined}
+                  onFocus={parent ? (e) => { if (escaped.current) escaped.current = false; else if ((e.target as HTMLElement).matches(':focus-visible')) setSub(true); } : undefined}
+                  onBlur={parent ? (e) => { if (!subRef.current?.contains(e.relatedTarget as Node)) setSub(false); } : undefined}
+                  onKeyDown={parent ? (e) => { if (e.key === 'Escape' && sub) { setSub(false); escaped.current = subRef.current?.querySelector('a') !== document.activeElement; subRef.current?.querySelector('a')?.focus(); } } : undefined}
+                >
                   <Link
                     href={item.href}
-                    aria-current={active ? 'page' : undefined}
+                    onPointerDown={parent ? (e) => { lastPointer.current = e.pointerType; } : undefined}
+                    onClick={parent ? (e) => { if (lastPointer.current !== 'mouse' && lastPointer.current && !sub) { e.preventDefault(); setSub(true); } lastPointer.current = ''; } : undefined}
+                    aria-expanded={parent ? sub : undefined}
+                    aria-current={isActive(pathname, item.href) && !subIds.has(pathname) ? 'page' : inSection ? 'true' : undefined}
                     className={cx(
                       'relative inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-body-sm font-medium transition-colors',
                       overDark ? (active ? 'text-white' : 'text-white/75 hover:text-white') : active ? 'text-ocean' : 'text-ink-soft hover:text-ink',
                     )}
                   >
                     <Stable text={item.label} variants={variants[item.key]} className="draw-line pb-0.5" />
+                    {parent && <ChevronDown size={14} aria-hidden className={cx('ml-1 shrink-0 transition-transform duration-300', sub && 'rotate-180')} />}
                     {active && (
                       <motion.span
                         layoutId="nav-indicator"
@@ -115,6 +167,29 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
                       />
                     )}
                   </Link>
+                  {parent && (
+                    <div className="kd-subnav" data-open={sub ? '' : undefined}>
+                      <ul className="kd-subnav__panel">
+                        <li className="kd-subnav__all">
+                          <Link href={item.href} aria-current={pathname === item.href ? 'page' : undefined} tabIndex={sub ? undefined : -1} className="kd-subnav__link">
+                            <span className="flex-1 font-semibold text-ocean">{t.home.allActivities}</span>
+                            <ArrowRight size={18} aria-hidden className="mt-0.5 shrink-0 text-ocean" />
+                          </Link>
+                        </li>
+                        {subLinks.map((s) => (
+                          <li key={s.href} className={cx(s.href === lessonsLink.href && 'kd-subnav__lessons')}>
+                            <Link href={s.href} aria-current={isActive(pathname, s.href) ? 'page' : undefined} tabIndex={sub ? undefined : -1} className="kd-subnav__link">
+                              {s.href === lessonsLink.href && <GraduationCap size={20} aria-hidden className="mt-0.5 shrink-0 text-ocean" />}
+                              <span>
+                                <span className="block font-semibold">{s.label}</span>
+                                {s.hint && <span className="mt-0.5 block text-[0.8125rem] font-normal text-ink-mute">{s.hint}</span>}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -154,6 +229,7 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
           <motion.div
             id="mobile-menu"
             ref={menuRef}
+            data-lenis-prevent
             className="kd-nav-mobile ground-deep fixed inset-0 z-[1] flex flex-col overflow-y-auto pt-[96px] text-white"
             initial={{ clipPath: 'circle(0% at calc(100% - 48px) 38px)' }}
             animate={{ clipPath: 'circle(150% at calc(100% - 48px) 38px)' }}
@@ -170,6 +246,45 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   >
+                    {isParent(item.href) ? (
+                      <>
+                        <div className="kd-menu-row flex items-center gap-2">
+                          <Link
+                            href={item.href}
+                            aria-current={pathname === item.href ? 'page' : undefined}
+                            className="flex min-h-[64px] flex-1 items-center font-display text-[clamp(1.6rem,6.5vw,2.25rem)] font-bold tracking-tightish aria-[current=page]:text-sky"
+                          >
+                            {item.label}
+                          </Link>
+                          <button
+                            type="button"
+                            aria-expanded={subMobile}
+                            aria-controls="mobile-subnav"
+                            aria-label={t.nav.showSub}
+                            onClick={() => setSubMobile((v) => !v)}
+                            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                          >
+                            <ChevronDown size={22} aria-hidden className={cx('transition-transform duration-300', subMobile && 'rotate-180')} />
+                          </button>
+                        </div>
+                        {subMobile && (
+                          <ul id="mobile-subnav" className="kd-menu-sub pb-3">
+                            {subLinks.map((s) => (
+                              <li key={s.href}>
+                                <Link
+                                  href={s.href}
+                                  aria-current={isActive(pathname, s.href) ? 'page' : undefined}
+                                  className="flex min-h-[48px] items-center gap-3 pl-4 text-lead font-semibold text-white/85 aria-[current=page]:text-sky"
+                                >
+                                  {s.href === lessonsLink.href && <GraduationCap size={20} aria-hidden className="shrink-0 text-sky" />}
+                                  {s.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    ) : (
                     <Link
                       href={item.href}
                       aria-current={pathname === item.href || (item.href !== '/' && isActive(pathname, item.href)) ? 'page' : undefined}
@@ -178,6 +293,7 @@ export function Header({ instagram }: { instagram: ContactChannel }) {
                       {item.label}
                       <ArrowUpRight size={22} aria-hidden className="opacity-50" />
                     </Link>
+                    )}
                   </motion.li>
                 ))}
               </ul>

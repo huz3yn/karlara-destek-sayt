@@ -3,7 +3,7 @@ import { cache } from 'react';
 import type { Locale } from '@/content/types';
 import { notFound } from 'next/navigation';
 import { defaultLocale, isLocale } from './config';
-import { getDictionary } from './dictionaries';
+import { getDictionary, loadEditedTexts } from './dictionaries';
 
 /**
  * The locale of the current request, for server components.
@@ -28,6 +28,8 @@ export async function resolveLocale(params: Promise<{ locale: string }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setLocale(locale);
+  // Texts edited in the admin panel, before anything reads the dictionary
+  await loadEditedTexts();
   return locale;
 }
 

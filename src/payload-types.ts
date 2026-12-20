@@ -70,6 +70,7 @@ export interface Config {
     news: News;
     projects: Project;
     activities: Activity;
+    courses: Course;
     events: Event;
     partners: Partner;
     platforms: Platform;
@@ -77,6 +78,7 @@ export interface Config {
     media: Media;
     team: Team;
     history: History;
+    texts: Text;
     submissions: Submission;
     users: User;
     'payload-kv': PayloadKv;
@@ -89,6 +91,7 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     activities: ActivitiesSelect<false> | ActivitiesSelect<true>;
+    courses: CoursesSelect<false> | CoursesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     platforms: PlatformsSelect<false> | PlatformsSelect<true>;
@@ -96,6 +99,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     team: TeamSelect<false> | TeamSelect<true>;
     history: HistorySelect<false> | HistorySelect<true>;
+    texts: TextsSelect<false> | TextsSelect<true>;
     submissions: SubmissionsSelect<false> | SubmissionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -329,6 +333,12 @@ export interface Activity {
         id?: string | null;
       }[]
     | null;
+  relatedNews?:
+    | {
+        slug: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Separate paragraphs with an empty line.
    */
@@ -346,6 +356,7 @@ export interface Activity {
       }[]
     | null;
   cover: number | Media;
+  gallery?: (number | Media)[] | null;
   sources?:
     | {
         label: string;
@@ -354,6 +365,67 @@ export interface Activity {
          * For example: 2026-12-16
          */
         accessed?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Open groups show on the Courses page, the home page and the Sign language page. A group closes by itself after its registration deadline or when no places are left.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses".
+ */
+export interface Course {
+  id: number;
+  /**
+   * For example "Sign language: beginners".
+   */
+  title: string;
+  start: string;
+  deadline: string;
+  seatsTotal: number;
+  /**
+   * Lower it as you accept registrations; at 0 the group closes.
+   */
+  seatsLeft: number;
+  level: 'beginner' | 'intermediate' | 'advanced';
+  format: 'in-person' | 'online';
+  /**
+   * Leave empty to make it from the title. The address on the site: /dersler#/<slug>.
+   */
+  slug?: string | null;
+  /**
+   * For example "120 AZN / month".
+   */
+  price: string;
+  /**
+   * For example "Baku, the Association’s office" or "Online, Zoom".
+   */
+  place: string;
+  /**
+   * For example "Wednesday and Saturday, 7–8:30 pm".
+   */
+  schedule: string;
+  /**
+   * For example "8 weeks, 16 classes".
+   */
+  duration: string;
+  /**
+   * Digits only, with the country code: 994501234567. Empty: the site’s WhatsApp number.
+   */
+  whatsapp?: string | null;
+  /**
+   * Who it is for and where it starts.
+   */
+  summary: string;
+  /**
+   * Shown in "By the end of the course" and on the group card. Three topics look best.
+   */
+  learn?:
+    | {
+        text: string;
         id?: string | null;
       }[]
     | null;
@@ -573,6 +645,50 @@ export interface History {
   createdAt: string;
 }
 /**
+ * Every text on the site: menus, buttons, headings, form texts. Filter by section or search. A language left empty shows the built-in text. Words in {…} (e.g. {n}) are placeholders: keep them.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts".
+ */
+export interface Text {
+  id: number;
+  text?: string | null;
+  group?:
+    | (
+        | 'nav'
+        | 'home'
+        | 'about'
+        | 'activities'
+        | 'projects'
+        | 'partners'
+        | 'news'
+        | 'events'
+        | 'courses'
+        | 'contact'
+        | 'joinPage'
+        | 'join'
+        | 'forms'
+        | 'cta'
+        | 'footer'
+        | 'common'
+        | 'brand'
+        | 'language'
+        | 'breadcrumbs'
+        | 'a11y'
+        | 'notFound'
+        | 'error'
+        | 'siteDescription'
+        | 'skipToContent'
+      )
+    | null;
+  /**
+   * Where the text is used (fixed).
+   */
+  key: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Messages from the site’s forms. Tick "Handled" once answered.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -587,6 +703,7 @@ export interface Submission {
   email?: string | null;
   phone?: string | null;
   organization?: string | null;
+  course?: string | null;
   choice?: string | null;
   signLevel?: string | null;
   message?: string | null;
@@ -659,6 +776,10 @@ export interface PayloadLockedDocument {
         value: number | Activity;
       } | null)
     | ({
+        relationTo: 'courses';
+        value: number | Course;
+      } | null)
+    | ({
         relationTo: 'events';
         value: number | Event;
       } | null)
@@ -685,6 +806,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'history';
         value: number | History;
+      } | null)
+    | ({
+        relationTo: 'texts';
+        value: number | Text;
       } | null)
     | ({
         relationTo: 'submissions';
@@ -852,6 +977,12 @@ export interface ActivitiesSelect<T extends boolean = true> {
         slug?: T;
         id?: T;
       };
+  relatedNews?:
+    | T
+    | {
+        slug?: T;
+        id?: T;
+      };
   body?: T;
   offers?:
     | T
@@ -866,12 +997,41 @@ export interface ActivitiesSelect<T extends boolean = true> {
         id?: T;
       };
   cover?: T;
+  gallery?: T;
   sources?:
     | T
     | {
         label?: T;
         url?: T;
         accessed?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses_select".
+ */
+export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  start?: T;
+  deadline?: T;
+  seatsTotal?: T;
+  seatsLeft?: T;
+  level?: T;
+  format?: T;
+  slug?: T;
+  price?: T;
+  place?: T;
+  schedule?: T;
+  duration?: T;
+  whatsapp?: T;
+  summary?: T;
+  learn?:
+    | T
+    | {
+        text?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1066,6 +1226,17 @@ export interface HistorySelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts_select".
+ */
+export interface TextsSelect<T extends boolean = true> {
+  text?: T;
+  group?: T;
+  key?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "submissions_select".
  */
 export interface SubmissionsSelect<T extends boolean = true> {
@@ -1076,6 +1247,7 @@ export interface SubmissionsSelect<T extends boolean = true> {
   email?: T;
   phone?: T;
   organization?: T;
+  course?: T;
   choice?: T;
   signLevel?: T;
   message?: T;

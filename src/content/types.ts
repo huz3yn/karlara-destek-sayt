@@ -46,7 +46,11 @@ export type Activity = {
   offers: string[];
   audience: string[];
   cover: Media;
+  /** More photos of the activity, shown under the description */
+  gallery?: Media[];
   relatedProjects: string[];
+  /** News slugs shown on the activity page, with the related projects' news */
+  relatedNews?: string[];
   cta: { label: string; href: string };
   status: ReviewStatus;
   sources: Source[];
@@ -160,3 +164,25 @@ export type Platform = {
 };
 
 export type FaqItem = { q: string; a: string; sources?: Source[] };
+
+/** A sign language course group with paid registration (announcement on the home page and the sign language page) */
+export type Course = {
+  slug: string;
+  title: string;
+  level: 'beginner' | 'intermediate' | 'advanced';
+  format: 'in-person' | 'online';
+  place: string;
+  /** ISO date of the first lesson */
+  start: string;
+  /** ISO date registration closes */
+  deadline: string;
+  schedule: string;
+  duration: string;
+  seatsTotal: number;
+  seatsLeft: number;
+  price: string;
+  summary: string;
+  learn: string[];
+  /** wa.me number for questions, digits only */
+  whatsapp: string;
+};

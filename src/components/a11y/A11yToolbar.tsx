@@ -57,6 +57,7 @@ export function A11yToolbar() {
           <motion.div
             ref={panelRef}
             role="dialog"
+            data-lenis-prevent
             aria-modal="false"
             aria-labelledby={titleId}
             initial={{ opacity: 0, y: 12, scale: 0.98 }}

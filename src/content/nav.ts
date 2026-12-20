@@ -11,5 +11,7 @@ export function getNav(t: Dictionary) {
     { href: '/elaqe', label: t.nav.contact, key: 'nav.contact' },
   ];
   const joinLink = { href: '/qosul', label: t.nav.join, key: 'nav.join' };
-  return { mainNav, joinLink };
+  // Listed under "Fəaliyyətimiz" (teaching is one of the activities), after the activity pages
+  const lessonsLink = { href: '/dersler', label: t.nav.lessons, key: 'nav.lessons', hint: t.nav.lessonsHint };
+  return { mainNav, joinLink, lessonsLink };
 }

@@ -8,10 +8,11 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BootLoader } from '@/components/layout/BootLoader';
 import { GlassAmbient } from '@/components/motion/GlassAmbient';
+import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { getT } from '@/i18n/server';
 import { clientVariantMap } from '@/i18n/dictionaries';
 import { I18nProvider } from '@/i18n/client';
-import { getContactChannels } from '@/lib/content';
+import { getActivities, getContactChannels } from '@/lib/content';
 
 // Headings: Plus Jakarta Sans 600/700/800. Text and interface: Inter 400/500/600.
 // Both cover every Azerbaijani letter (Ə ə Ğ ğ İ ı Ö ö Ş ş Ç ç Ü ü), checked against the
@@ -48,6 +49,8 @@ const sans = Inter({
 export async function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const t = getT();
   const instagram = (await getContactChannels(locale)).find((c) => c.kind === 'instagram')!;
+  // The activity pages listed under "Fəaliyyətimiz" in the menus, in the page's language
+  const activityLinks = (await getActivities(locale)).map((a) => ({ href: `/fealiyyetimiz/${a.slug}`, label: a.title }));
   return (
   <html lang={locale} className={`${display.variable} ${sans.variable} ${displayRu.variable}`} suppressHydrationWarning>
     <head>
@@ -64,13 +67,14 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
         <a href="#main" className="skip-link">
           {t.skipToContent}
         </a>
-        <Header instagram={instagram} />
+        <Header instagram={instagram} activityLinks={activityLinks} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer />
         <A11yToolbar />
         <GlassAmbient />
+        <SmoothScroll />
       </A11yProvider>
       </I18nProvider>
     </body>

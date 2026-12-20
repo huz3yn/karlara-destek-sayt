@@ -8,7 +8,7 @@ import { localePath } from '@/i18n';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Slugs and dates are the same in every language, so the Azerbaijani lists serve them all.
   const [projects, news, activities] = await Promise.all([getProjects(defaultLocale), getNews(defaultLocale), getActivities(defaultLocale)]);
-  const staticRoutes = ['', '/haqqimizda', '/fealiyyetimiz', '/layiheler', '/terefdaslar', '/xeberler', '/elaqe', '/qosul'];
+  const staticRoutes = ['', '/haqqimizda', '/fealiyyetimiz', '/layiheler', '/terefdaslar', '/xeberler', '/elaqe', '/qosul', '/dersler'];
   const ready = locales.filter((l) => l.ready);
 
   const pages: { path: string; lastModified: Date }[] = [

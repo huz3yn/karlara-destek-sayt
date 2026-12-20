@@ -17,11 +17,12 @@ import { site, team, contactChannels, address } from '@/content/site';
 import { involvementFaq, jestdiliLinks } from '@/content/sign-language';
 import { M, NM } from '@/content/media';
 import { S } from '@/content/sources';
-import { cmsActivities, cmsEvents, cmsFaq, cmsHistory, cmsNews, cmsPartners, cmsPlatforms, cmsProjects, cmsSite, cmsTeam, mergeSite, pagePhotos, siteChannels } from '@/lib/cms';
+import { cmsActivities, cmsCourses, cmsEvents, cmsFaq, cmsHistory, cmsNews, cmsPartners, cmsPlatforms, cmsProjects, cmsSite, cmsTeam, mergeSite, pagePhotos, siteChannels } from '@/lib/cms';
 import { defaultLocale } from '@/i18n/config';
 import { getOverlay, localizeMedia, overlay, overlayBySlug } from '@/content/i18n';
 import { switcherLocales } from '@/i18n/config';
-import type { Activity, EventItem, Locale, NewsCategory, NewsItem, PartnerOrg, Platform, Project } from '@/content/types';
+import { courseStatus } from '@/components/courses/courseStatus';
+import type { Activity, Course, EventItem, Locale, NewsCategory, NewsItem, PartnerOrg, Platform, Project } from '@/content/types';
 
 const byDateDesc = <T extends { date: string }>(a: T, b: T) => b.date.localeCompare(a.date);
 
@@ -139,6 +140,22 @@ export async function contentVariants<T>(get: (locale: Locale) => Promise<T>, pi
 }
 
 /** Events on or after today, soonest first. Empty most of the time. */
+/**
+ * Sign language course groups, entered in the admin panel (Kurslar). There is no built-in list: without the
+ * database, or before the first group is entered, the site shows no groups (no placeholder offers).
+ * A group without its own WhatsApp number uses the site's.
+ */
+export async function getCourses(locale: Locale): Promise<Course[]> {
+  const list = (await cmsCourses(locale)) ?? [];
+  if (!list.length) return [];
+  const wa = (await getContactChannels(locale)).find((c) => c.kind === 'whatsapp')?.href.replace(/\D/g, '') ?? '';
+  return list.map((c) => ({ ...c, whatsapp: c.whatsapp || wa })).sort((a, b) => a.start.localeCompare(b.start));
+}
+/** Groups still taking registrations, nearest first */
+export async function getOpenCourses(locale: Locale) {
+  return (await getCourses(locale)).filter((c) => courseStatus(c) !== 'closed');
+}
+
 export async function getUpcomingEvents(locale: Locale) {
   const today = new Date().toISOString().slice(0, 10);
   return (await eventsOf(locale)).filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));

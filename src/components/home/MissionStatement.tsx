@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import Link from '@/i18n/link';
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { useMotionOK } from '@/components/a11y/A11yProvider';
-import { ReviewNote } from '@/components/ui/ReviewNote';
 import { useT } from '@/i18n/client';
 
 function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
@@ -29,7 +28,6 @@ export function MissionStatement({ narrative, mission }: { narrative: string; mi
         <div className="grid-12 gap-y-8">
           <div className="col-span-4 md:col-span-2">
             <h2 id="missiya-title" className="kicker font-sans">{t.home.missionKicker}</h2>
-            <div className="mt-3"><ReviewNote status="needs-approval" text={t.common.textNeedsApproval} /></div>
           </div>
           <div className="col-span-4 md:col-span-6 lg:col-span-10">
             <p ref={ref} className="font-display font-semibold text-[clamp(1.5rem,1.05rem+1.7vw,2.5rem)] leading-[1.18] tracking-tightish text-ink">

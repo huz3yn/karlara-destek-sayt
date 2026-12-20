@@ -18,7 +18,7 @@ const [{ activities }, { projects }, { news, events }, { orgHistory, orgHistoryI
   await Promise.all(['content/activities.ts', 'content/projects.ts', 'content/news.ts', 'content/history.ts', 'content/partners.ts', 'content/platforms.ts', 'content/site.ts', 'content/sign-language.ts', 'content/media.ts'].map(load));
 
 /** Fields that are not translated: identifiers, links, dates, numbers, sources. */
-const NOT_TEXT = new Set(['slug', 'href', 'url', 'src', 'date', 'status', 'sources', 'source', 'width', 'height', 'focus', 'kind', 'owner', 'theme', 'category', 'relatedProject', 'relatedProjects', 'accessed', 'flagship', 'group', 'externalUrl', 'onHome', 'lat', 'lng', 'value', 'handle', 'id', 'year', 'domainWarning', 'newsSlug', 'projectStatus', 'name', 'englishName', 'shortName', 'people']);
+const NOT_TEXT = new Set(['slug', 'href', 'url', 'src', 'date', 'status', 'sources', 'source', 'width', 'height', 'focus', 'kind', 'owner', 'theme', 'category', 'relatedProject', 'relatedProjects', 'relatedNews', 'accessed', 'flagship', 'group', 'externalUrl', 'onHome', 'lat', 'lng', 'value', 'handle', 'id', 'year', 'domainWarning', 'newsSlug', 'projectStatus', 'name', 'englishName', 'shortName', 'people']);
 
 /** Organisation names are translated (official English or Russian names); people and products keep theirs. */
 const skip = (k, path) => NOT_TEXT.has(k) && !(k === 'name' && /^(partners\.[^.]+|team\[\d+\])$/.test(path)) && !(k === 'value' && /\.facts\[\d+\]$/.test(path));

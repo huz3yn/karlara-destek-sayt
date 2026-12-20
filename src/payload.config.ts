@@ -24,8 +24,9 @@ import sharp from 'sharp';
 import { Users } from './payload/collections/Users.ts';
 import { Media } from './payload/collections/Media.ts';
 import { News } from './payload/collections/News.ts';
-import { Activities, Events, Faq, History, Partners, Platforms, Projects, Team } from './payload/collections/Content.ts';
+import { Activities, Courses, Events, Faq, History, Partners, Platforms, Projects, Team } from './payload/collections/Content.ts';
 import { Submissions } from './payload/collections/Submissions.ts';
+import { Texts } from './payload/collections/Texts.ts';
 import { SiteGlobal } from './payload/globals/Site.ts';
 import { readableArrays } from './payload/fields.ts';
 
@@ -45,10 +46,11 @@ export default buildConfig({
       beforeDashboard: ['/payload/components/Welcome#Welcome'],
       beforeNavLinks: ['/payload/components/NavLinks#NavLinks'],
     },
-    importMap: { baseDir: path.resolve(dirname) },
+    // The panel's route is the secret ADMIN_PATH, but its files stay in app/(payload)/admin
+    importMap: { baseDir: path.resolve(dirname), importMapFile: path.resolve(dirname, 'app/(payload)/admin/importMap.js') },
   },
   // Lists inside forms open collapsed and titled by their own text (payload/fields.ts readableArrays)
-  collections: [News, Projects, Activities, Events, Partners, Platforms, Faq, Media, Team, History, Submissions, Users].map((c) => ({ ...c, fields: readableArrays(c.fields) })),
+  collections: [News, Projects, Activities, Courses, Events, Partners, Platforms, Faq, Media, Team, History, Texts, Submissions, Users].map((c) => ({ ...c, fields: readableArrays(c.fields) })),
   globals: [SiteGlobal].map((g) => ({ ...g, fields: readableArrays(g.fields) })),
   editor: lexicalEditor(),
   // Not used by the site or the panel: one less door open (its routes are removed from app/(payload)/api)

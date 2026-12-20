@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from '@/i18n/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
-import { ReviewNote } from '@/components/ui/ReviewNote';
 import { SourceList } from '@/components/ui/SourceList';
 import { Timeline } from '@/components/home/Timeline';
 import { Parallax } from '@/components/motion/Parallax';
@@ -64,7 +63,6 @@ export default async function AboutPage({ params }: LocaleParams) {
           <h2 id="who" className="col-span-4 text-h2 tracking-display md:col-span-8 lg:col-span-4">{t.about.who}</h2>
           <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6">
             <p className="font-display font-semibold text-h3 leading-snug">{site.narrative}</p>
-            <div className="mt-4"><ReviewNote status="needs-approval" /></div>
             <h3 className="mt-12 font-sans text-body font-semibold">{t.about.focusAreas}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {site.focusAreas.map((a) => (
