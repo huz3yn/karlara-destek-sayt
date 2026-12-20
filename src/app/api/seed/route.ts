@@ -22,7 +22,10 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
 
 type Built = ReturnType<typeof builtInContent>;
-type Report = { created: Record<string, number>; skipped: Record<string, number>; images: number; errors: string[] };
+type Report = { created: Record<string, number>; skipped: Record<string, number>; images: number; restored: number; errors: string[] };
+// `quiet` is copied into every call ({ ...ctx.quiet }), never passed as one shared object: the storage
+// plugin keeps the uploaded file in the call's context, and a shared object let the first photo's file
+// stand in for every later one, so only that first photo reached Vercel Blob.
 type Ctx = { payload: Payload; origin: string; report: Report; quiet: { skipRevalidate: true } };
 
 const html = (body: string, status = 200) =>
@@ -55,32 +58,69 @@ const count = (r: Record<string, number>, k: string) => (r[k] = (r[k] ?? 0) + 1)
 /** YYYY-MM-DD as a calendar date at noon UTC (the same day in Baku and in the admin panel) */
 const at = (d: string | undefined) => (d ? `${d}T12:00:00.000Z` : null);
 
+/** Whether a media document's file can be served (it is in Vercel Blob, or on disk locally) */
+async function stored(ctx: Ctx, filename: string | null | undefined) {
+  if (!filename) return false;
+  // GET, not HEAD: Payload's file route answers HEAD with 404 even for a stored file
+  // The body is read to the end (photos are small): a cancelled body kept the connection busy and the
+  // next requests waited for it.
+  const res = await fetch(new URL(`/api/media/file/${encodeURIComponent(filename)}`, ctx.origin), { cache: 'no-store' });
+  await res.arrayBuffer();
+  return res.ok;
+}
+
+/** A site photo's file, fetched from the site itself (public/…) */
+async function source(ctx: Ctx, src: string) {
+  const res = await fetch(new URL(src, ctx.origin));
+  if (!res.ok) {
+    ctx.report.errors.push(`Şəkil tapılmadı: ${src}`);
+    return undefined;
+  }
+  const data = Buffer.from(await res.arrayBuffer());
+  const name = decodeURIComponent(src.split('/').pop() || '');
+  return { data, name, mimetype: res.headers.get('content-type') || 'image/jpeg', size: data.length };
+}
+
 /** Uploads a site photo once (by file name); alt text and context in every language */
 async function mediaId(ctx: Ctx, m: Media | undefined, inLocale: (l: Locale) => Media | undefined) {
   if (!m) return undefined;
   const { payload } = ctx;
-  const filename = decodeURIComponent(m.src.split('/').pop() || '');
   const found = await payload.find({ collection: 'media', where: { seedSrc: { equals: m.src } }, limit: 1, depth: 0 });
   if (found.docs[0]) return found.docs[0].id as number;
-  const res = await fetch(new URL(m.src, ctx.origin));
-  if (!res.ok) {
-    ctx.report.errors.push(`Şəkil tapılmadı: ${m.src}`);
-    return undefined;
-  }
-  const data = Buffer.from(await res.arrayBuffer());
+  const file = await source(ctx, m.src);
+  if (!file) return undefined;
   const doc = await payload.create({
     collection: 'media',
     locale: defaultLocale,
     data: { alt: m.alt, context: m.context, focus: m.focus, source: m.source, seedSrc: m.src },
-    file: { data, name: filename, mimetype: res.headers.get('content-type') || 'image/jpeg', size: data.length },
-    context: ctx.quiet,
+    file,
+    context: { ...ctx.quiet },
   });
   for (const l of others) {
     const t = inLocale(l);
-    if (t) await payload.update({ collection: 'media', id: doc.id, locale: l, data: { alt: t.alt, context: t.context }, context: ctx.quiet });
+    if (t) await payload.update({ collection: 'media', id: doc.id, locale: l, data: { alt: t.alt, context: t.context }, context: { ...ctx.quiet } });
   }
   ctx.report.images++;
   return doc.id as number;
+}
+
+/**
+ * Sends the file again for every copied photo whose file the storage lacks: an earlier run could create
+ * the document without uploading it. The document, its texts and the pages that use it stay as they are.
+ */
+async function restoreFiles(ctx: Ctx) {
+  const { docs } = await ctx.payload.find({ collection: 'media', where: { seedSrc: { exists: true } }, pagination: false, depth: 0 });
+  for (const doc of docs) {
+    if (!doc.seedSrc || (await stored(ctx, doc.filename))) continue;
+    const file = await source(ctx, doc.seedSrc);
+    if (!file) continue;
+    try {
+      await ctx.payload.update({ collection: 'media', id: doc.id, data: {}, file, context: { ...ctx.quiet } });
+      ctx.report.restored++;
+    } catch (error) {
+      ctx.report.errors.push(`Şəkil yenidən yüklənmədi: ${doc.seedSrc}: ${(error as Error).message}`);
+    }
+  }
 }
 
 type Slugged = { slug: string };
@@ -118,11 +158,11 @@ async function copyList<T>(
         }
       }
       const m = media ? await media(item, i) : {};
-      const doc = await payload.create({ collection, locale: defaultLocale, data: { ...toData(item, m), ...(ordered.has(collection) ? { order: i + 1 } : {}) } as never, context: ctx.quiet });
+      const doc = await payload.create({ collection, locale: defaultLocale, data: { ...toData(item, m), ...(ordered.has(collection) ? { order: i + 1 } : {}) } as never, context: { ...ctx.quiet } });
       for (const l of others) {
         const list = pick(built(l));
         const t = slug ? list.find((x) => (x as Slugged).slug === slug) : list[i];
-        if (t) await payload.update({ collection, id: doc.id, locale: l, data: toData(t, m) as never, context: ctx.quiet });
+        if (t) await payload.update({ collection, id: doc.id, locale: l, data: toData(t, m) as never, context: { ...ctx.quiet } });
       }
       count(ctx.report.created, collection);
     } catch (error) {
@@ -137,6 +177,7 @@ async function copyList<T>(
 const sameItem = <T,>(pick: (b: Built) => T[], key: (x: T) => string, item: T) => (l: Locale) => pick(built(l)).find((x) => key(x) === key(item));
 
 async function seed(ctx: Ctx) {
+  await restoreFiles(ctx);
   // News
   await copyList(
     ctx,
@@ -248,7 +289,7 @@ async function seed(ctx: Ctx) {
         contactChannels: b.contactChannels.map((c) => ({ kind: c.kind, label: c.label, value: c.value, href: c.href, owner: c.owner, status: c.status, sources: c.sources })),
         historyIntro: { ...b.historyIntro },
       },
-      context: ctx.quiet,
+      context: { ...ctx.quiet },
     });
   }
   count(ctx.report.created, 'site');
@@ -264,8 +305,8 @@ async function seed(ctx: Ctx) {
       continue;
     }
     try {
-      const doc = await ctx.payload.create({ collection: 'texts', locale: defaultLocale, data: { key: item.key, group: item.group as never, text: item.text.az }, context: ctx.quiet });
-      for (const l of others) if (item.text[l]) await ctx.payload.update({ collection: 'texts', id: doc.id, locale: l, data: { text: item.text[l] }, context: ctx.quiet });
+      const doc = await ctx.payload.create({ collection: 'texts', locale: defaultLocale, data: { key: item.key, group: item.group as never, text: item.text.az }, context: { ...ctx.quiet } });
+      for (const l of others) if (item.text[l]) await ctx.payload.update({ collection: 'texts', id: doc.id, locale: l, data: { text: item.text[l] }, context: { ...ctx.quiet } });
       count(ctx.report.created, 'texts');
     } catch (error) {
       ctx.report.errors.push(`texts ${item.key}: ${(error as Error).message}`);
@@ -289,7 +330,7 @@ async function seed(ctx: Ctx) {
         projectsFlagship: await nm('jd2024Award'),
         flagshipHero: await nm('jdHall'),
       },
-      context: ctx.quiet,
+      context: { ...ctx.quiet },
     });
     count(ctx.report.created, 'photos');
   }
@@ -304,14 +345,14 @@ const names: Record<string, string> = {
 export async function POST(req: Request) {
   const { payload, ok } = await admin(req);
   if (!ok) return html('<p>Bu əməliyyat yalnız administrator üçündür.</p>', 403);
-  const report: Report = { created: {}, skipped: {}, images: 0, errors: [] };
+  const report: Report = { created: {}, skipped: {}, images: 0, restored: 0, errors: [] };
   await seed({ payload, origin: new URL(req.url).origin, report, quiet: { skipRevalidate: true } });
   revalidatePath('/', 'layout');
   const rows = Object.keys(names)
     .map((k) => `<li>${names[k]}: yeni ${report.created[k] ?? 0}${report.skipped[k] ? `, toxunulmayan ${report.skipped[k]}` : ''}</li>`)
     .join('');
   return html(`<h1>Hazırdır</h1>
-<ul>${rows}<li>Yüklənən şəkil: ${report.images}</li></ul>
+<ul>${rows}<li>Yüklənən şəkil: ${report.images}</li>${report.restored ? `<li>Yenidən yüklənən şəkil: ${report.restored}</li>` : ''}</ul>
 ${report.errors.length ? `<p>Problemlər:</p><ul>${report.errors.map((e) => `<li>${e.replace(/</g, '&lt;')}</li>`).join('')}</ul>` : '<p>Problem yoxdur.</p>'}
 <p><a href="${payload.config.routes.admin}">Admin panelə qayıt</a> · <a href="/">Saytı aç</a></p>`);
 }
