@@ -19,10 +19,10 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 
 ## 0. Evdə ilk iş
 
-1. [ ] **Əvvəl PR-ı açıb merge edin** ki, bu fayl və bugünkü işlər əsas repoya (`huzeynlee`) düşsün. Bunu etməsəniz evdəki kompüterdə köhnə versiya qalır:
+1. [x] **Əvvəl PR-ı açıb merge edin** (20.12.2026: PR #4 merge olunub) ki, bu fayl və bugünkü işlər əsas repoya (`huzeynlee`) düşsün. Bunu etməsəniz evdəki kompüterdə köhnə versiya qalır:
    - brauzerdə https://github.com/huz3yn/karlara-destek-sayt → **Contribute → Open pull request** (`huz3yn:backend → huzeynlee:main`), sonra **Merge**;
    - və ya Claude-a deyin: `gh pr create --repo huzeynlee/karlara-destek-sayt --head huz3yn:backend --base main`.
-2. [ ] Evdəki kompüterdə `git checkout main && git pull`. Claude-a deyin: "`docs/QALAN-ISLER.md`-ni oxu". Merge olunanda Vercel 4 yeni miqrasiyanı bazaya özü tətbiq edir: `site_texts`, `activities_gallery_news`, `submissions_course`, `courses`.
+2. [x] Evdəki kompüterdə `git checkout main && git pull`. Claude-a deyin: "`docs/QALAN-ISLER.md`-ni oxu". Merge olunanda Vercel 4 yeni miqrasiyanı bazaya özü tətbiq edir: `site_texts`, `activities_gallery_news`, `submissions_course`, `courses`.
 3. [ ] Merge-dən sonra canlı saytda `/api/seed` → "Köçür". Yeni "Sayt yazıları" bazaya düşür. Bu düymə mövcud məzmunun üzərinə **yazmır**: canlı baza 18.12-dən əvvəl doldurulubsa, bunları admin paneldə əl ilə yeniləyin:
    - Fəaliyyətlər → **Təlim**: yeni mətn (peşə təlimləri; kodda `src/content/activities.ts` → `telim`), qalereyaya 4 şəkil (`telim-mektebi-tort`, `telim-mektebi-motorcu`, `telim-mektebi-qrup`, `modelyer-dizayner-telim`), "Əlaqəli layihələr" boş, "Əlaqəli xəbərlər": `telim-mektebi-yekunlari`, `nar-telim-mektebi-yeni-merhele`, `pese-emek-reabilitasiya-merkezi-ile-muqavile`. EN/RU mətni `src/content/i18n/{en,ru}/core.ts`-dədir.
    - Digər fəaliyyətlərin "Əlaqəli xəbərlər"i: İşarət dili → `jestdili-az-iii-merhele-cekilisleri`, `jestdili-az-tam-yenilendi`, `isaret-dili-telegram-bot`; Sosial layihələr → `ii-medeniyyet-festivalindan-goruntuler`, `karate-memorandumu`, `deflimpiya-komitesi-ile-memorandum`; Maarifləndirmə → `itv-sabahin-xeyir-azerbaycan`, `azertac-musahibe-heyder-rehimli`, `deflimpiya-komitesi-dost-tv` (Maarifləndirmənin "Əlaqəli layihələr"i boş).
@@ -45,40 +45,20 @@ Evdə (orijinal `huzeynlee` hesabı ilə) Claude-dan kömək istəyəndə bu fay
 - **"Fəaliyyətimiz" açılan menyu** (siçanla hover, planşetdə ilk toxunuş, telefonda ox): içində 4 fəaliyyət, "Dərslər" və "Bütün fəaliyyətlər". Açılan siyahılar şüşədir.
 - **Fəaliyyət səhifələri yenidən quruldu** (`src/app/[locale]/fealiyyetimiz/[slug]/page.tsx`): yığcam hero (foto yanda), təkliflər kart kimi, qalereya (tam ekran baxıcı, oxlar, sürüşdürmə), hər fəaliyyətin öz xəbərləri, şəkilli "Digər istiqamətlər", mənbələr səhifənin sonunda. Adminə fəaliyyətlər üçün "Qalereya" və "Əlaqəli xəbərlər" sahələri əlavə olundu. **Təlim** artıq kar insanlar üçün peşə təlimləridir; eşidənlər üçün işarət dili kursları yalnız Dərslər səhifəsindədir.
 - **Responsivlik:** 9 səhifə × 320–1440px × 3 dil yoxlandı; planşet düzəlişləri edildi.
-- **Rəhbərlik kartları üçün nümunə səhifəsi:** `/numune-rehberlik` (noindex, keçid yoxdur), 10 karusel variantı. Sifarişçi seçəndən sonra silinəcək (aşağıda A).
+- **Rəhbərlik kartları:** 20.12.2026-da 7-ci variant seçildi və Haqqımızda səhifəsinə qoyuldu; `/numune-rehberlik` silindi (aşağıda A).
 - Videolar (`docs/*.mp4`) gitə düşmür; sifarişçiyə göndərilib.
 
 ## Seçim gələndə nə edilməli
 
-### A. Rəhbərlik karuseli: sifarişçi 1–10 arası nömrə seçəcək
-Yer: **Haqqımızda səhifəsi** (`src/app/[locale]/haqqimizda/page.tsx`, indiki "Rəhbərlik" bölməsi `<section aria-labelledby="team">` əvəz olunur). Bir karusel: əvvəl rəhbərlik (sədr, müavin), sonra idarə heyəti; 10+ nəfərə hazırdır.
+### A. Rəhbərlik karuseli: edildi (20.12.2026), qalanlar
 
-Variantların kodu `src/app/[locale]/numune-rehberlik/page.tsx`-dədir, hər biri `id="vN"` bölməsidir:
+Seçim: **7, mərkəzdəki kart önə çıxır**. Haqqımızda səhifəsində (`src/app/[locale]/haqqimizda/page.tsx`) köhnə kartların yerinə `TeamCarousel` (`src/components/people/TeamCarousel.tsx`) və `CenterRow` (`src/components/people/CenterRow.tsx`) durur. Geniş ekranda başlıq birinci kartın solunda, "Bizə qoşulun" sonuncunun sağındadır; ortadakı kart tam rənglidir, yan karta klik onu ortaya gətirir, oxların arasında sayğac var, siçanla sürükləmək olur. CSS: `globals.css`-də "Leadership carousel" bölməsi. Nümunə səhifəsi, `ScrollRow` və seçilməyən variantların CSS-i silinib.
 
-| № | Ad | Sıra komponenti | CSS sinifləri (`src/styles/globals.css`) |
-|---|---|---|---|
-| 1 | Şüşə lövhə | ScrollRow | .kd-person-reveal, .kd-person-plate, .kd-person-more, .kd-person-zoom |
-| 2 | Göy örtük | ScrollRow | .kd-person-cover, .kd-person-cover__shade, .kd-person-cover__more, .kd-person-zoom |
-| 3 | Kartdan çıxan foto | ScrollRow (`pt-20`) | .kd-person-pop, .kd-person-pop__photo, .kd-person-ring (foto `z-[3]`) |
-| 4 | Tünd kart, işıq | ScrollRow | .kd-tile.kd-person-dark (başlıq `!text-white`) |
-| 5 | Diqqət mərkəzi | ScrollRow (`kd-person-spot`) | .kd-person-spot, .kd-person-spot__item |
-| 6 | Dəyirmi fotolar | ScrollRow | .kd-person-dot, .kd-person-dot__photo, .kd-person-dot__tip, .kd-person-ring |
-| 7 | Mərkəzdəki kart önə çıxır | **CenterRow** | .kd-center-row, .kd-center-item |
-| 8 | Geniş kart, foto solda | ScrollRow | .kd-person-split, .kd-person-bar, .kd-person-zoom |
-| 9 | Kursora əyilən foto | ScrollRow | .kd-tile.kd-person-tilt |
-| 10 | İki sıra | ScrollRow (`!grid grid-flow-col grid-rows-2 auto-cols-[...]`) | .kd-person-mini, .kd-person-mini__photo |
-
-Hamısı .kd-person-photo (foto yoxdursa baş hərflər) və .kd-person-row istifadə edir.
-
-Addımlar:
-1. **Admin → Rəhbərlik (`Team`, `src/payload/collections/Content.ts`)** kolleksiyasına sahələr: `photo` (upload, media), `area` (iş sahəsi, localized text), `group` (select: `rehberlik` / `idare-heyeti`). Sonra `npm run migrate:create team_photo_area_group`, `npm run generate:types`.
-2. `Person` tipi (`src/content/types.ts`) + `cmsTeam` (`src/lib/cms.ts`) + seed (`src/app/api/seed/route.ts`) + EN/RU overlay (`team` sıra ilə, `src/content/i18n/{en,ru}/core.ts`). İndiki `note` sahəsi iş sahəsi kimi istifadə olunurdu: `area`-ya köçürün.
-3. Komponent `src/components/people/TeamCarousel.tsx`: seçilmiş bölmənin kart kodunu oradan götürün. `ScrollRow`/`CenterRow`-dakı "DESIGN SAMPLE" şərhlərini düzəldin (artıq əsl komponentdir).
-4. Haqqımızda-da köhnə komanda kartlarını bu karusellə əvəz edin (başlıq `t.about.team`, ox etiketləri `t.common.previous/next`). JSON-LD (`member`) işləməyə davam etməlidir.
-5. Seçilməyən variantların CSS-ini silin; `/numune-rehberlik` qovluğunu silin; `CenterRow` yalnız 7 seçiləndə qalır.
-6. Fotolar admin paneldən yüklənir. Heydər Rəhimli üçün müvəqqəti foto: `public/media/rehberlik/heyder-rehimli-azertac.jpg` (istifadəçinin verdiyi AZƏRTAC fotosu; kəsimdə `object-position: 50% 28%`). Kamran Abasovun fotosu yoxdur (baş hərflər görünür).
-7. **Heydər Rəhimlinin vəzifəsini istifadəçidən təsdiqlədin:** saytda "Sədr müavini", İctimai TV kadrında isə "Karlara Dəstək İctimai Birliyinin sədri" yazılıb.
-8. Yoxlama: `npx tsc --noEmit`, `node scripts/check-i18n.mjs`, 320–1440px-də yana daşma yoxdur, oxlar və klaviatura işləyir, telefonda barmaqla sürüşür, hərəkəti azaltma rejimi.
+Qalanlar:
+1. [ ] **Heydər Rəhimlinin vəzifəsini təsdiqləyin:** saytda "Sədr müavini", İctimai TV kadrında isə "Karlara Dəstək İctimai Birliyinin sədri" yazılıb.
+2. [ ] **Fotolar:** Heydər Rəhimlinin fotosu müvəqqətidir (AZƏRTAC müsahibəsindən, `public/media/rehberlik/heyder-rehimli-azertac.jpg`, kodda `src/content/site.ts` → `team[].photo`). Birliyin öz fotosu ilə əvəz edin. Kamran Abasovun fotosu yoxdur (baş hərflər görünür).
+3. [ ] **Admin paneldə sahələr** (baza qoşulandan sonra): Rəhbərlik (`Team`, `src/payload/collections/Content.ts`) kolleksiyasına `photo` (upload), `group` (`rehberlik` / `idare-heyeti`; əvvəl rəhbərlik, sonra idarə heyəti). Sonra `npm run migrate:create team_photo_group`, `npm run generate:types`, `cmsTeam` (`src/lib/cms.ts`) foto ünvanını `Person.photo`-ya ötürsün, seed (`src/app/api/seed/route.ts`) fotonu da köçürsün. İş sahəsi indiki `note` sahəsidir.
+4. [ ] İdarə heyətinin üzvləri (ad, vəzifə, iş sahəsi, foto) gələndə əlavə edin: karusel 10+ nəfərə hazırdır.
 
 ### B. Kurslar
 - Real qruplar admin → Kurslar-a yazılır (tarix, qiymət, yer sayı, "Nə öyrənəcəksiniz" 3 mövzu).

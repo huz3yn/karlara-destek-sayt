@@ -4,6 +4,7 @@ import Link from '@/i18n/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { SourceList } from '@/components/ui/SourceList';
+import { TeamCarousel } from '@/components/people/TeamCarousel';
 import { Timeline } from '@/components/home/Timeline';
 import { Parallax } from '@/components/motion/Parallax';
 import { RevealText } from '@/components/motion/RevealText';
@@ -108,22 +109,13 @@ export default async function AboutPage({ params }: LocaleParams) {
         </div>
       </section>
 
-      <section aria-labelledby="team" className="section border-t border-line">
-        <div className="wrap grid-12 gap-y-10">
-          <h2 id="team" className="col-span-4 text-h2 tracking-display md:col-span-8 lg:col-span-4">{t.about.team}</h2>
-          <ul className="col-span-4 grid gap-8 sm:grid-cols-2 md:col-span-8 lg:col-span-7 lg:col-start-6">
-            {team.map((p) => (
-              <li key={p.name} className="kd-panel rounded-lg border border-line p-8">
-                <span aria-hidden className="grid h-14 w-14 place-items-center rounded-pill bg-sky font-display font-semibold text-h4 text-navy">
-                  {p.name.split(' ').map((x) => x[0]).join('')}
-                </span>
-                <h3 className="mt-6 text-h3">{p.name}</h3>
-                <p className="mt-1 text-body font-medium text-ocean">{p.role}</p>
-                {p.note && <p className="mt-2 text-body-sm text-ink-soft">{p.note}</p>}
-                <SourceList sources={p.sources} className="mt-6" />
-              </li>
-            ))}
-          </ul>
+      <section aria-labelledby="team" className="section overflow-hidden border-t border-line">
+        <div className="wrap">
+          <TeamCarousel
+            title={t.about.team}
+            headingId="team"
+            people={team.map((p) => ({ name: p.name, role: p.role, area: p.note, photo: p.photo, sources: p.sources }))}
+          />
         </div>
       </section>
 

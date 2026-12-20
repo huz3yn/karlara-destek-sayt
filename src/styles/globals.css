@@ -978,65 +978,44 @@ button:hover > .kd-zoom-hint, button:focus-visible > .kd-zoom-hint { opacity: 1;
 :root header.fixed[data-over='dark'] :is(.kd-lang-menu-list, .kd-subnav__panel) {
   background: radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%), rgba(255, 255, 255, 0.86);
 }
-/* Leadership card samples (/numune-rehberlik) */
+/* Leadership carousel on /haqqimizda: photo ground (initials show on it until a photo exists), hidden scrollbar */
 .kd-person-photo { background: linear-gradient(160deg, rgb(var(--c-electric)), rgb(var(--c-ocean)) 45%, rgb(var(--c-navy-700))); }
-.kd-person-plate { background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 36px -18px rgba(10, 29, 61, 0.55); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
-.kd-person-ring { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9), 0 0 0 7px rgba(16, 43, 85, 0.08), 0 24px 40px -18px rgba(16, 43, 85, 0.5); }
-/* Leadership hover samples. Hover effects only for a fine pointer; touch and reduced motion show everything. */
-.kd-person-zoom { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-/* E: the plate shows name and role; the area slides in on hover/focus */
-.kd-person-reveal .kd-person-more { display: grid; grid-template-rows: 1fr; }
-@media (hover: hover) and (pointer: fine) {
-  :root:not([data-motion='reduce']) .kd-person-reveal .kd-person-more { opacity: 0; transform: translateY(6px); max-height: 0; margin-top: 0; transition: opacity 0.35s, transform 0.45s var(--spring); }
-  :root:not([data-motion='reduce']) .kd-person-reveal:is(:hover, :focus-visible) .kd-person-more { opacity: 1; transform: none; max-height: 4em; margin-top: 2px; }
-  :root:not([data-motion='reduce']) .kd-person-reveal:is(:hover, :focus-visible) .kd-person-zoom { transform: scale(1.05); }
-}
-/* K: name and role over a soft gradient; on hover/focus the navy veil deepens and the area appears */
-.kd-person-cover__shade { background: linear-gradient(180deg, transparent 35%, rgba(10, 29, 61, 0.55) 62%, rgba(10, 29, 61, 0.94)); text-shadow: 0 1px 12px rgba(10, 29, 61, 0.5); }
-.kd-person-cover__shade::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(23, 64, 122, 0.25), rgba(10, 29, 61, 0.92)); opacity: 0; transition: opacity 0.45s; }
-.kd-person-cover__shade { isolation: isolate; }
-@media (hover: hover) and (pointer: fine) {
-  .kd-person-cover .kd-person-cover__more { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.45s var(--spring); }
-  .kd-person-cover:is(:hover, :focus-visible) .kd-person-cover__more { opacity: 1; transform: none; }
-  .kd-person-cover:is(:hover, :focus-visible) .kd-person-cover__shade::before { opacity: 1; }
-  :root:not([data-motion='reduce']) .kd-person-cover:is(:hover, :focus-visible) .kd-person-zoom { transform: scale(1.06); }
-}
-/* L: the round photo sits half outside the card and lifts on hover/focus */
-.kd-person-pop__photo { transition: transform 0.5s var(--spring), box-shadow 0.5s; }
-:root:not([data-motion='reduce']) .kd-person-pop:is(:hover, :focus-visible) .kd-person-pop__photo { transform: translate(-50%, -58%) scale(1.04); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.95), 0 0 0 7px rgba(16, 43, 85, 0.08), 0 30px 46px -16px rgba(16, 43, 85, 0.6); }
-/* N: dark glass card; the site's pointer sheen (kd-tile) lights it */
-:root .kd-tile.kd-person-dark { background-color: rgb(var(--c-navy-950)); background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(131, 213, 232, calc(0.08 + var(--spec) * 0.22)), transparent 70%), linear-gradient(160deg, rgb(var(--c-navy-700)), rgb(var(--c-navy-950))); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 24px 48px -24px rgba(10, 29, 61, 0.7); }
-/* 5: hovering one card sends the others back (fine pointers; keyboard focus too) */
-.kd-person-spot__item { transition: opacity 0.4s, transform 0.5s var(--spring), filter 0.4s; }
-@media (hover: hover) and (pointer: fine) {
-  .kd-person-spot:has(.kd-person-spot__item:is(:hover, :focus-visible)) .kd-person-spot__item:not(:hover, :focus-visible) { opacity: 0.45; filter: saturate(0.4); }
-  :root:not([data-motion='reduce']) .kd-person-spot .kd-person-spot__item:is(:hover, :focus-visible) { transform: translateY(-6px); }
-}
-/* 6: round photos; on hover/focus the photo grows and the area appears in a glass tip (touch: always shown) */
-.kd-person-dot__photo { transition: transform 0.5s var(--spring); }
-.kd-person-dot__tip { display: inline-block; margin-top: 10px; }
-@media (hover: hover) and (pointer: fine) {
-  .kd-person-dot__tip { position: absolute; left: 50%; top: calc(100% + 6px); z-index: 2; margin: 0; white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity 0.3s, transform 0.4s var(--spring); }
-  .kd-person-dot:is(:hover, :focus-visible) .kd-person-dot__tip { opacity: 1; transform: translate(-50%, 0); }
-  :root:not([data-motion='reduce']) .kd-person-dot:is(:hover, :focus-visible) .kd-person-dot__photo { transform: scale(1.06); }
-}
-/* 7: snap row; the hovered card lifts and its photo zooms */
 .kd-person-row { scrollbar-width: none; }
 .kd-person-row::-webkit-scrollbar { display: none; }
-/* In a scroll row the area tip sits inside the item's bottom padding (the row clips anything below) */
-@media (hover: hover) and (pointer: fine) { .kd-person-row .kd-person-dot__tip { top: auto; bottom: 0.25rem; } }
-.kd-sample-label { box-shadow: 0 14px 30px -16px rgba(10, 29, 61, 0.6); }
-/* 7: centred carousel; side cards shrink and fade with their distance --d (set by CenterRow) */
-.kd-center-row { scrollbar-width: none; padding-inline: max(0px, calc(50% - 9.5rem)); }
+/* Leadership carousel (CenterRow, TeamCarousel): centred; side cards shrink and fade with their distance --d (set by CenterRow) */
+/* padding lets the first and last card reach the centre: half a card, 16rem on phones, 19rem from 600px */
+.kd-center-row { scrollbar-width: none; padding-inline: max(0px, calc(50% - 8rem)); }
+@media (min-width: 600px) { .kd-center-row { padding-inline: max(0px, calc(50% - 9.5rem)); } }
+/* the row's ends fade into the page, not cut */
+/* bottom padding (pb-14) leaves room for the glass shadow so it is not cut at the row edge */
+.kd-center-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+/* lg+: heading in the empty band left of the first card, a closing action right of the last (see CenterRow) */
+.kd-center-band--end { display: none; }
+@media (min-width: 1080px) {
+  .kd-center-band { position: absolute; top: 0; bottom: 4rem; width: calc(50% - 11rem); display: flex; align-items: center; transition: opacity 0.35s ease, visibility 0.35s; }
+  .kd-center-band--lead { left: 0; z-index: 0; }
+  .kd-center-band--end { right: 0; z-index: 20; justify-content: flex-end; }
+  .kd-center-band[data-off='true'] { opacity: 0; visibility: hidden; }
+}
+:root[data-motion='reduce'] .kd-center-band { transition: none; }
+/* the centred card is the one in focus: side cards show their photo quieter and invite a click */
+.kd-center-item .kd-person-photo { transition: filter 0.4s ease; }
+.kd-center-item .kd-person-photo img { transition: transform 0.6s var(--spring); }
+.kd-center-item:not([data-active]) { cursor: pointer; }
+.kd-center-item:not([data-active]) .kd-person-photo { filter: saturate(0.35) brightness(1.04); }
+/* a fine pointer over a side card: it brightens a little, a hint that a click brings it forward */
+@media (hover: hover) and (pointer: fine) {
+  .kd-center-item:not([data-active]):hover { opacity: 0.92; }
+  .kd-center-item:not([data-active]):hover .kd-person-photo { filter: saturate(0.75); }
+  .kd-center-row { cursor: grab; }
+  .kd-center-row[data-dragging] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .kd-center-row[data-dragging] .kd-center-item { cursor: grabbing; }
+}
+/* no photo yet: initials in a soft glass ring over the brand gradient */
+.kd-initials { background: radial-gradient(120% 80% at 25% 10%, rgba(255, 255, 255, 0.28), transparent 55%), radial-gradient(90% 70% at 90% 100%, rgb(var(--c-electric) / 0.35), transparent 60%); }
+.kd-initials > span { background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38), 0 0 0 12px rgba(255, 255, 255, 0.06), 0 0 0 26px rgba(255, 255, 255, 0.035); text-shadow: 0 2px 12px rgba(10, 29, 61, 0.35); }
+:root:not([data-motion='reduce']) .kd-center-item[data-active] .kd-person-photo img { transform: scale(1.03); }
+.kd-center-item[data-active] .kd-panel { box-shadow: var(--glass-inner), 0 28px 56px -26px rgba(16, 43, 85, 0.45), 0 0 0 1px rgb(var(--c-ocean) / 0.18); }
 .kd-center-item { transform: scale(calc(1 - var(--d, 0) * 0.12)); opacity: calc(1 - var(--d, 0) * 0.45); transition: transform 0.15s linear, opacity 0.15s linear; }
 :root[data-motion='reduce'] .kd-center-item { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .kd-center-item { transform: none; opacity: 1; } }
-/* 8: wide card, the accent bar grows and the photo zooms on hover/focus */
-.kd-person-bar { background: linear-gradient(90deg, rgb(var(--c-electric)), rgb(var(--c-ocean))); transform-origin: 0 50%; transform: scaleX(0.4); transition: transform 0.5s var(--spring); }
-.kd-person-split:is(:hover, :focus-visible) .kd-person-bar { transform: none; }
-@media (hover: hover) and (pointer: fine) { :root:not([data-motion='reduce']) .kd-person-split:is(:hover, :focus-visible) .kd-person-zoom { transform: scale(1.05); } }
-/* 9: the photo itself is the tilting glass tile (site pointer tilt + sheen) */
-:root .kd-tile.kd-person-tilt { padding: 0; background: transparent; }
-/* 10: two-row compact cards; the photo grows a little on hover/focus */
-.kd-person-mini__photo { transition: transform 0.45s var(--spring); }
-:root:not([data-motion='reduce']) .kd-person-mini:is(:hover, :focus-visible) .kd-person-mini__photo { transform: scale(1.08); }

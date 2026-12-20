@@ -123,6 +123,7 @@ export const team: Person[] = [
     name: 'Heydər Rəhimli',
     role: 'Sədr müavini',
     note: 'Jestdili.az layihəsinin koordinatoru',
+    photo: '/media/rehberlik/heyder-rehimli-azertac.jpg',
     status: 'verified',
     sources: [S.igAzertag, S.azertag, S.jdHome],
   },

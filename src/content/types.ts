@@ -119,6 +119,8 @@ export type Person = {
   name: string;
   role: string;
   note?: string;
+  /** Portrait under /public; until the admin panel has a photo field for the team, set here */
+  photo?: string;
   status: ReviewStatus;
   sources: Source[];
 };
